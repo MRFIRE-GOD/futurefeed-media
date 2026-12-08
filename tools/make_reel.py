@@ -5,6 +5,7 @@ Usage: python3 -I tools/make_reel.py spec.json OUT_DIR
 Writes OUT_DIR/<slug>.mp4 and OUT_DIR/<slug>-cover.jpg (+ stills.jpg for checking).
 
 Spec: {"slug": "futurefeed-reel3", "scenes": [ {type, say, ...}, ... ]}
+Optional per scene: "shot": close | medium | wide | desk (camera angle in Finn's 3D studio).
 Scene types (each has "say" = voiceover line, spoken by en-US-AndrewNeural):
   hook:   {"title": "Stop rereading your <lime>notes.</lime>", "sub": "..."}
   list:   {"chip": "THE TRICK", "title": "...", "items": ["...", "..."]}
@@ -59,7 +60,8 @@ def scene(i, sc):
                 f'<h2 class="a" style="font-size:104px;line-height:1.08">{lime(sc.get("title","One new AI trick<br>every day."))}</h2>'
                 '<p class="a" style="margin:0;font-size:56px;color:#B8B8C4">Follow <span class="lime" style="font-weight:600">@futur.efeed</span></p>')
     center = ' style="align-items:center;text-align:center"' if t == 'cta' else ''
-    return f'<div class="scene" id="s{i}" data-start="{starts[i]}" data-dur="{durs[i]}"{center}>{body}</div>'
+    shot = sc.get('shot') or {'hook': 'close', 'list': 'medium', 'prompt': 'desk', 'chat': 'medium', 'cta': 'wide'}.get(t, 'medium')
+    return f'<div class="scene" id="s{i}" data-start="{starts[i]}" data-dur="{durs[i]}" data-shot="{shot}"{center}>{body}</div>'
 
 page = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:SG;font-weight:700;src:url('/render/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2')}}
@@ -83,10 +85,10 @@ h1,h2{{font-family:SG;font-weight:700;margin:0;letter-spacing:-0.03em}}
 .msg{{max-width:820px;padding:34px 44px;font-size:44px;line-height:1.4}}
 .msg.ai{{align-self:flex-start;background:#16161E;border:2px solid #2A2A36;border-radius:40px 40px 40px 10px}}
 .msg.me{{align-self:flex-end;background:#2A2A36;border-radius:40px 40px 10px 40px}}
-</style></head><body><div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><div class="brand">futur.efeed<i></i></div>
+</style></head><body><div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><div style="position:absolute;inset:0 0 auto 0;height:1150px;background:linear-gradient(#0B0B10 0%, rgba(11,11,16,0.85) 55%, rgba(11,11,16,0) 100%)"></div><div class="brand">futur.efeed<i></i></div>
 {''.join(scene(i, s) for i, s in enumerate(spec['scenes']))}
 <div class="bar" id="bar"></div></div>
-<script type="module" src="/futurefeed-media/tools/character.js"></script>
+<script type="module" src="/futurefeed-media/tools/finn3d.js"></script>
 <script>
 const TOTAL={total}; window.AMP=__AMP__; const LASTSTART=__LAST__;
 const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
@@ -102,7 +104,9 @@ window.render=function(T){{
   }});
   const amp=window.AMP[Math.min(window.AMP.length-1,Math.floor(T*30))]||0;
   const wave=T<1.8?Math.sin(Math.min(T/1.8,1)*Math.PI):0, point=T>LASTSTART?ease((T-LASTSTART)/0.4):0;
-  Feedy.render(T,{{amp,wave,point,y:-2.6,scale:0.92}});
+  let shot='medium', shotP=0; document.querySelectorAll('.scene').forEach(sc=>{{const a=+sc.dataset.start,d=+sc.dataset.dur; if(T>=a&&T<a+d){{shot=sc.dataset.shot; shotP=(T-a)/d;}}}});
+  if(T>=TOTAL-0.01) shot=document.querySelector('.scene:last-of-type')?.dataset.shot||shot;
+  Feedy.render(T,{{amp,wave,point,shot,shotP}});
   document.getElementById('bar').style.width=(1080*T/TOTAL)+'px';
 }};
 </script></body></html>'''

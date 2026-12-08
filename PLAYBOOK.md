@@ -10,7 +10,7 @@ Audience: everyday people and students who want practical AI tricks. Language: E
 - No emoji inside images. Emoji OK in captions.
 
 ## Presenter: Finn
-Every Reel is presented by Finn, the account's original cartoon mascot (tools/character.js, Three.js, cel-shaded): a young guy in a lime hoodie with headphones round his neck. He sits in the bottom of the frame, lip-syncs to the voiceover, waves at the start and points at the handle on the final cta scene. tools/make_reel.py adds him automatically. Keep text scenes short: they sit in the top ~800 px above him. Voiceover speaks as Finn (first person is fine: "I'll show you...").
+Every Reel is presented by Finn in his 3D cel-shaded studio (tools/finn3d.js: room with night-city window, neon "f." sign, desk with laptop; camera shots close/medium/wide/desk with a slow push-in; tools/character.js is the older plain-background version), the account's original cartoon mascot (, Three.js, cel-shaded): a young guy in a lime hoodie with headphones round his neck. He sits in the bottom of the frame, lip-syncs to the voiceover, waves at the start and points at the handle on the final cta scene. tools/make_reel.py adds him automatically. Keep text scenes short: they sit in the top ~800 px above him. Voiceover speaks as Finn (first person is fine: "I'll show you...").
 
 ## Formats
 - Carousel: 5–7 slides, 1080×1350 JPEG. Slide 1 = hook, last = follow CTA. See templates/carousel-example-slide*.html.
