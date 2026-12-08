@@ -1,0 +1,7 @@
+{"slug": "futurefeed-reel3", "scenes": [
+ {"type": "hook", "title": "Your CV is getting <lime>ignored.</lime>", "sub": "Fix it in 30 seconds with AI.", "say": "Your CV is getting ignored. Here's how to fix it in thirty seconds."},
+ {"type": "list", "chip": "THE TRICK", "title": "Paste <lime>two things</lime> into any AI chat:", "items": ["The job ad", "Your CV"], "say": "Paste two things into any AI chat. The job ad, and your CV."},
+ {"type": "prompt", "text": "Rewrite my CV bullet points to match this job ad. Use the same keywords. Don't invent anything I haven't done.", "say": "Then ask it to rewrite your bullet points to match the job ad, using the same keywords, without inventing anything."},
+ {"type": "chat", "chip": "BEFORE → AFTER", "msgs": [["me", "Worked at a café. Helped customers."], ["ai", "Served customers daily in a busy café, handling orders, payments and questions."]], "footer": "Same job. <lime>Way stronger CV.</lime>", "say": "Same experience, but now it speaks the employer's language. Always double check it's true."},
+ {"type": "cta", "say": "Follow Future Feed for one new AI trick every day."}
+]}

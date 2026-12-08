@@ -1,0 +1,7 @@
+{"slug": "futurefeed-reel4", "scenes": [
+ {"type": "hook", "title": "Don't get it? Make AI explain it like you're <lime>12.</lime>", "sub": "Works for anything.", "say": "Don't understand something? Make AI explain it like you're twelve."},
+ {"type": "prompt", "text": "Explain [topic] like I'm 12. Use one everyday example. Then ask me one question to check I got it.", "say": "Type this. Explain the topic like I'm twelve, use one everyday example, then ask me one question to check I got it."},
+ {"type": "chat", "chip": "EXAMPLE", "msgs": [["me", "Explain inflation like I'm 12."], ["ai", "Imagine your favourite candy costs $1. A year later the same candy costs $1.10. Your money buys a bit less. That's inflation."], ["ai", "Quick check: if prices go up and your pocket money doesn't, what happens?"]], "say": "The example makes it click, and the question makes sure you actually understood it."},
+ {"type": "list", "chip": "LEVEL UP", "title": "Then say:", "items": ["\"Now explain it like I'm 18\"", "\"Give me a harder example\""], "say": "Then level up. Now explain it like I'm eighteen. Or, give me a harder example."},
+ {"type": "cta", "say": "Follow Future Feed for one new AI trick every day."}
+]}

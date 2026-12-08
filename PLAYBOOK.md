@@ -25,6 +25,9 @@ pip install --break-system-packages edge-tts
 ```
 Templates load fonts from file:///home/claude/render/node_modules/@fontsource/...
 
+## Fast path for Reels
+Write a spec like specs/reel3.json, then run `python3 -I tools/make_reel.py specs/reelN.json /home/claude/out/reelN`. It makes the voiceover, timing, video, cover and a stills.jpg to check. Look at stills.jpg before publishing.
+
 ## Publishing
 1. Put finished files in a new folder (postN/ or reelN/), commit, push to main.
 2. Public URL: https://raw.githubusercontent.com/MRFIRE-GOD/futurefeed-media/main/<folder>/<file>
