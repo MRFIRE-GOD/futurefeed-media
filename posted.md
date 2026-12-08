@@ -1,0 +1,4 @@
+# Posted content log
+
+- 2026-12-08 | carousel | post1 | "This one prompt makes AI answers 10× better" — ask-me-3-questions prompt | media 17917857735286307
+- 2026-12-08 | reel | reel1 | "Stop writing emails yourself" — give AI who/what/tone (no voiceover) | media 18435265057149944

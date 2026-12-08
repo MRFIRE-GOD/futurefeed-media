@@ -1,0 +1,38 @@
+# futur.efeed — content playbook
+
+Instagram: @futur.efeed (faceless AI-tips account). Bio: "AI tools that actually save you time ⚡ New tricks every week."
+Audience: everyday people and students who want practical AI tricks. Language: English.
+
+## Brand
+- Background #0B0B10, text #F5F5F7, muted text #B8B8C4 / #9A9AA6, accent lime #C6FF3D, cards #16161E with #2A2A36 borders.
+- Fonts: Space Grotesk 700 (headings), Inter 400/600 (body), JetBrains Mono 500 (prompts).
+- Logo mark: white lowercase "f" + lime dot. Handle "futur.efeed" top-left on every frame.
+- No emoji inside images. Emoji OK in captions.
+
+## Formats
+- Carousel: 5–7 slides, 1080×1350 JPEG. Slide 1 = hook, last = follow CTA. See templates/carousel-example-slide*.html.
+- Reel: 1080×1920, 30 fps, 18–30 s, H.264 + AAC, with voiceover. See templates/reel-example.html (render(t) drives every frame).
+- Voiceover: edge-tts, voice en-US-AndrewNeural, --rate=+8%, one mp3 per scene; scene length = voice length + ~0.5 s. Say the handle as "Future Feed". Loudnorm to -14 LUFS.
+- Caption: hook line, short value recap, "📌 Save this", "➡️ Follow @futur.efeed for one new AI trick every week", 6–8 hashtags.
+- Always set is_ai_generated: true when posting.
+
+## Setup in a fresh workspace
+```
+mkdir -p /home/claude/render && cd /home/claude/render && npm init -y && npm i @fontsource/space-grotesk @fontsource/inter @fontsource/jetbrains-mono
+pip install --break-system-packages edge-tts
+# Chrome: /usr/bin/google-chrome via Python playwright (executable_path)
+# edge-tts needs: --proxy "$HTTPS_PROXY"
+```
+Templates load fonts from file:///home/claude/render/node_modules/@fontsource/...
+
+## Publishing
+1. Put finished files in a new folder (postN/ or reelN/), commit, push to main.
+2. Public URL: https://raw.githubusercontent.com/MRFIRE-GOD/futurefeed-media/main/<folder>/<file>
+3. Post with the Windsor.ai Instagram connector (account 17841436475177586): create_carousel_post or create_video_post (with cover_url, share_to_feed true).
+4. Append a line to posted.md.
+
+## Content rules
+- Every tip must be true and current: web-search any tool name, price, free tier or feature before using it.
+- Never repeat a topic already in posted.md.
+- No real people's names or private info in examples (use "Alex", "Erik").
+- Hooks: short, concrete, a little bold — never false claims.

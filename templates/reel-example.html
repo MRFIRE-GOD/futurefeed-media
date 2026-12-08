@@ -1,0 +1,91 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'SG';font-weight:700;src:url('file:///home/claude/render/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2')}
+@font-face{font-family:'IN';font-weight:400;src:url('file:///home/claude/render/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2')}
+@font-face{font-family:'IN';font-weight:600;src:url('file:///home/claude/render/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2')}
+@font-face{font-family:'JB';font-weight:500;src:url('file:///home/claude/render/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2')}
+html,body{margin:0;background:#0B0B10}
+#stage{width:1080px;height:1920px;position:relative;overflow:hidden;background:#0B0B10;color:#F5F5F7;font-family:IN,sans-serif}
+.scene{position:absolute;inset:0;padding:120px 96px;box-sizing:border-box;display:none;flex-direction:column;justify-content:center;gap:56px}
+.brand{position:absolute;top:96px;left:96px;font-family:SG;font-weight:700;font-size:40px}
+.brand i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#C6FF3D;margin-left:4px;font-style:normal}
+.bar{position:absolute;bottom:0;left:0;height:10px;background:#C6FF3D}
+h1,h2{font-family:SG;font-weight:700;margin:0;letter-spacing:-0.03em}
+.lime{color:#C6FF3D}
+.chip{align-self:flex-start;background:#C6FF3D;color:#0B0B10;font-weight:600;font-size:40px;padding:14px 30px;border-radius:999px}
+.item{display:flex;gap:32px;align-items:center;font-size:64px;font-weight:600}
+.num{width:110px;height:110px;border-radius:50%;background:#C6FF3D;color:#0B0B10;font-family:SG;font-size:60px;display:flex;align-items:center;justify-content:center;flex:none}
+.card{background:#16161E;border:4px solid #C6FF3D;border-radius:40px;padding:56px;font-family:JB;font-size:54px;line-height:1.45;min-height:520px}
+.mail{background:#F5F5F7;color:#15151B;border-radius:40px;padding:56px;font-size:44px;line-height:1.5}
+.mail .sub{font-weight:600;border-bottom:2px solid #D6D6DE;padding-bottom:24px;margin-bottom:28px}
+.cursor{display:inline-block;width:28px;height:60px;background:#C6FF3D;vertical-align:-8px;margin-left:6px}
+</style></head>
+<body><div id="stage">
+<div class="brand">futur.efeed<i></i></div>
+
+<div class="scene" id="s1">
+  <svg id="env" width="300" height="220" viewBox="0 0 30 22" fill="none" stroke="#F5F5F7" stroke-width="1.6" stroke-linejoin="round"><rect x="1" y="1" width="28" height="20" rx="2"/><path d="M1 3l14 10L29 3"/><path id="x" d="M-2 -2L32 24" stroke="#FF5C5C" stroke-width="2.4"/></svg>
+  <h1 style="font-size:150px;line-height:1.0">Stop writing<br>emails <span class="lime">yourself.</span></h1>
+  <p style="margin:0;font-size:56px;color:#B8B8C4">Let AI do it in 10 seconds.</p>
+</div>
+
+<div class="scene" id="s2">
+  <div class="chip">THE TRICK</div>
+  <h2 style="font-size:110px;line-height:1.05">Give AI these<br><span class="lime">3 things:</span></h2>
+  <div class="item" id="i1"><div class="num">1</div>Who it's to</div>
+  <div class="item" id="i2"><div class="num">2</div>What you want</div>
+  <div class="item" id="i3"><div class="num">3</div>The tone + length</div>
+</div>
+
+<div class="scene" id="s3">
+  <div class="chip">YOU TYPE</div>
+  <div class="card"><span id="typed"></span><span class="cursor" id="cur"></span></div>
+</div>
+
+<div class="scene" id="s4">
+  <div class="chip">AI WRITES</div>
+  <div class="mail">
+    <div class="sub">Subject: Heater in my apartment</div>
+    <div id="m1">Hi Erik,</div><br>
+    <div id="m2">The heater in my apartment stopped working on Monday, and it's getting very cold.</div><br>
+    <div id="m3">Could you get it fixed this week? Let me know what time works.</div><br>
+    <div id="m4">Thanks,<br>Alex</div>
+  </div>
+</div>
+
+<div class="scene" id="s5" style="align-items:center;text-align:center">
+  <div style="display:flex;align-items:flex-end;gap:16px"><span style="font-family:SG;font-weight:700;font-size:300px;line-height:0.8">f</span><span id="dot" style="width:56px;height:56px;border-radius:50%;background:#C6FF3D;margin-bottom:6px"></span></div>
+  <h2 style="font-size:104px;line-height:1.08">One new AI trick<br>every week.</h2>
+  <p style="margin:0;font-size:56px;color:#B8B8C4">Follow <span class="lime" style="font-weight:600">@futur.efeed</span></p>
+</div>
+<div class="bar" id="bar"></div>
+</div>
+<script>
+const PROMPT = "Write a short email to my landlord Erik. The heater is broken. Ask him to fix it this week. Friendly but firm. Max 60 words.";
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x,0),1), 3);
+function pop(el, t, start, dur=0.35){ const p = ease((t-start)/dur); el.style.opacity = p; el.style.transform = `translateY(${(1-p)*60}px)`; }
+const scenes = {s1:[0,4.3], s2:[4.3,9.3], s3:[9.3,15.5], s4:[15.5,19.6], s5:[19.6,23.4]};
+window.TOTAL = 23.4;
+window.render = function(T){
+  for (const [id,[a,b]] of Object.entries(scenes)){
+    const el = document.getElementById(id); const on = T>=a && T<b;
+    el.style.display = on ? 'flex' : 'none';
+    if(!on) continue; const t = T-a;
+    const kids = el.children;
+    if(id==='s1'){ pop(kids[0],t,0); pop(kids[1],t,0.15); pop(kids[2],t,0.7);
+      const x=document.getElementById('x'); x.style.strokeDasharray=50; x.style.strokeDashoffset = 50*(1-ease((t-1.1)/0.4)); }
+    if(id==='s2'){ pop(kids[0],t,0); pop(kids[1],t,0.15); pop(kids[2],t,1.5); pop(kids[3],t,2.3); pop(kids[4],t,3.1); }
+    if(id==='s3'){ pop(kids[0],t,0); pop(kids[1],t,0.1);
+      const n = Math.floor(PROMPT.length * Math.min(Math.max((t-0.6)/4.6,0),1));
+      document.getElementById('typed').textContent = PROMPT.slice(0,n);
+      document.getElementById('cur').style.opacity = (n<PROMPT.length || Math.floor(t*2.5)%2===0) ? 1 : 0; }
+    if(id==='s4'){ pop(kids[0],t,0); pop(kids[1],t,0.1);
+      ['m1','m2','m3','m4'].forEach((m,i)=>pop(document.getElementById(m),t,0.5+i*0.6)); }
+    if(id==='s5'){ pop(kids[0],t,0); pop(kids[1],t,0.3); pop(kids[2],t,0.7);
+      const d=document.getElementById('dot'); const p=ease(t/0.5); d.style.transform=`scale(${p})`; }
+  }
+  document.getElementById('bar').style.width = (1080*T/window.TOTAL)+'px';
+};
+</script>
+</body></html>
