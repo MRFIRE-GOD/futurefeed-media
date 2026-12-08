@@ -39,7 +39,7 @@ Write a spec like specs/reel3.json, then run `python3 -I tools/make_reel.py spec
 
 ## Other platforms (Windsor)
 - YouTube: connector youtube, account 171564, upload_video (public, made_for_kids false, category 27, title < 100 chars ending in #Shorts, description with @futur-efeed and a note that it was made with AI tools).
-- TikTok: connector tiktok_organic, account _000ZZ2rw-1jholOsF_gQWzYJ98VPaHhGLr6, create_video_post. Needs the v2 publishing sign-in; TikTok may refuse non-verified URLs and keeps posts private until Windsor's app is approved. If it fails, skip TikTok and say so.
+- TikTok: publishing permission works, but TikTok refuses our GitHub video URLs (only domains verified for Windsor's app are allowed). So do NOT post to TikTok via Windsor: send Thomas the finished mp4 with SendUserFile plus a short TikTok caption (hook + question + 5–7 hashtags incl. #fyp), and he uploads it in the TikTok app.
 
 ## Content rules
 - Every tip must be true and current: web-search any tool name, price, free tier or feature before using it.
