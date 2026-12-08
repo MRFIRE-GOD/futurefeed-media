@@ -1,6 +1,6 @@
 # futur.efeed — content playbook
 
-Instagram: @futur.efeed (faceless AI-tips account). Bio: "AI tools that actually save you time ⚡ New tricks every day."
+Instagram: @futur.efeed (faceless AI-tips account). YouTube: channel "Future Feed", handle @future.feed (futur.efeed was taken). In YouTube titles/descriptions use @future.feed, never @futur.efeed. Bio: "AI tools that actually save you time ⚡ New tricks every day."
 Audience: everyday people and students who want practical AI tricks. Language: English.
 
 ## Brand
