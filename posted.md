@@ -2,3 +2,4 @@
 
 - 2026-12-08 | carousel | post1 | "This one prompt makes AI answers 10× better" — ask-me-3-questions prompt | media 17917857735286307
 - 2026-12-08 | reel | reel1 | "Stop writing emails yourself" — give AI who/what/tone (no voiceover) | media 18435265057149944
+- 2026-12-08 01:35 | reel | reel2 | "Stop rereading your notes" — paste notes, AI quizzes you (voiceover Andrew) | media 17958656145324667
