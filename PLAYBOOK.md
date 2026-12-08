@@ -1,6 +1,6 @@
 # futur.efeed — content playbook
 
-Instagram: @futur.efeed (faceless AI-tips account). Bio: "AI tools that actually save you time ⚡ New tricks every week."
+Instagram: @futur.efeed (faceless AI-tips account). Bio: "AI tools that actually save you time ⚡ New tricks every day."
 Audience: everyday people and students who want practical AI tricks. Language: English.
 
 ## Brand
@@ -13,7 +13,7 @@ Audience: everyday people and students who want practical AI tricks. Language: E
 - Carousel: 5–7 slides, 1080×1350 JPEG. Slide 1 = hook, last = follow CTA. See templates/carousel-example-slide*.html.
 - Reel: 1080×1920, 30 fps, 18–30 s, H.264 + AAC, with voiceover. See templates/reel-example.html (render(t) drives every frame).
 - Voiceover: edge-tts, voice en-US-AndrewNeural, --rate=+8%, one mp3 per scene; scene length = voice length + ~0.5 s. Say the handle as "Future Feed". Loudnorm to -14 LUFS.
-- Caption: hook line, short value recap, "📌 Save this", "➡️ Follow @futur.efeed for one new AI trick every week", 6–8 hashtags.
+- Caption: hook line, short value recap, "📌 Save this", "➡️ Follow @futur.efeed for one new AI trick every day", 6–8 hashtags.
 - Always set is_ai_generated: true when posting.
 
 ## Setup in a fresh workspace
