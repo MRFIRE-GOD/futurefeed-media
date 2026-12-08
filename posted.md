@@ -7,3 +7,4 @@
 - 2026-12-08 11:46 | reel | reel4 | "Make AI explain it like you are 12" — ELI12 + check question + level up | media 18098743805168031
 - 2026-12-08 14:13 | reel | reel5 | "Hey! I am Finn" — mascot intro, what the account offers | media 17984656014130707
 - 2026-12-08 20:00 | film | film1 | "The day a machine beat the champion" (Deep Blue 1997) | media 17941490208407735
+- 2026-12-08 21:22 | film | film1 | YouTube Shorts upload of film1 | youtube dfjNNKq1Z0M
