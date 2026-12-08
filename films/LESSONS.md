@@ -3,6 +3,7 @@
 ## From film1 (Deep Blue, 2026-12-08)
 Worked: night-city opener with a lit floor, server-aisle dolly, scoreboard as a story beat, lights-out ending, word captions with lime current word.
 Improve next time:
+- PACING (Thomas, top priority): shots stayed on one place too long. Cut every 1.5–3 s, give each narration line 2–3 different angles/places, and never hold a static frame. Show actions on screen (walking, typing, moving pieces, crowds reacting), not people standing still.
 - Faces are flat decals: they look odd from the side. Curve them (sphere cap) or keep cameras in front.
 - Characters barely move. Add a real walk cycle, more gestures, reactions from side characters.
 - Hook can be harder: open on the most dramatic moment (e.g. the champion walking away), then rewind.
