@@ -1,0 +1,6 @@
+{"slug": "futurefeed-reel5", "scenes": [
+ {"type": "hook", "title": "Hey! I'm <lime>Finn.</lime>", "sub": "The guy behind Future Feed.", "say": "Hey! I'm Finn, the guy behind Future Feed."},
+ {"type": "list", "chip": "WHAT YOU GET", "title": "Every day:", "items": ["One new AI trick", "Prompts you can copy", "No hype, just what works"], "say": "Every day, I'll show you one new AI trick, with prompts you can copy. No hype, just stuff that works."},
+ {"type": "hook", "title": "Save time.<br><lime>Learn faster.</lime>", "sub": "Work smarter with AI.", "say": "Save time, learn faster, and work smarter with AI."},
+ {"type": "cta", "title": "One new AI trick<br>every day.", "say": "So follow Future Feed, and let's get smarter together!"}
+]}

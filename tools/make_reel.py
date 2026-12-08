@@ -62,13 +62,14 @@ def scene(i, sc):
     return f'<div class="scene" id="s{i}" data-start="{starts[i]}" data-dur="{durs[i]}"{center}>{body}</div>'
 
 page = f'''<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{{font-family:SG;font-weight:700;src:url('file://{FONTS}/space-grotesk/files/space-grotesk-latin-700-normal.woff2')}}
-@font-face{{font-family:IN;font-weight:400;src:url('file://{FONTS}/inter/files/inter-latin-400-normal.woff2')}}
-@font-face{{font-family:IN;font-weight:600;src:url('file://{FONTS}/inter/files/inter-latin-600-normal.woff2')}}
-@font-face{{font-family:JB;font-weight:500;src:url('file://{FONTS}/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2')}}
+@font-face{{font-family:SG;font-weight:700;src:url('/render/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2')}}
+@font-face{{font-family:IN;font-weight:400;src:url('/render/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2')}}
+@font-face{{font-family:IN;font-weight:600;src:url('/render/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2')}}
+@font-face{{font-family:JB;font-weight:500;src:url('/render/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2')}}
 html,body{{margin:0;background:#0B0B10}}
-#stage{{width:1080px;height:1920px;position:relative;overflow:hidden;background:#0B0B10;color:#F5F5F7;font-family:IN,sans-serif}}
-.scene{{position:absolute;inset:0;padding:200px 96px 140px;box-sizing:border-box;display:none;flex-direction:column;justify-content:center;gap:52px}}
+#stage{{width:1080px;height:1920px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 80%, #1c2412 0%, #0B0B10 50%);color:#F5F5F7;font-family:IN,sans-serif}}
+.scene{{position:absolute;inset:0;padding:230px 96px 900px;box-sizing:border-box;display:none;flex-direction:column;justify-content:center;gap:44px}}
+#gl{{position:absolute;inset:0;width:1080px;height:1920px}}
 .brand{{position:absolute;top:96px;left:96px;font-family:SG;font-weight:700;font-size:40px}}
 .brand i{{display:inline-block;width:14px;height:14px;border-radius:50%;background:#C6FF3D;margin-left:4px}}
 .bar{{position:absolute;bottom:0;left:0;height:10px;background:#C6FF3D}}
@@ -82,11 +83,12 @@ h1,h2{{font-family:SG;font-weight:700;margin:0;letter-spacing:-0.03em}}
 .msg{{max-width:820px;padding:34px 44px;font-size:44px;line-height:1.4}}
 .msg.ai{{align-self:flex-start;background:#16161E;border:2px solid #2A2A36;border-radius:40px 40px 40px 10px}}
 .msg.me{{align-self:flex-end;background:#2A2A36;border-radius:40px 40px 10px 40px}}
-</style></head><body><div id="stage"><div class="brand">futur.efeed<i></i></div>
+</style></head><body><div id="stage"><canvas id="gl" width="1080" height="1920"></canvas><div class="brand">futur.efeed<i></i></div>
 {''.join(scene(i, s) for i, s in enumerate(spec['scenes']))}
 <div class="bar" id="bar"></div></div>
+<script type="module" src="/futurefeed-media/tools/character.js"></script>
 <script>
-const TOTAL={total};
+const TOTAL={total}; window.AMP=__AMP__; const LASTSTART=__LAST__;
 const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
 window.render=function(T){{
   document.querySelectorAll('.scene').forEach(sc=>{{
@@ -98,18 +100,43 @@ window.render=function(T){{
       card.querySelector('.typed').textContent=txt.slice(0,n);
       card.querySelector('.cursor').style.opacity=(n<txt.length||Math.floor(t*2.5)%2===0)?1:0;}}
   }});
+  const amp=window.AMP[Math.min(window.AMP.length-1,Math.floor(T*30))]||0;
+  const wave=T<1.8?Math.sin(Math.min(T/1.8,1)*Math.PI):0, point=T>LASTSTART?ease((T-LASTSTART)/0.4):0;
+  Feedy.render(T,{{amp,wave,point,y:-2.6,scale:0.92}});
   document.getElementById('bar').style.width=(1080*T/TOTAL)+'px';
 }};
 </script></body></html>'''
-open(f'{work}/reel.html', 'w').write(page)
 
-# 3. frames -> video
+
+# 3. audio mix + mouth levels for Finn
+ins, fl = [], []
+for i in range(len(durs)):
+    ins += ['-i', f'{work}/vo{i}.mp3']; ms = int(starts[i] * 1000) + 100; fl.append(f'[{i}]adelay={ms}|{ms}[a{i}]')
+filt = ';'.join(fl) + ';' + ''.join(f'[a{i}]' for i in range(len(durs))) + f'amix=inputs={len(durs)}:normalize=0,apad,atrim=0:{total},loudnorm=I=-14:TP=-1.5,aresample=44100'
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', filt, '-c:a', 'aac', '-b:a', '160k', f'{work}/vo.m4a'], check=True)
+import numpy as np
+pcm = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', f'{work}/vo.m4a', '-ac', '1', '-ar', '48000', '-f', 's16le', '-'])
+a = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768; nfr = round(total * 30); hop = 1600
+rms = np.array([np.sqrt(np.mean(a[i*hop:(i+1)*hop]**2)) if i*hop < len(a) else 0 for i in range(nfr)])
+ref = np.percentile(rms[rms > 0.005], 90) if (rms > 0.005).any() else 1
+amp = np.clip(rms / ref, 0, 1)
+for i in range(1, nfr): amp[i] = max(amp[i], amp[i-1] * 0.6)
+AMP = json.dumps([round(float(x), 3) for x in amp])
+
+open(f'{work}/reel.html', 'w').write(page.replace('__AMP__', AMP).replace('__LAST__', str(starts[-1] if spec['scenes'][-1]['type']=='cta' else 1e9)))
+
+# 4. frames -> video (OUT_DIR must be under /home/claude)
+import http.server, threading, functools
+handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory='/home/claude')
+handler.log_message = lambda *a: None
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8765), handler); threading.Thread(target=srv.serve_forever, daemon=True).start()
+rel = os.path.relpath(work, '/home/claude')
 from playwright.sync_api import sync_playwright
 slug = spec['slug']; vid = f'{work}/video.mp4'
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     pg = b.new_page(viewport={'width': 1080, 'height': 1920})
-    pg.goto(f'file://{work}/reel.html'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(300)
+    pg.goto(f'http://127.0.0.1:8765/{rel}/reel.html'); pg.wait_for_function('window.FEEDY_READY===true'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(300)
     stills = []
     for i in range(len(durs)):
         pg.evaluate(f'render({starts[i] + durs[i] - 0.2})'); f = f'{work}/still{i}.jpg'; pg.screenshot(path=f, type='jpeg', quality=80); stills.append(f)
@@ -119,13 +146,8 @@ with sync_playwright() as p:
         pg.evaluate(f'render({k / 30 + 0.0001})'); ff.stdin.write(pg.screenshot(type='jpeg', quality=92))
     ff.stdin.close(); assert ff.wait() == 0
     b.close()
+srv.shutdown()
 
-# 4. audio mix + mux
-ins, fl = [], []
-for i in range(len(durs)):
-    ins += ['-i', f'{work}/vo{i}.mp3']; ms = int(starts[i] * 1000) + 100; fl.append(f'[{i}]adelay={ms}|{ms}[a{i}]')
-filt = ';'.join(fl) + ';' + ''.join(f'[a{i}]' for i in range(len(durs))) + f'amix=inputs={len(durs)}:normalize=0,apad,atrim=0:{total},loudnorm=I=-14:TP=-1.5,aresample=44100'
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *ins, '-filter_complex', filt, '-c:a', 'aac', '-b:a', '160k', f'{work}/vo.m4a'], check=True)
 tmp = f'{out}/{slug}.tmp.mp4'
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-i', f'{work}/vo.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy',
                 '-shortest', '-movflags', '+faststart', tmp], check=True)

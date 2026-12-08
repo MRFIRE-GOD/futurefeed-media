@@ -9,6 +9,9 @@ Audience: everyday people and students who want practical AI tricks. Language: E
 - Logo mark: white lowercase "f" + lime dot. Handle "futur.efeed" top-left on every frame.
 - No emoji inside images. Emoji OK in captions.
 
+## Presenter: Finn
+Every Reel is presented by Finn, the account's original cartoon mascot (tools/character.js, Three.js, cel-shaded): a young guy in a lime hoodie with headphones round his neck. He sits in the bottom of the frame, lip-syncs to the voiceover, waves at the start and points at the handle on the final cta scene. tools/make_reel.py adds him automatically. Keep text scenes short: they sit in the top ~800 px above him. Voiceover speaks as Finn (first person is fine: "I'll show you...").
+
 ## Formats
 - Carousel: 5–7 slides, 1080×1350 JPEG. Slide 1 = hook, last = follow CTA. See templates/carousel-example-slide*.html.
 - Reel: 1080×1920, 30 fps, 18–30 s, H.264 + AAC, with voiceover. See templates/reel-example.html (render(t) drives every frame).
@@ -18,8 +21,8 @@ Audience: everyday people and students who want practical AI tricks. Language: E
 
 ## Setup in a fresh workspace
 ```
-mkdir -p /home/claude/render && cd /home/claude/render && npm init -y && npm i @fontsource/space-grotesk @fontsource/inter @fontsource/jetbrains-mono
-pip install --break-system-packages edge-tts
+mkdir -p /home/claude/render && cd /home/claude/render && npm init -y && npm i three @fontsource/space-grotesk @fontsource/inter @fontsource/jetbrains-mono
+pip install --break-system-packages edge-tts numpy
 # Chrome: /usr/bin/google-chrome via Python playwright (executable_path)
 # edge-tts needs: --proxy "$HTTPS_PROXY"
 ```
