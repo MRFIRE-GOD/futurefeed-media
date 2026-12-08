@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Space Grotesk';font-weight:700;src:url('/render/node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url('/render/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2')}
+html,body{margin:0;background:#000}
+#stage{width:1080px;height:1920px;position:relative;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.brand{position:absolute;top:96px;left:96px;font-family:'Space Grotesk';font-weight:700;font-size:40px;color:#F5F5F7;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.brand i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#C6FF3D;margin-left:4px}
+#cap{position:absolute;left:60px;right:60px;top:1480px;text-align:center;font-family:'Space Grotesk';font-weight:700;font-size:96px;line-height:1.1;color:#fff;
+  -webkit-text-stroke:10px #07070c;paint-order:stroke fill;letter-spacing:-0.01em}
+#cap .on{color:#C6FF3D}
+#title{position:absolute;left:96px;right:96px;top:230px;font-family:'Space Grotesk';font-weight:700;color:#fff;-webkit-text-stroke:8px #07070c;paint-order:stroke fill;opacity:0}
+#bar{position:absolute;bottom:0;left:0;height:10px;background:#C6FF3D}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+</style></head><body><div id="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand">futur.efeed<i></i></div>
+<div id="title"></div>
+<div id="cap"></div>
+<div id="fade"></div>
+<div id="bar"></div>
+</div>
+<script type="module" src="/film1/film.js"></script>
+<script>
+const TITLES = {city:['1997', 220], servers:['200,000,000<br><span style="font-size:70px">positions per second</span>', 120]};
+window.frame = function(t){
+  FILM.render(t);
+  // captions: chunks of up to 3 words, current word in lime
+  const W = window.WORDS; let i = -1;
+  for (let k = 0; k < W.length; k++) if (t >= W[k][0] - 0.05) i = k;
+  const capEl = document.getElementById('cap');
+  if (i < 0 || t > W[i][0] + W[i][1] + 0.6) capEl.innerHTML = '';
+  else { const start = i - (W[i][3] % 3); const chunk = W.slice(start, start + 3).filter(w => w[4] === W[i][4]);
+    capEl.innerHTML = chunk.map(w => `<span class="${w === W[i] ? 'on' : ''}">${w[2]}</span>`).join(' '); }
+  // titles
+  const sh = window.SHOTS.find(s => t >= s.start && t < s.start + s.dur) || window.SHOTS[window.SHOTS.length-1];
+  const ti = document.getElementById('title'); const T = TITLES[sh.shot];
+  if (T) { const lt = t - sh.start; ti.innerHTML = T[0]; ti.style.fontSize = T[1] + 'px'; ti.style.opacity = Math.min(1, lt / 0.4) * Math.min(1, (sh.dur - lt) / 0.4); }
+  else ti.style.opacity = 0;
+  document.getElementById('fade').style.opacity = Math.max(0, 1 - t / 0.5, (t - (window.TOTAL - 0.6)) / 0.6);
+  document.getElementById('bar').style.width = (1080 * t / window.TOTAL) + 'px';
+};
+</script></body></html>

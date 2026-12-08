@@ -1,0 +1,5 @@
+- IBM history: Deep Blue — 200M positions/s, 3.5–2.5 rematch win in game 6 (ibm.com/history/deep-blue)
+- Britannica: 1996 Kasparov won 4–2; 1997 lost 3½–2½
+- NYT (May 12 1997): game 2 resigned in a position later shown drawn
+- History.com: May 11 1997, resigned after 19 moves
+- Wikipedia/chessprogramming: Kasparov wanted a rematch; IBM declined and ended the program
