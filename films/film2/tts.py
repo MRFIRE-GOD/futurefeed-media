@@ -1,0 +1,18 @@
+import asyncio, json, os, edge_tts, subprocess
+lines=json.load(open('script.json')); out=[]
+async def one(i,text):
+    c=edge_tts.Communicate(text,'en-US-AndrewNeural',rate='+6%',proxy=os.environ.get('HTTPS_PROXY'),boundary='WordBoundary')
+    words=[]
+    with open(f'n{i}.mp3','wb') as f:
+        async for ch in c.stream():
+            if ch['type']=='audio': f.write(ch['data'])
+            elif ch['type']=='WordBoundary': words.append([ch['offset']/1e7, ch['duration']/1e7, ch['text']])
+    return words
+async def main():
+    for i,(shots,text) in enumerate(lines):
+        w=await one(i,text)
+        d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'n{i}.mp3']))
+        out.append({'shots':shots,'text':text,'words':w,'dur':d})
+        print(i, round(d,2), len(w))
+    json.dump(out,open('timing.json','w'))
+asyncio.run(main())
