@@ -1,0 +1,7 @@
+{"slug": "futurefeed-reel6", "scenes": [
+ {"type": "hook", "title": "Turn your notes into a <lime>podcast.</lime>", "sub": "Free. Made by AI.", "say": "Hate reading your notes? Turn them into a podcast. For free."},
+ {"type": "list", "chip": "THE TRICK", "title": "Open <lime>NotebookLM</lime>, free from Google:", "items": ["Upload notes or PDFs", "Tap Audio Overview"], "say": "Open NotebookLM, it's free from Google. Upload your notes or PDFs, then tap Audio Overview."},
+ {"type": "prompt", "chip": "TAP CUSTOMIZE, TYPE THIS", "text": "Focus on what's most likely to be on the exam. Explain it for a beginner. Keep it short.", "say": "Tap customize and tell it what to focus on. Like, what's most likely to be on the exam, explained for a beginner."},
+ {"type": "list", "chip": "BONUS", "title": "Two AI hosts <lime>talk it through.</lime>", "items": ["Listen on the bus", "Tap Join to ask questions"], "say": "Two AI hosts talk through your stuff. Listen on the bus, and tap join to ask them a question. Just double check key facts."},
+ {"type": "cta", "say": "Follow Future Feed for one new AI trick every day."}
+]}
