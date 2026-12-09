@@ -8,3 +8,4 @@
 - 2026-12-08 14:13 | reel | reel5 | "Hey! I am Finn" — mascot intro, what the account offers | media 17984656014130707
 - 2026-12-08 20:00 | film | film1 | "The day a machine beat the champion" (Deep Blue 1997) | media 17941490208407735
 - 2026-12-08 21:22 | film | film1 | YouTube Shorts upload of film1 | youtube dfjNNKq1Z0M
+- 2026-12-09 10:55 | reel | reel6 | "Turn your notes into a podcast" — NotebookLM Audio Overview + customize + Join | media 18128640973969659 | youtube PBDkxEHoYdQ
