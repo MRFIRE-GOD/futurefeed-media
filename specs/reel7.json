@@ -1,0 +1,47 @@
+{
+ "slug": "futurefeed-reel7",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Stop typing. <lime>Show it</lime> to AI.",
+   "sub": "Free on Android & iPhone.",
+   "say": "Stop typing your questions. Just show them to AI."
+  },
+  {
+   "type": "list",
+   "chip": "THE TRICK",
+   "title": "Open the free <lime>Gemini</lime> app:",
+   "items": [
+    "Tap Live",
+    "Tap the camera button",
+    "Point it and just talk"
+   ],
+   "say": "Open the free Gemini app. Tap Live, tap the camera button, point your phone at the thing, and just talk."
+  },
+  {
+   "type": "list",
+   "chip": "TRY IT ON",
+   "title": "Ask for the <lime>steps</lime>, not the answer.",
+   "items": [
+    "Laundry symbols",
+    "A dying plant",
+    "Your math homework"
+   ],
+   "say": "Laundry symbols. A sad plant. A math problem. Ask for the steps, not just the answer, so you actually learn it."
+  },
+  {
+   "type": "list",
+   "chip": "PRO TIP",
+   "title": "Interrupt it <lime>anytime.</lime>",
+   "items": [
+    "Say: slower, please",
+    "Double-check facts"
+   ],
+   "say": "You can interrupt it anytime, like, slower please. And double check anything important."
+  },
+  {
+   "type": "cta",
+   "say": "Follow Future Feed for one new AI trick every day."
+  }
+ ]
+}
