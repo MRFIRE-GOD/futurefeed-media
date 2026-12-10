@@ -9,4 +9,4 @@
 - 2026-12-08 20:00 | film | film1 | "The day a machine beat the champion" (Deep Blue 1997) | media 17941490208407735
 - 2026-12-08 21:22 | film | film1 | YouTube Shorts upload of film1 | youtube dfjNNKq1Z0M
 - 2026-12-09 10:55 | reel | reel6 | "Turn your notes into a podcast" — NotebookLM Audio Overview + customize + Join | media 18128640973969659 | youtube PBDkxEHoYdQ
-- 2026-12-09 16:58 | film | film2 | "This computer error almost started a nuclear war" (Stanislav Petrov, 1983 false alarm) | media 18074647058505777 | youtube NOT uploaded (Windsor free plan: 1 YouTube upload/day, already used by reel6) — planned title "This computer error almost started a nuclear war #Shorts"
+- 2026-12-09 16:58 | film | film2 | "This computer error almost started a nuclear war" (Stanislav Petrov, 1983 false alarm) | media 18074647058505777 | youtube iR2cl2pE88U (uploaded 2026-12-10 08:05 UTC after Windsor daily limit reset) | "This computer error almost started a nuclear war #Shorts"
