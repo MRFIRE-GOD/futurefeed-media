@@ -19,3 +19,23 @@ Story structures
 3. End on a question to the viewer (comment prompt) — "would you have ...?"
 
 Used in film2: cold open on the siren + "LAUNCH" (pattern 1), stakes in line 2 with the outcome withheld until the end (pattern 2), big cover text on frame 1 (pattern 3), title "This computer error almost started a nuclear war", ending question "Would you have trusted the computer?".
+
+## 2026-12-10 (research for film3)
+Sources: easyviral.ai ("We analyzed 500 viral faceless Shorts"), vidIQ title-formula study (Jul 2026), Social Media Examiner (Shorts hooks and curiosity loops), opus.pro hook formulas.
+
+Hook patterns
+1. Three-layer first second: the same message as visual + big on-screen text + audio (here: explosion image + "ONE NUMBER BLEW UP THIS ROCKET" + boom + "Less than forty seconds into its first flight...").
+2. Lead with the most puzzling element (one number vs. a huge rocket) — pair two things that don't belong together.
+3. But/therefore chaining: every "but" opens a new tension ("There's a backup computer. But...").
+
+Title patterns
+1. Concrete story promise beats buzzwords; stack 2–3 frames (bounded time + specific number + narrative payoff), e.g. "This rocket took 10 years to build. One number blew it up".
+2. Titles ending in a question underperform (vidIQ: 0.82x) — keep the question for the ending/caption, not the title.
+3. "How X did a surprising thing" / "caught on camera" / "nobody knows" frames over plain how-to.
+
+Story structures
+1. Hook (conflict, no setup) 1–3 s -> build with complications that raise tension -> payoff near the very end so the loop to the cover/explosion replays.
+2. Choose the part a layperson instantly understands (a number too big for its box) and skip jargon.
+3. End with a twist/insight, not a like/subscribe ask mid-video (one short follow line at the very end only).
+
+Used in film3: cover = explosion + "ONE NUMBER BLEW UP THIS ROCKET"; opening line is the explosion; but-chains on backup computer; twist ending ("that code had no job at all"); title stacks time + number + payoff, no question in title.
