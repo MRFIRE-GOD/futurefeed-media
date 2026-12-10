@@ -10,3 +10,4 @@
 - 2026-12-08 21:22 | film | film1 | YouTube Shorts upload of film1 | youtube dfjNNKq1Z0M
 - 2026-12-09 10:55 | reel | reel6 | "Turn your notes into a podcast" — NotebookLM Audio Overview + customize + Join | media 18128640973969659 | youtube PBDkxEHoYdQ
 - 2026-12-09 16:58 | film | film2 | "This computer error almost started a nuclear war" (Stanislav Petrov, 1983 false alarm) | media 18074647058505777 | youtube iR2cl2pE88U (uploaded 2026-12-10 08:05 UTC after Windsor daily limit reset) | "This computer error almost started a nuclear war #Shorts"
+- 2026-12-10 10:59 | reel | reel7 | "Stop typing. Show it to AI." — Gemini Live camera (free, Android & iPhone), ask for steps not answers | media 18256464049312400 | youtube pending (Windsor 1/day limit used by film2; upload scheduled 2026-12-11 08:05 UTC)
