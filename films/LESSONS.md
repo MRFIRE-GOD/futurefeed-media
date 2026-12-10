@@ -23,3 +23,14 @@ Learned / improve next time:
 - Continents as polygons look crude; use a better stylized map.
 - Loudness came out -15.1 LUFS (target -14): raise voice gain a bit before loudnorm.
 - Windsor free plan allows ONE YouTube upload per day. A reel posted earlier the same day blocks the film's YouTube upload — check posted.md for a YouTube upload today before rendering, and tell Thomas.
+
+## From film3 (Ariane 5 flight 501, 2026-12-10)
+Fixed from film2's list: reactions staged toward the camera (reverse shots from the wall screen, monitors lowered so faces read), varied face angles (profile, low angle on the director, reverse wide, hands-on-head close-up), portrait-first layouts (64 bits as an 8x8 grid, 16-bit box as 4x4, speed race as vertical bars, the rocket itself is vertical), loudness now verified at -13.7 LUFS / -1.3 dBTP (two-pass loudnorm + light limiter), 39 cuts in 71 s (avg 1.8 s), 8 sets (jungle pad, sky, mission control, guidance-computer bay, fairing, data void, hangar, swamp).
+Worked: cel-shaded explosion from inked toon spheres (soft sprites alone looked like blurry fog) — great cover; cover = explosion + "ONE NUMBER BLEW UP THIS ROCKET"; abstract "data void" makes a technical idea (overflow) readable; caption mapper now handles TTS boundaries that merge words ("June 1996"); TTS retries + per-line cache (edge-tts drops connections often).
+Improve next time:
+- Faces: in portrait at fov ~42 a bean head needs ~3.5 m camera distance to fit; closer only for extreme close-ups.
+- Big billowing smoke from many large sprites washes the frame white; cap sprite sizes and keep the subject visible.
+- Colored point lights on light-gray walls turn everything pink; use darker walls or weaker lights for alarm tints.
+- padEmpty / swamp end shots are a bit murky; give ending shots one clear subject.
+- Render takes ~25 min at 71 s; start it early.
+- Windsor YouTube limit (1/day) is now the bottleneck: films and reels compete for one slot. Check the YouTube queue in posted.md first.
