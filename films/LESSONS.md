@@ -34,3 +34,12 @@ Improve next time:
 - padEmpty / swamp end shots are a bit murky; give ending shots one clear subject.
 - Render takes ~25 min at 71 s; start it early.
 - Windsor YouTube limit (1/day) is now the bottleneck: films and reels compete for one slot. Check the YouTube queue in posted.md first.
+
+## From film4 (WannaCry kill switch, 2026-12-11)
+Fixed from film3's list: no smoke at all (clean frames), dark teal/navy walls + weak red point lights so alarm red stays on the screens instead of tinting the room pink (first stills had a pink floor from a light floor colour — darkened it), every ending shot has one clear subject (hero celebrating, then the ransom screen), face shots kept at fov 62–64 from ~2.2 m or 3+ m at fov 44–52, render started early (2,107 frames took ~9 min, much faster than film3), loudness verified at -14.0 LUFS / -3.2 dBTP (raised 0.75 dB after measuring -14.7).
+New this time: 37 cuts in 70 s (avg 1.9 s), 6 sets (hospital ward, hospital exterior + ER, holo globe, cyber void, bedroom, seaside street) + an infographic corner; a villain character (spiky red virus with eyes) that the audience can follow, makes an abstract worm/kill switch readable; story told hero vs villain; loop ending (no voice CTA — follow line in caption; last shot returns to the cover's ransom screen); cover text repeats the hook for muted viewers; on-screen text props (ransom note, $10.69 checkout, "NOBODY OWNS IT" sign) carry facts visually.
+Improve next time:
+- Over-the-shoulder shots of a seated bean are dominated by the back of the head; put the camera higher/further (3 m+) or show the screen from the side.
+- Frame 0 showed the ransom timer at "3d 00:00:00": check what texture state the cover frame draws (draw with t+1 s).
+- The street/walk shots are good but short; a few more "life" details (people, cars) would sell the place.
+- Keep the YouTube queue in mind: films now wait ~3 days for a Windsor slot; Thomas could upgrade Windsor or upload the film to YouTube himself if he wants same-day Shorts.
