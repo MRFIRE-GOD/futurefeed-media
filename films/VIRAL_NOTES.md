@@ -39,3 +39,23 @@ Story structures
 3. End with a twist/insight, not a like/subscribe ask mid-video (one short follow line at the very end only).
 
 Used in film3: cover = explosion + "ONE NUMBER BLEW UP THIS ROCKET"; opening line is the explosion; but-chains on backup computer; twist ending ("that code had no job at all"); title stacks time + number + payoff, no question in title.
+
+## 2026-12-11 (research for film4)
+Sources: vidIQ title-formula study (Jul 2026, vidiq.com/research/youtube-title-formulas-study), virvid.ai (looping structure for Shorts retention 2026), dev.to "Hook Engineering: the first 3 seconds" (2026), vidIQ viral hooks for Shorts 2026.
+
+Hook patterns
+1. Curiosity gap + visual pattern interrupt together (reported ~47% better 3-s retention than either alone): a shocking image that changes within the first second + a line that opens a question.
+2. Scroll-or-stay decision on Shorts is ~2.3 s (Reels ~1.4 s): the whole hook line must land by ~2 s; no setup words before the subject.
+3. Hook must work on mute (big on-screen text on frame 0 says the same thing as the voice).
+
+Title patterns
+1. Age / tenure frame (>2x): "A 22-year-old ..." — credibility/surprise from who did it.
+2. "How X did a surprising thing" narrative payoff (~2x); stacking 3 frames (age + specific number + twist) gives the biggest outliers.
+3. Avoid question-ending titles (0.82x) and plain how-to; concrete story promise beats buzzwords.
+
+Story structures
+1. Loop: end on a verbal callback to the opening line + a final frame that matches the first frame, so the replay feels seamless (replays count toward retention).
+2. No "follow for more" voice CTA at the end: it breaks the loop — put the CTA in the caption/description and a small on-screen tag instead.
+3. Villain -> chaos -> unlikely hero -> accidental twist; one new surprising beat every 5–7 s.
+
+Used in film4 (WannaCry kill switch): frame 0 = red ransom screens + "HE STOPPED IT FOR $10"; hook line = scale + unlikely hero; no voice CTA; last line calls back to the first and the final shot returns to the hospital screens; title "A 22-year-old stopped a global cyberattack for $10. By accident".
