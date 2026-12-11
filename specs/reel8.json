@@ -1,0 +1,46 @@
+{
+ "slug": "futurefeed-reel8",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Your ChatGPT chats can <lime>train</lime> it.",
+   "sub": "On by default. Here's the off switch.",
+   "say": "Your ChatGPT chats can be used to train it. And that's on by default."
+  },
+  {
+   "type": "list",
+   "chip": "THE FIX",
+   "title": "Turn <lime>this</lime> off:",
+   "items": [
+    "Settings",
+    "Data controls",
+    "Improve the model for everyone: OFF"
+   ],
+   "say": "Here's the off switch. Go to Settings, then Data controls, and turn off, Improve the model for everyone."
+  },
+  {
+   "type": "list",
+   "chip": "ONE-OFF SECRETS",
+   "title": "Use <lime>Temporary chat</lime>",
+   "items": [
+    "Not used for training",
+    "Doesn't update memory"
+   ],
+   "say": "Asking something private just once? Start a Temporary chat. It's not used for training, and it doesn't update ChatGPT's memory."
+  },
+  {
+   "type": "list",
+   "chip": "PRO TIP",
+   "title": "Careful with <lime>thumbs up</lime>",
+   "items": [
+    "Feedback can still share that chat",
+    "Never paste passwords"
+   ],
+   "say": "One catch. Rating an answer with thumbs up or down can still share that chat. And never paste passwords, ever."
+  },
+  {
+   "type": "cta",
+   "say": "Follow Future Feed for one new AI trick every day."
+  }
+ ]
+}
