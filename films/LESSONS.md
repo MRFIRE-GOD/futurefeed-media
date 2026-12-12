@@ -3,6 +3,7 @@
 ## From film1 (Deep Blue, 2026-12-08)
 Worked: night-city opener with a lit floor, server-aisle dolly, scoreboard as a story beat, lights-out ending, word captions with lime current word.
 Improve next time:
+- STATS (2026-12-12, first 5 days): films hold viewers 19–27 s on average vs 3–5 s for tip Reels — stories are what works. WannaCry (348 reach, 27 s avg watch) is the best film so far: a young underdog + 'by accident' twist + a clear stake. Zero comments on everything: END THE VOICEOVER WITH A SPOKEN QUESTION that can be answered in one word (e.g. 'Would you have trusted the computer? Yes or no?') and show it as the last caption.
 - PACING (Thomas, top priority): shots stayed on one place too long. Cut every 1.5–3 s, give each narration line 2–3 different angles/places, and never hold a static frame. Show actions on screen (walking, typing, moving pieces, crowds reacting), not people standing still.
 - Faces are flat decals: they look odd from the side. Curve them (sphere cap) or keep cameras in front.
 - Characters barely move. Add a real walk cycle, more gestures, reactions from side characters.
