@@ -1,0 +1,28 @@
+{
+ "slug": "futurefeed-reel9",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "AI rated my interview answer <lime>5/10.</lime>",
+   "sub": "Then it fixed it.",
+   "say": "AI just rated my interview answer five out of ten. And then it fixed it."
+  },
+  {
+   "type": "chat",
+   "chip": "BEFORE → AFTER",
+   "msgs": [["me", "I'm a hard worker."], ["ai", "5/10. Too vague. Try: \"I ran the till alone every Saturday.\""]],
+   "footer": "Proof beats <lime>adjectives.</lime>",
+   "say": "I said, I'm a hard worker. It said, too vague. Give proof."
+  },
+  {
+   "type": "prompt",
+   "text": "Here's a job ad. Interview me for it, one question at a time. Score each answer /10 and show a better version.",
+   "say": "Paste the job ad and say: interview me, one question at a time, score each answer, and show me a better one."
+  },
+  {
+   "type": "cta",
+   "title": "What job are you<br><lime>going for?</lime>",
+   "say": "So what job are you going for? Tell me in one word."
+  }
+ ]
+}

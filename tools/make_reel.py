@@ -77,6 +77,7 @@ html,body{{margin:0;background:#0B0B10}}
 .bar{{position:absolute;bottom:0;left:0;height:10px;background:#C6FF3D}}
 h1,h2{{font-family:SG;font-weight:700;margin:0;letter-spacing:-0.03em}}
 .lime{{color:#C6FF3D}}
+.scene p{{text-shadow:0 0 24px #0B0B10,0 0 12px #0B0B10,0 0 4px #0B0B10}}
 .chip{{align-self:flex-start;background:#C6FF3D;color:#0B0B10;font-weight:600;font-size:40px;padding:14px 30px;border-radius:999px}}
 .item{{display:flex;gap:32px;align-items:center;font-size:58px;font-weight:600;line-height:1.2}}
 .num{{width:104px;height:104px;border-radius:50%;background:#C6FF3D;color:#0B0B10;font-family:SG;font-size:56px;display:flex;align-items:center;justify-content:center;flex:none}}
