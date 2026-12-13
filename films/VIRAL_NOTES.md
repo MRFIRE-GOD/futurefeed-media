@@ -59,3 +59,23 @@ Story structures
 3. Villain -> chaos -> unlikely hero -> accidental twist; one new surprising beat every 5–7 s.
 
 Used in film4 (WannaCry kill switch): frame 0 = red ransom screens + "HE STOPPED IT FOR $10"; hook line = scale + unlikely hero; no voice CTA; last line calls back to the first and the final shot returns to the hospital screens; title "A 22-year-old stopped a global cyberattack for $10. By accident".
+
+## 2026-12-13 (research for film5)
+Sources: vidIQ title-formula study (Jul 2026, vidiq.com/research/youtube-title-formulas-study), AIR Media-Tech title study of 18,080 channels across 11 niches (air.io, 2026), dev.to "The YouTube Shorts algorithm in 2026" (viewed-vs-swiped, VTR, rewatch), dev.to "Instagram Reels algorithm 2026: the 3 ranking factors" (watch time, likes/reach, DM sends), shortsfast.com (first frame + first line + answer must agree).
+
+Hook patterns
+1. Number + time-box in the first sentence ("lost $460 million in 45 minutes"): most swipes happen in the first ~2 s, so the hook line must be a complete shocking fact by then — no date, no name, no setup first.
+2. First frame, first line and title must agree (same number on screen, in the voice and in the title) so the viewer feels the promise is kept immediately.
+3. Name a villain/object the viewer can follow in line 2 ("one server nobody updated" -> a sleeping zombie code character) to turn an abstract bug into a character.
+
+Title patterns
+1. 30–50 characters performs best in almost every niche (AIR study); keep the full hook before ~45 chars.
+2. Specific numbers help in tech/business titles when they make a concrete promise (not decorative "7 tips"); curiosity language is the most consistent positive across niches.
+3. Still avoid question-ending titles; put the question in the last line/caption.
+
+Story structures
+1. Open on the end (loss counter), rewind ("Days earlier..."), then a chain of "and then it got worse" beats (warning emails ignored -> market opens -> the fix makes it worse) — each beat raises stakes every ~4–6 s.
+2. Retention (VTR) and rewatches are the top Shorts signals: end on a callback to the opening frame so the loop replays.
+3. Debate ending drives comments and DM sends: a fair two-sided one-word question ("Who's to blame: the technician or the company?") instead of a yes/no.
+
+Used in film5 (Knight Capital, 1 Aug 2012): cover = red trading floor + "-$460,000,000 IN 45 MINUTES"; hook line = number + time box; zombie-code villain; "it gets worse" chain; blame debate question; last shot returns to the cover image.

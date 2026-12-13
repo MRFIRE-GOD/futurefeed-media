@@ -1,0 +1,19 @@
+[
+ [[["floorRed",0.5],["counterHook",0.5]], "This company lost 460 million dollars in 45 minutes."],
+ [[["rackHook",0.55],["zombieHook",0.45]], "Because of one server nobody updated."],
+ [[["exterior",0.45],["floorWide",0.55]], "August 1st, 2012. Knight Capital makes about one in every ten stock trades in America."],
+ [[["techWalk",0.34],["install",0.36],["skipped",0.3]], "Days earlier, a technician puts new code on eight servers. But one gets skipped."],
+ [[["crate",0.55],["sleep",0.45]], "On that eighth server, old code is still hiding. Unused since 2003."],
+ [[["switch",0.55],["twitch",0.45]], "And the new code flips the exact switch that wakes it up."],
+ [[["inbox",0.5],["ignore",0.5]], "That morning, 97 warning emails go out. Nobody acts on them."],
+ [[["clock",0.5],["wake",0.5]], "9:30. The market opens. The zombie code wakes up."],
+ [[["spray",0.5],["tickers",0.5]], "Four million trades in 154 stocks. And it won't stop."],
+ [[["engineers",0.5],["pull",0.5]], "Engineers pull the new code off the other seven servers."],
+ [[["worse",0.45],["giant",0.55]], "That makes it worse. Now even more orders wake the zombie."],
+ [[["money",0.5],["counter",0.5]], "About 10 million dollars, gone every minute."],
+ [[["stops",0.4],["pile",0.6]], "When it finally stops, Knight is stuck with nearly 7 billion dollars of trades it never wanted."],
+ [[["sell",0.5],["chart",0.5]], "Getting out costs 460 million. The share price falls by more than half."],
+ [[["investors",0.5],["sold",0.5]], "Investors rush in 400 million to save it. Months later, a rival buys the company."],
+ [[["lone",0.5],["techSad",0.5]], "All because one server out of eight never got the update."],
+ [[["blame",0.55],["endLoop",0.45]], "So who's to blame? The technician, or the company? One word."]
+]
