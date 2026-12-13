@@ -44,3 +44,15 @@ Improve next time:
 - Frame 0 showed the ransom timer at "3d 00:00:00": check what texture state the cover frame draws (draw with t+1 s).
 - The street/walk shots are good but short; a few more "life" details (people, cars) would sell the place.
 - Keep the YouTube queue in mind: films now wait ~3 days for a Windsor slot; Thomas could upgrade Windsor or upload the film to YouTube himself if he wants same-day Shorts.
+
+## From film5 (Knight Capital, 1 Aug 2012, 2026-12-13)
+Fixed from film4's list: no over-the-shoulder shots (traders face the camera behind side-mounted monitors, the inbox is a straight-on insert, engineers in profile); frame 0 checked and fixed (counter hidden behind the cover text, a red screen flash that washed out frame 0 moved to 0.1–0.5 s, cover panel with a dark backing so the title reads over the ticker); street has life (4 moving cars, 5 walking pedestrians, investors walking to camera); loudness target raised (-13.4 target -> measured -14.5 LUFS, -4.1 dBTP).
+New this time: 35 cuts in 69 s (avg 2.0 s), 4 sets (trading floor, server aisle, code void, exchange street) + 4 inserts (office corner, pile of trades, share-price board, blame podiums); a villain character again (green "zombie code" from 2003 sleeping in a crate, woken by a "new code" bot flipping the old switch) — makes a dormant-code bug readable; on-screen state carries facts (racks lighting green 1–7, rack 8 "NOT UPDATED", inbox counter to 97, loss counter, clock to 9:30); debate ending ("Who's to blame? The technician, or the company? One word.") instead of yes/no; loop back to the cover image.
+Learned / improve next time:
+- Portrait again: wide boards (ticker, loss counter) were cropped at first — design every board/screen portrait or near-square (ticker became one column; counter 2-line).
+- THREE.Sprite labels with depthTest:false float over everything (crate label covered the zombie). Use depth-tested planes (labelPlane) for text attached to objects; sprites only for free-floating titles.
+- Check where extras walk: pedestrians/engineers/flying planks passed right in front of the camera in 3 shots (frames turned into one giant blob). Keep moving props out of the camera's first 2 m.
+- Flying cubes in front of a face hide the character; launch particles from the sides/behind.
+- The engineers' "pull the code" shot is still the weakest (small figures, action unclear); next time show one clear close action (a hand pulling a cable, a screen going dark).
+- Render: 2,072 frames ~17 min; stills of every shot took 3 rounds of fixes — budget for it.
+- YouTube queue: films now wait ~2 days for a Windsor slot (film4 -> 14 Dec, film5 -> 15 Dec).
