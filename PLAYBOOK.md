@@ -38,7 +38,7 @@ Write a spec like specs/reel3.json, then run `python3 -I tools/make_reel.py spec
 4. Append a line to posted.md.
 
 ## Other platforms (Windsor)
-- YouTube: Claude always uploads to YouTube itself (Thomas, 2026-12-09). Windsor's current plan allows only 1 YouTube upload per day (resets at midnight Pacific): if today's upload is already used, schedule the upload for just after the reset and tell Thomas. Connector youtube, account 171564, upload_video (public, made_for_kids false, category 27, title < 100 chars ending in #Shorts, description with @futur-efeed and a note that it was made with AI tools).
+- YouTube: Claude always uploads to YouTube itself (Thomas, 2026-12-09). Windsor's current plan allows only 1 YouTube upload per day (resets at midnight Pacific): if today's upload is already used, schedule the upload for just after the reset and tell Thomas. Connector youtube, account 171564, upload_video (public, made_for_kids false, category 27, title < 100 chars ending in #Shorts, description with @futur-efeed and a note that it was made with AI tools). Never put the characters < or > in a YouTube title or description: YouTube rejects them ("invalid video description"); use → instead.
 - TikTok: Thomas uploads to TikTok himself. Publishing permission works, but TikTok refuses our GitHub video URLs (only domains verified for Windsor's app are allowed). So do NOT post to TikTok via Windsor: send Thomas the finished mp4 with SendUserFile plus a short TikTok caption (hook + question + 5–7 hashtags incl. #fyp), and he uploads it in the TikTok app.
 
 ## Content rules
