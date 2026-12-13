@@ -3,6 +3,9 @@
 Instagram: @futur.efeed (faceless AI-tips account). YouTube: channel "Future Feed", handle @futur-efeed (futur.efeed and future.feed were taken). In YouTube titles/descriptions use @futur-efeed, never @futur.efeed. Bio: "AI tools that actually save you time ⚡ New tricks every day."
 Audience: everyday people and students who want practical AI tricks. Language: English.
 
+## Audience
+Read AUDIENCE.md first: target 16–30, topic pillars, title/hook rules and the story bank.
+
 ## Brand
 - Background #0B0B10, text #F5F5F7, muted text #B8B8C4 / #9A9AA6, accent lime #C6FF3D, cards #16161E with #2A2A36 borders.
 - Fonts: Space Grotesk 700 (headings), Inter 400/600 (body), JetBrains Mono 500 (prompts).
