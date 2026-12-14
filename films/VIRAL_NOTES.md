@@ -79,3 +79,23 @@ Story structures
 3. Debate ending drives comments and DM sends: a fair two-sided one-word question ("Who's to blame: the technician or the company?") instead of a yes/no.
 
 Used in film5 (Knight Capital, 1 Aug 2012): cover = red trading floor + "-$460,000,000 IN 45 MINUTES"; hook line = number + time box; zombie-code villain; "it gets worse" chain; blame debate question; last shot returns to the cover image.
+
+## 2026-12-14 (research for film6)
+Sources: virvid.ai "6 viral Shorts structures for faceless channels (2026)" (story hook + reveal, reveal hooks +41% avg watch time per DriveEditor Nov 2025, hooks in first 2 s retain 19% more per Zebracat), vidIQ "Viral hooks for YouTube Shorts" (reviewed Dec 2026: engaged views are the distribution signal since 2025, stay/swipe decided in ~1 s, top Shorts keep 70–90% viewed-vs-swiped, caption-first 3–7 word on-screen hooks, loop endings), dev.to "Hook Engineering: the first 3 seconds" (2026).
+
+Hook patterns
+1. Caption-first: a 3–7 word on-screen line on frame 0 that works muted ("HE KNOCKED OUT 10% OF THE INTERNET"), the voice says the same promise in the first ~2 s.
+2. Visual change inside the first second (frozen red screens -> swarm of worms) — the frame must move before the viewer decides (~1 s).
+3. Contradiction/irony seed early that only pays off at the end (he hid his tracks at MIT -> today he teaches at MIT).
+
+Title patterns
+1. Age frame + specific number + time box ("A 23-year-old knocked out 10% of the internet in one night") — the three frames that stacked best in film4.
+2. Keep the full promise in the first ~45 characters; no question at the end of the title.
+3. Curiosity without clickbait: the claim must be literally true and checkable (10% = ~6,000 of ~60,000 machines).
+
+Story structures
+1. Story hook + reveal: open at the most dramatic moment, withhold the resolution, pay off in the last ~10 s (the twist: he is now an MIT professor).
+2. A visual or story change every 2–3 s; a new rewarding beat every 5–7 s ("one rule" -> "that rule is the mistake" -> "the warning can't get through").
+3. Moral one-word debate ending ("Should he have gone to prison? Yes or no?") + last frame loops to the cover map.
+
+Used in film6 (Morris worm, 2 Nov 1988): cover = red network wall swarming with worms + "HE KNOCKED OUT 10% OF THE INTERNET"; worm villain character; but-chain (one rule -> pile-up -> unplug -> warning stuck); MIT irony twist; yes/no prison question; loop to cover.
