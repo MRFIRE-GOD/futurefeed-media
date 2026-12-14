@@ -56,3 +56,13 @@ Learned / improve next time:
 - The engineers' "pull the code" shot is still the weakest (small figures, action unclear); next time show one clear close action (a hand pulling a cable, a screen going dark).
 - Render: 2,072 frames ~17 min; stills of every shot took 3 rounds of fixes — budget for it.
 - YouTube queue: films now wait ~2 days for a Windsor slot (film4 -> 14 Dec, film5 -> 15 Dec).
+
+## From film6 (Morris worm, 2 Nov 1988, 2026-12-14)
+Fixed from film5's list: all on-object text is depth-tested labelPlane meshes (verdict boards, "ALREADY INFECTED!" bubble, INTERNET panel label) — no floating sprites; the "pull the code" weakness answered with one clear close action (hand closing on the internet plug, then the plug yanked out with sparks and the panel LEDs going dark); moving props kept out of the camera's first 2 m (worm launch stops 1 m from the lens, running admins stop 3.5 m away); boards designed portrait (counter 640x760, "1 in 7" card 600x760); loudness verified -14.0 LUFS / -2.4 dBTP (rendered at -14.5, then +0.55 dB on the audio only).
+New this time: 33 cuts in 69 s (avg 2.1 s, longest 3.2 s), 6 sets (network wall, worm close-up corner, snowy campus night/day, dorm room, 1980s machine room, courtroom, lecture hall); a cute-but-villainous worm character that hatches, knocks, rolls the 1-in-7 card and piles onto machines — the bug ("copy anyway, one time in seven") is shown as a dice card that lands on 7; cover = red network wall + caption-first "HE KNOCKED OUT 10% OF THE INTERNET" with a darker panel (0.88) so the title reads over a busy image; irony twist (hid at MIT -> teaches at MIT); yes/no prison question; loop to the cover wall.
+Learned / improve next time:
+- BUG: `parent.add(mesh).rotation.x = ...` rotates the PARENT (add() returns the parent) — it laid the whole network wall flat. Always create the mesh, set its rotation, then add it.
+- Seated characters at a side-wall desk show the back of the head; turn them ~30° toward the camera (rotation -1.05 instead of -π/2) and keep the camera on the screen side.
+- Judge behind a tall bench: raise the character so the arms/gavel clear the bench top.
+- Render ran ~22 min for 2,072 frames (machine room + network wall with many worms are the slow sections).
+- YouTube queue still ~2 days behind (film6 -> 16 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
