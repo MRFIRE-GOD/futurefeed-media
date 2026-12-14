@@ -1,0 +1,44 @@
+{
+ "slug": "futurefeed-reel10",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "AI scored how I asked for more pay: <lime>8/10.</lime>",
+   "sub": "Practise before the real talk.",
+   "say": "AI just scored how I asked for more money. Eight out of ten. Here's how.",
+   "shot": "close"
+  },
+  {
+   "type": "chat",
+   "chip": "PRACTICE ROUND",
+   "msgs": [
+    [
+     "ai",
+     "We can offer $16 an hour."
+    ],
+    [
+     "me",
+     "Similar jobs pay $18. Can you get closer?"
+    ],
+    [
+     "ai",
+     "8/10. Clear number, clear reason."
+    ]
+   ],
+   "footer": "A number + <lime>a reason.</lime>",
+   "say": "AI plays the boss. I counter with a number and a reason. Then it scores me.",
+   "shot": "medium"
+  },
+  {
+   "type": "prompt",
+   "text": "Play a tough hiring manager. Offer me a pay rate for [job]. Let me negotiate, push back once, then score my ask /10.",
+   "say": "Copy this. It plays a tough manager, pushes back, then scores your ask.",
+   "shot": "desk"
+  },
+  {
+   "type": "cta",
+   "title": "Would you ask<br>for more?<br><lime>Yes or no?</lime>",
+   "say": "Would you ask for more? Yes or no?"
+  }
+ ]
+}
