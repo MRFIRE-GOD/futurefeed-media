@@ -99,3 +99,23 @@ Story structures
 3. Moral one-word debate ending ("Should he have gone to prison? Yes or no?") + last frame loops to the cover map.
 
 Used in film6 (Morris worm, 2 Nov 1988): cover = red network wall swarming with worms + "HE KNOCKED OUT 10% OF THE INTERNET"; worm villain character; but-chain (one rule -> pile-up -> unplug -> warning stuck); MIT irony twist; yes/no prison question; loop to cover.
+
+## 2026-12-15 (research for film7)
+Sources: Social Media Examiner "YouTube Shorts hooks and curiosity loops that explode your views" (audio/visual/text hooks, open loops, but/therefore chains, ~1,000-viewer test pool), vidIQ "10 types of YouTube titles that go insanely viral" (2026 analysis of 4M+ videos: caught-on-camera titles >4x, transformation titles >3x, specific story promises beat generic formulas), SocialPilot "Instagram Reels algorithm (Sept 2026)" (watch time, likes per reach, sends per reach = strongest signal for non-followers; movement or text within ~500 ms; under 3 min for discovery).
+
+Hook patterns
+1. Pair two unexpected elements in the first 2 s ("Two pizzas. Over one billion dollars.") — a contrast the brain has to resolve opens the loop instantly.
+2. Text hook on frame 0 that states the paradox as an equation ("2 PIZZAS = $1.2 BILLION") + visible motion inside 0.5 s (coins raining) for Reels.
+3. Delay the answer: the hook promises "how?", the reveal (the price board counting to $1.26B) is held until ~80% of the video.
+
+Title patterns
+1. Transformation (>3x): "[small thing] became [huge thing]" — "His $41 pizza order became worth $1.2 billion".
+2. Specific numbers that make a concrete, checkable promise; keep it under ~50 characters.
+3. No question at the end of the title; the question goes in the last line and caption.
+
+Story structures
+1. But/therefore chain: he makes coins -> BUT they're worthless -> THEREFORE he offers 10,000 for pizza -> BUT nobody takes it -> THEN a 19-year-old does -> BUT the price explodes.
+2. Two-character payoff: the seller's fate (no regrets) AND the buyer's fate (road trip) — two mini-twists in the last 15 s.
+3. Shareable debate ending for DM sends: "Keep, or eat?" (one word, no right answer), loop back to the cover pizzas.
+
+Used in film7 (Bitcoin Pizza Day, 22 May 2010): cover = open pizzas on a coin mountain + "2 PIZZAS = $1.2 BILLION"; price tower as a rising-rocket chart; counter reveal; keep-or-eat question; loop to the cover.
