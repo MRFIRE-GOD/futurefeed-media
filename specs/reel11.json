@@ -1,0 +1,34 @@
+{
+ "slug": "futurefeed-reel11",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "AI found a <lime>$60 fee</lime> hiding in my gym contract.",
+   "sub": "Before I signed.",
+   "say": "AI just found a sixty dollar fee hiding in my gym contract. Before I signed.",
+   "shot": "close"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT IT FOUND",
+   "msgs": [
+    ["me", "Any hidden costs in this?"],
+    ["ai", "Yes: $60 to cancel. Auto-renews every year. Price can rise after 12 months."]
+   ],
+   "footer": "Read it <lime>before</lime> you sign.",
+   "say": "A cancel fee, auto renewal, and a price rise after a year.",
+   "shot": "medium"
+  },
+  {
+   "type": "prompt",
+   "text": "List every fee, auto-renewal and cancel rule in this contract, in plain words. What should I ask before I sign?",
+   "say": "Paste the small print or a screenshot, and ask this. Works for phone plans and rentals too.",
+   "shot": "desk"
+  },
+  {
+   "type": "cta",
+   "title": "Ever been caught<br>by a hidden fee?<br><lime>Yes or no?</lime>",
+   "say": "Ever been caught by a hidden fee? Yes or no?"
+  }
+ ]
+}
