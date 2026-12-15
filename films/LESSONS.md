@@ -66,3 +66,15 @@ Learned / improve next time:
 - Judge behind a tall bench: raise the character so the arms/gavel clear the bench top.
 - Render ran ~22 min for 2,072 frames (machine room + network wall with many worms are the slow sections).
 - YouTube queue still ~2 days behind (film6 -> 16 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
+
+## From film7 (Bitcoin Pizza Day, 22 May 2010, 2026-12-15)
+Fixed from film6's list: seated characters face the camera (desk turned toward the lens, monitor angled to his side so the face is never hidden; no back-of-head shots); every "text on an object" is a depth-tested labelPlane; widened shots that were too close (shrug, door, typing); handoff shot staged in profile with 1.5 m between the two characters so they don't overlap; fonts awaited with top-level `await document.fonts.load(...)` before any canvas label is drawn (labels no longer risk the fallback font).
+New this time: a new pillar (money & tech) after six hack/disaster films, and a brighter, warmer palette (sunset Florida street, sunny California room, desert road) instead of red alarm rooms; 35 cuts in 72 s (avg 2.06 s, longest 2.7 s), 7 places (coin vault, Florida street, office + shop, forum void, teen room, price tower, desert road); facts carried by props (real forum posts typed out with dates, calendar flipping 19→20→21, order screen "$25 → FLORIDA", balance scale "= $41", price tower $0.004 → $1 → $1,000 → $126,000, counter to $1,262,100,000); upbeat pluck music in a major key with a riser under the price rocket; keep-or-eat debate ending (no right answer → comments/DM sends); loop to the cover pizzas. Loudness -14.1 LUFS / -1.6 dBTP (+0.3 dB after measuring -14.3).
+Learned / improve next time:
+- Props inside a box are hidden by the box's own front face (GPU behind an opaque PC side): put the visible part in front of the face or build the case from panels.
+- Objects added to an offset group (SHOP at x=20) take LOCAL coordinates — adding the offset again put the cashier 20 m away. Check every "insert corner" in stills.
+- Coin rain in front of a text board covers the numbers: keep falling props behind boards (or off) in reveal shots.
+- Portrait width again: any pair of side-by-side labels must fit in ±1.2 m at ~5 m (fov 54). Laid-out boards above the subject work better than boards to the left/right.
+- Cover with opened pizza boxes: the lid backs are plain kraft — next time print something on the inside of lids or show the pizzas from higher so the cover is less "two beige walls".
+- Render took ~32 min for 2,164 frames (instanced coin mounds + street are slow); still start it early.
+- YouTube queue still 2 days behind (film7 -> 17 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
