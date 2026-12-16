@@ -78,3 +78,15 @@ Learned / improve next time:
 - Cover with opened pizza boxes: the lid backs are plain kraft — next time print something on the inside of lids or show the pizzas from higher so the cover is less "two beige walls".
 - Render took ~32 min for 2,164 frames (instanced coin mounds + street are slow); still start it early.
 - YouTube queue still 2 days behind (film7 -> 17 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
+
+## From film8 (2020 Twitter hack, 15 Jul 2020, 2026-12-16)
+Fixed from film7's list: no prop hidden inside a box (every board/screen plane sits in front of its frame; caught two z-fighting boards in stills — the board face must be in front of the backing box's front face, not level with it); the insert corner (empty security-chief office inside the HQ group) uses LOCAL coordinates only; falling coins drop BEHIND the wallet counter board and only show where they enter the jar, so the numbers stay clean; every text pair is stacked vertically (TOO MUCH? over TOO LITTLE?, verdict boards above the defendant), and the login page insert is cropped to a portrait-friendly box via UVs; cover is a high-contrast printed image (wall of white account cards with red HACKED stamps) instead of plain surfaces.
+New this time: tighter 68 s (was 72) per this week's research (stories do best ~30–60 s); 32 cuts (avg 2.1 s, longest 3.0 s), 8 places (account-card wall, teen's room at night, worker's home office, city plaza, scam-wallet jar, "inside" admin-tool void with a STAFF ONLY gate, HQ panic room + empty security-chief office, court); famous-names hook (Obama. Elon Musk. Apple.) + age twist; a "how? — with a phone call" re-hook at ~12 s; facts carried by props (scam tweet text on every card, FAKE stamp on the login page, counters 130 → 45, wallet $0 → $117,000, EMPTY FOR 7 MONTHS sign, tumbleweed + chair spin for the comic beat); speech bubbles for the phone call; fairness debate ending; loop back to the cover. Loudness -14.1 LUFS / -1.4 dBTP (+0.5 dB after measuring -14.5).
+Learned / improve next time:
+- A plane at z = half the backing box's depth z-fights (counter showed black in stills): put face planes at least 0.03 in front of the box face.
+- A hood made of a sphere cap covers the face; cut a front opening (phiStart/phiLength) and use DoubleSide.
+- A strong cyan monitor light turns faces blue; keep it ~1.2 and add a warm fill on the face.
+- Phone-to-ear poses read badly on bean arms (arm hides behind the head); show the phone held in front instead.
+- Characters entering from a door must end inside the frame width (~±1.5 m at 5 m, fov 58) — first police stills had both cops off-frame.
+- Render: 2,033 frames ~32 min.
+- YouTube queue still 2 days behind (film8 -> 18 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
