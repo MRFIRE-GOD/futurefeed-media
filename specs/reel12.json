@@ -1,0 +1,34 @@
+{
+ "slug": "futurefeed-reel12",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "AI graded my essay with the real rubric: <lime>C+.</lime>",
+   "sub": "Before my teacher did.",
+   "say": "AI just graded my essay with the teacher's rubric. C plus. Before my teacher saw it.",
+   "shot": "close"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT IT FOUND",
+   "msgs": [
+    ["me", "Grade this with the rubric."],
+    ["ai", "Argument: B. Evidence: C, 2 claims have no source. Fix those first."]
+   ],
+   "footer": "Fix the <lime>weakest</lime> part first.",
+   "say": "It grades every part, and tells me what's dragging my grade down.",
+   "shot": "medium"
+  },
+  {
+   "type": "prompt",
+   "text": "Here's the rubric and my essay. Grade each part like a strict teacher. List the 3 fixes that raise my grade most. Don't rewrite it.",
+   "say": "Paste the rubric and your draft, and ask this. You still do the fixes.",
+   "shot": "desk"
+  },
+  {
+   "type": "cta",
+   "title": "Would you<br>try this before<br>you hand in?<br><lime>Yes or no?</lime>",
+   "say": "Would you try this before you hand in? Yes or no?"
+  }
+ ]
+}
