@@ -119,3 +119,23 @@ Story structures
 3. Shareable debate ending for DM sends: "Keep, or eat?" (one word, no right answer), loop back to the cover pizzas.
 
 Used in film7 (Bitcoin Pizza Day, 22 May 2010): cover = open pizzas on a coin mountain + "2 PIZZAS = $1.2 BILLION"; price tower as a rising-rocket chart; counter reveal; keep-or-eat question; loop to the cover.
+
+## 2026-12-16 (research for film8)
+Sources: EasyViral "What viral faceless Shorts have in common: 8 patterns for 2026" (updated 20 Oct 2026: 3-layer first second = visual + on-screen text + audio; mid-action start; stories run best at 30–50 s with the payoff timed near the loop point; 120–170 words per 45–60 s), vidIQ "Viral hooks for YouTube Shorts: 18 ideas that stop the scroll in 2026", FermainPariz/dev.to "Instagram Reels strategy 2026" (40%+ of Reels watched muted, hook inside 1–2 s, completion beats length, DM/Story shares weighted heavily, caption question for comments), plus our own stats (WannaCry: young underdog + stakes = best film).
+
+Hook patterns
+1. Name-stack: three instantly recognisable names in the first 2 s ("Obama. Elon Musk. Apple.") then the twist subject ("By a 17-year-old") — recognition stops the thumb, the age opens the loop.
+2. Three layers in the first second: the image (famous accounts flipping to HACKED), the frame-0 text (works muted) and the voice all say the same thing.
+3. Mid-action start: open while the scam is already going out, explain later ("So how did a teenager take over Twitter? With a phone call.") — a question-and-answer beat at ~10 s re-hooks the people who stayed.
+
+Title patterns
+1. Age frame + famous names + time box: "A 17-year-old hacked Obama, Elon Musk and Apple in one day".
+2. Names do the curiosity work — no adjectives ("shocking", "insane") needed; keep it literally true.
+3. Question stays out of the title; it goes in the last line + caption.
+
+Story structures
+1. Mid-action open -> "how?" question -> method reveal (a phone call, a fake login page) -> escalation (130 accounts, money pouring in) -> the company panics -> twist (nobody was guarding the door) -> consequence -> debate.
+2. Keep it tighter: stories do best at 30–60 s; aim ~60 s with a payoff at ~80% and the loop point right after the question.
+3. Debate ending with two one-word answers ("Too much, or too little?") — fairness questions get comments from both sides.
+
+Used in film8 (2020 Twitter hack, 15 July 2020).
