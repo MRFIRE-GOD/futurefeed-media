@@ -90,3 +90,14 @@ Learned / improve next time:
 - Characters entering from a door must end inside the frame width (~±1.5 m at 5 m, fov 58) — first police stills had both cops off-frame.
 - Render: 2,033 frames ~32 min.
 - YouTube queue still 2 days behind (film8 -> 18 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
+
+## From film9 (Microsoft Tay, 23–24 Mar 2016, 2026-12-17)
+Fixed from film8's list: phones held in front of the chest in every crowd shot (no phone-to-ear poses); monitor light kept at ~1.1 with a warm bulb fill in the troll basement (faces read, no blue/green wash); every face/screen plane sits in front of its backing box (no z-fighting on the wall screens, boards or the forum board); hoods cut open at the front; extras that come within 2 m of the lens are hidden automatically (people/China crowd), so no giant blobs; added a "name@fraction" option to `build.py stills` to check any moment of a shot, not just 60%.
+New this time: back to the AI pillar (first since film1); an original AI character with a curved SCREEN FACE (canvas texture on a cylinder segment) whose moods carry the story — happy → curious → glitchy red → sleeping → dizzy spiral; one character, many emotions, and it makes a perfect cover (red glitch face + toxic bubbles + "THE INTERNET BROKE THIS AI IN 16 HOURS"); hateful content shown only as censored red bubbles (#@%!) — safe for the platforms but still readable; 33 cuts in 65 s (avg 1.98 s, longest 2.5 s), 6 places (chat void, launch lab + console corner, city plaza with billboard, troll basement, night control room + plug corner, Chinese night street with lanterns); a re-hook at ~14 s ("But Tay has one weak spot"); music switches from bright major synth-pop to a dark minor pulse exactly when her face turns red, back to warm for the China twist; two twists at the end (40 million users in China, then the comic accidental comeback). Loudness -14.0 LUFS / -2.5 dBTP (+0.45 dB on the audio after measuring -14.4).
+Improve next time:
+- Close-ups at a console: the button between camera and face hid the mouth — keep the camera at face height and the character raised; put props under the hand that uses them (button moved to his right hand).
+- The plug-pull insert is clear but small; a tighter, slower 2-shot (grab → yank) would sell the "pull the plug" beat more.
+- Text on a big wall screen + a speech bubble with the same text in one frame is redundant; blank the screen when a bubble carries the line.
+- Lanterns/bubbles crossing in front of a counter board hid its header; hide foreground decor rows in board reveal shots.
+- Render took ~20 min for 1,957 frames.
+- YouTube queue still 2 days behind (film9 -> 19 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
