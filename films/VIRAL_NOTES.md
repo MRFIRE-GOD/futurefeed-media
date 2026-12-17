@@ -139,3 +139,23 @@ Story structures
 3. Debate ending with two one-word answers ("Too much, or too little?") — fairness questions get comments from both sides.
 
 Used in film8 (2020 Twitter hack, 15 July 2020).
+
+## 2026-12-17 (research for film9)
+Sources: virvid.ai "The first 3 seconds: hook structures that stop the scroll on faceless Shorts (2026)" (five hook types: bold claim, curiosity gap, micro-story, visual shock, direct question; first spoken word within ~0.5 s; 70–90% viewed-vs-swiped is the healthy range, under 60% distribution collapses; 60%+ watch muted, so every hook needs on-screen text; avg ~14 s before a swipe), shortsfast.com "Faceless Shorts hooks & retention 2026" (question / mistake / answer-first openings; the first frame, first line and the rest must agree), vidIQ "Viral hooks for YouTube Shorts: 18 ideas (2026)", easyviral.ai "We analyzed 500 viral faceless Shorts".
+
+Hook patterns
+1. Time-box shock as the very first words: "Sixteen hours." — a number the brain has to resolve, spoken inside 0.5 s, with the same promise on frame 0 ("THE INTERNET BROKE THIS AI IN 16 HOURS").
+2. Visual shock on frame 0: the character's face is already glitching red; the cute version appears only after the rewind, so the contrast (sweet → broken) is the loop.
+3. Micro-story re-hook at ~14 s: "But Tay had one weak spot." — a curiosity gap right when the average viewer would swipe (~14 s).
+
+Title patterns
+1. "[Who] [did what] in [tiny time box]" — "The internet broke Microsoft's AI in 16 hours".
+2. Familiar name + small number does the curiosity work, no adjectives; claim literally true and sourced.
+3. Keep the question for the last line and caption, never the title.
+
+Story structures
+1. Cold open on the ending (shutdown) → rewind to the launch → sweet start → weak spot → collapse → shutdown → twist → comic epilogue → debate.
+2. One clear promise ("how did it break so fast?") paid off at ~60% (repeat-after-me + trolls), then a second, lighter twist (the accidental comeback) to reward people who stayed.
+3. Blame-debate ending with two one-word options ("The AI, or the people?") + loop to the cover frame.
+
+Used in film9 (Microsoft Tay, 23–24 March 2016).

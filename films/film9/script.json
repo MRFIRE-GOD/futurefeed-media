@@ -1,0 +1,16 @@
+[
+ [[["hookBroken",0.45],["hookPlug",0.55]], "Sixteen hours. That's how long it took the internet to break Microsoft's AI."],
+ [[["labWide",0.34],["launchBtn",0.3],["tayBorn",0.36]], "March 23rd, 2016. Microsoft launches Tay, a chatbot that talks like a 19-year-old girl."],
+ [[["chatStream",0.5],["tayGrow",0.5]], "Its promise: the more you chat with Tay, the smarter she gets."],
+ [[["sweetTweet",0.5],["plazaHappy",0.5]], "Her first tweets are sweet. Humans are super cool, she says."],
+ [[["weakSpot",0.45],["learnFunnel",0.55]], "But Tay has one weak spot. She learns from whoever talks to her."],
+ [[["trollCave",0.45],["forumPost",0.55]], "And trolls find out. A forum post tells people to flood her with hate."],
+ [[["repeatA",0.5],["repeatB",0.5]], "Their trick? Say repeat after me, and Tay repeats anything."],
+ [[["turnRed",0.36],["plazaShock",0.34],["billboardRed",0.3]], "Within hours, the sweet chatbot is posting racist, hateful messages to the whole world."],
+ [[["counter",0.55],["flood",0.45]], "More than 95,000 tweets in just sixteen hours."],
+ [[["panicRoom",0.3],["plugPull",0.3],["lastWords",0.4]], "Microsoft pulls the plug. Her last words: See you soon, humans. Need sleep now."],
+ [[["sorryBoard",0.5],["engineersSad",0.5]], "Microsoft says it's deeply sorry for the hurtful tweets."],
+ [[["twist",0.3],["chinaStreet",0.35],["chinaCount",0.35]], "And the twist? In China, a similar Microsoft chatbot was already chatting with 40 million people."],
+ [[["wakeUp",0.34],["spam",0.33],["spamPlaza",0.33]], "A week later, Tay accidentally comes back online, and spams her followers: You are too fast, please take a rest."],
+ [[["question",0.62],["endLoop",0.38]], "So who broke Tay? The AI, or the people? One word."]
+]
