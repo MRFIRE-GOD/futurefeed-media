@@ -1,0 +1,34 @@
+{
+ "slug": "futurefeed-reel13",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "AI planned all <lime>4 of my exams</lime> in 20 seconds.",
+   "sub": "Day by day.",
+   "say": "AI just planned all four of my exams in twenty seconds. Day by day.",
+   "shot": "close"
+  },
+  {
+   "type": "chat",
+   "chip": "MY PLAN",
+   "msgs": [
+    ["me", "Plan my exams. Maths is my worst."],
+    ["ai", "Mon: Maths 1h, Bio 1h. Thu: Maths quiz again. Sun: rest. Last week: past papers."]
+   ],
+   "footer": "Worst subject <lime>first</lime>. Test, don't reread.",
+   "say": "Worst subject first, quizzes that come back, and past papers at the end.",
+   "shot": "medium"
+  },
+  {
+   "type": "prompt",
+   "text": "My exams: [subject + date]. I have 2 hours a day. Make a day-by-day plan: weakest subject first, quiz each topic again 2 and 7 days later, past papers in the last week.",
+   "say": "Paste your exam dates and your free hours, and ask this. Then just follow it.",
+   "shot": "desk"
+  },
+  {
+   "type": "cta",
+   "title": "Got exams<br>in January?<br><lime>Yes or no?</lime>",
+   "say": "Got exams in January? Yes or no?"
+  }
+ ]
+}
