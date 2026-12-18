@@ -1,0 +1,46 @@
+{
+ "slug": "futurefeed-reel14",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Same hoodie. <lime>$40 cheaper.</lime>",
+   "sub": "Found in 5 seconds.",
+   "say": "Same hoodie. Forty dollars cheaper. Found in five seconds.",
+   "shot": "close"
+  },
+  {
+   "type": "list",
+   "chip": "HOW",
+   "title": "Price-check <lime>anything.</lime>",
+   "items": [
+    "Snap it or screenshot it",
+    "Free Google app → <lime>Lens</lime>",
+    "Same item, <lime>every shop's price</lime>"
+   ],
+   "say": "Screenshot it or snap a photo. Open Lens in the free Google app, and it shows the same item in other shops, with prices.",
+   "shot": "medium"
+  },
+  {
+   "type": "chat",
+   "chip": "BEFORE YOU PAY",
+   "msgs": [
+    [
+     "me",
+     "Is this the exact same model?"
+    ],
+    [
+     "ai",
+     "Check the model number, and buy from a shop you trust."
+    ]
+   ],
+   "footer": "Cheapest ≠ <lime>legit.</lime>",
+   "say": "Just check it's the exact same model, from a shop you trust.",
+   "shot": "desk"
+  },
+  {
+   "type": "cta",
+   "title": "Last thing you<br><lime>overpaid</lime> for?<br>One word.",
+   "say": "What's the last thing you overpaid for? One word."
+  }
+ ]
+}
