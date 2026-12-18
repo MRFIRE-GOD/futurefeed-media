@@ -101,3 +101,14 @@ Improve next time:
 - Lanterns/bubbles crossing in front of a counter board hid its header; hide foreground decor rows in board reveal shots.
 - Render took ~20 min for 1,957 frames.
 - YouTube queue still 2 days behind (film9 -> 19 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
+
+## From film10 (Flappy Bird, Feb 2014, 2026-12-18)
+Fixed from film9's list: the key action is a tight, slow 2-shot (finger hovers over DELETE on the cover/hook, then presses it in a closer, slower second shot with a white flash and the icon bursting into feathers) instead of a small insert; one text carrier per frame (no screen + bubble duplicates: the tweets are a single big card, the countdown lives only on the board/billboard); decor kept off boards in reveal shots (money falls behind the $50,000 board and only at the sides in front, feathers burst behind the takedown clock, angry bubbles fly behind the developer's head); camera at face height for the desk close-ups with nothing between lens and face.
+New this time: new pillar (internet culture / money & tech: a viral app) and a contradiction hook ("$50,000 a day. And he deleted it.") with the cover showing the moment of the decision; 31 cuts in 60 s (avg 1.94 s, longest 2.9 s), 6 places (dark phone void, side-scroller game sky, Hanoi night room, city street + bus stop + big screen, press outside his door, auction room); an original bird character + our own purple metal pipes (no copy of the real game's art); a countdown device (tweet → clock board 22:00:00 → street billboard → 00:00:00 → feathers) as the tension engine of the last third; time-boxed tighter cut (60 s, research says stories do best 40–60 s); "Money, or peace?" values debate ending; loop back to the cover. Loudness -14.0 LUFS / -1.8 dBTP (+0.8 dB with a limiter after measuring -14.7).
+Improve next time:
+- Big labels near the camera: GAME OVER at 2.6 m wide was cropped at ~3 m — any label must fit ±0.9 m at 3 m (fov 54). Check the END of a moving shot (p 0.9), not only 60%.
+- loudnorm with TP -1.5 lands ~0.7 LU low; plan a final gain + alimiter (limit=0.8, level=disabled) pass — alimiter with default level gave a bogus +6.9 dBTP.
+- Added `build.py part A B` (renders frames A..B to part/) so one bad shot can be fixed and spliced without a full 18-min re-render.
+- Reporters at night stayed a bit dark: with the current three.js, point lights need much higher intensity (or raise ambient) — test lighting in stills first.
+- Render took ~18 min for 1,802 frames.
+- YouTube queue still 2 days behind (film10 -> 20 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
