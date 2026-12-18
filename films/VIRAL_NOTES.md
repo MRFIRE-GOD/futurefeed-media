@@ -159,3 +159,23 @@ Story structures
 3. Blame-debate ending with two one-word options ("The AI, or the people?") + loop to the cover frame.
 
 Used in film9 (Microsoft Tay, 23–24 March 2016).
+
+## 2026-12-18 (research for film10)
+Sources: virvid.ai "Viral Shorts structures for faceless channels (2026)" (story hook + reveal at 40–60 s: open on the most dramatic moment, hold the resolution, pay it off in the last ~10 s; before/after "show the result first, then backfill"; never open on a static shot; immediate 2-s hook = +19% retention, reveal-style hooks +41% avg watch time, a cut every 2–3 s), OpusClip "YouTube Shorts hook formulas that drive 3-second holds" (updated Dec 2026: pattern interrupt / mid-action open, direct promise, question hook; finish the hook in 2–2.5 s; under ~60% 3-second hold = change the hook; ~70% leave if the key point lands at 15–20 s), dev.to "The viral video formula that actually works in 2026" (open on a problem, contradiction or striking number; breadcrumb before each transition; stakes + specificity).
+
+Hook patterns
+1. Contradiction in the first 2 s: a huge gain + the act that throws it away ("$50,000 a day. And he deleted it.") — the brain can't leave a choice that makes no sense unresolved.
+2. Mid-action visual on frame 0: the finger already on the DELETE button while money still rains; the voice, the image and the frame-0 text say the same thing (works muted).
+3. Breadcrumb re-hook before each transition, especially at ~12–15 s ("For months, nobody cares. Then...") and a countdown device ("22 hours from now...") that makes viewers wait for zero.
+
+Title patterns
+1. "[He] [made huge thing]. Then he [threw it away]" — contradiction title, specific number, no adjectives.
+2. Keep the money number concrete and checkable ("$50,000 a day"), under ~65 characters with #Shorts.
+3. No question in the title; the question goes in the last spoken line + caption.
+
+Story structures
+1. Result first (the deletion), then backfill: tiny start → nobody cares → explosion → pressure → the decision → aftermath → why.
+2. A countdown inside the story (22 hours → 0) as the tension engine of the last third, with the payoff (game gone, $90,000 phone bids) in the final ~15 s.
+3. Values debate ending with two one-word answers ("Money, or peace?") — no right answer, so both sides comment; loop back to the cover image.
+
+Used in film10 (Flappy Bird, Feb 2014).

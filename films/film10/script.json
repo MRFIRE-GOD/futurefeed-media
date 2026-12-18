@@ -1,0 +1,16 @@
+[
+ [[["hookDelete",0.5],["hookPress",0.5]], "Fifty thousand dollars. Every single day. And he deleted it."],
+ [[["hanoiWide",0.34],["devTyping",0.3],["birdBorn",0.36]], "Vietnam, 2013. A young programmer builds a tiny phone game in just a few days."],
+ [[["tapFly",0.5],["pipeCrash",0.5]], "One little bird. Tap to fly. Don't hit the pipes."],
+ [[["crashLoop",0.5],["rageFace",0.5]], "It's brutally hard. You crash again, and again, and again."],
+ [[["emptyChart",0.5],["devWait",0.5]], "For months, almost nobody notices."],
+ [[["chartRise",0.4],["streetPlayers",0.3],["busPlayers",0.3]], "Then, in January 2014, it explodes. Number one in America. Number one in China."],
+ [[["downloadCount",0.45],["moneyRain",0.55]], "Over fifty million downloads. The ads pay him around fifty thousand dollars a day."],
+ [[["pressDoor",0.36],["inboxFlood",0.34],["devHide",0.3]], "But the fame crushes him. Reporters chase him. Angry players flood him with messages."],
+ [[["tweetBoard",0.55],["devSad",0.45]], "He tweets: It ruins my simple life. So now I hate it."],
+ [[["countdownTweet",0.5],["countdownClock",0.5]], "Then: Twenty-two hours from now, I will take Flappy Bird down."],
+ [[["worldWatch",0.5],["clockZero",0.5]], "The whole world counts down. Twenty-two hours later, it's gone."],
+ [[["auction",0.5],["bidBoard",0.5]], "Phones that still have the game get bids of ninety thousand dollars online."],
+ [[["whyClose",0.5],["addictive",0.5]], "Why? He said the game had become addictive, and he felt it was a problem."],
+ [[["question",0.62],["endLoop",0.38]], "Fifty thousand dollars a day, or your peace? Which do you pick? One word."]
+]
