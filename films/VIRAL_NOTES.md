@@ -179,3 +179,23 @@ Story structures
 3. Values debate ending with two one-word answers ("Money, or peace?") — no right answer, so both sides comment; loop back to the cover image.
 
 Used in film10 (Flappy Bird, Feb 2014).
+
+## 2026-12-19 (research for film11)
+Sources: Social Media Examiner "YouTube Shorts: Hooks and Curiosity Loops That Explode Your Views" (May 2026: audio + visual + TEXT hook, the text hook is the most under-used — on-screen words can add a subtext the voice doesn't say; open with the single most puzzling element; "but / therefore" chains; end entertainment Shorts on a twist, not a tacked-on like/subscribe; YouTube first tests a Short on ~1,000 seed viewers), clippie.ai "Viral storytelling formats: 8 story structures for Shorts" (Oct 2026: confession, POV scenario, open loop, twist ending, countdown, text thread, before/after, series cliffhanger), virvid.ai faceless storytelling guide (Shorts avg retention 73% vs 52% long-form; 50–60 s videos ~76% completion; monotone AI narration loses ~35% in 45 s → emotional line reads + sound design), vidIQ "Viral hooks for YouTube Shorts: 18 ideas (2026)".
+
+Hook patterns
+1. Puzzle hook: two things that don't belong together, in the first 2 s ("Three words. Fifty million computers.") — the viewer must stay to learn which three words.
+2. POV scenario right after the hook: put the viewer in the chair ("May 2000. You open your email...") — second person turns a history lesson into something that happens to YOU.
+3. Text hook with a different subtext than the voice: frame 0 says the claim, while the screen inside the scene shows the innocent-looking email (the danger is in the gap).
+
+Title patterns
+1. Innocent thing + huge damage: "This 'I love you' email broke 50 million computers" — contrast does the curiosity work.
+2. Concrete, checkable number, no adjectives, under ~65 characters with #Shorts.
+3. No question in the title; the question goes in the last line + caption.
+
+Story structures
+1. Puzzle hook → POV (you click) → "but" (it's not a letter) → "therefore" (it mails itself to your contacts) → escalation (world in 2 hours, governments, $10B) → open-loop answer (who? a student) → motive → twist ending (no law, he walks free).
+2. Text-thread device: the inbox/screen revealed message by message carries the facts (subject line, attachment name, contacts list).
+3. Twist + values debate ending ("Genius, or villain? One word.") and loop back to the cover image; no like/subscribe line in the voice.
+
+Used in film11 (ILOVEYOU / Love Bug, 4 May 2000).
