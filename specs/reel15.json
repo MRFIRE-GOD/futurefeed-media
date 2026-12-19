@@ -1,0 +1,41 @@
+{
+ "slug": "futurefeed-reel15",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "<lime>6 jobs</lime> I didn't know I could get.",
+   "sub": "<lime>UX researcher. Ops coordinator. Data analyst…</lime>",
+   "say": "AI found six jobs I didn't know I could get. In ten seconds.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "PASTE YOUR CV + ASK",
+   "text": "What jobs could I apply for right now? Include ones I've never heard of.",
+   "say": "Paste your CV into ChatGPT or Gemini and ask what jobs you could apply for now, even ones you've never heard of.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "THEN ASK",
+   "msgs": [
+    [
+     "me",
+     "What am I missing for each one?"
+    ],
+    [
+     "ai",
+     "Data analyst: learn basic <lime>SQL</lime>. Ops: you're ready."
+    ]
+   ],
+   "footer": "Search the <lime>exact titles</lime> on job sites.",
+   "say": "Then ask what you're missing for each one, and search those exact titles on job sites.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Your dream job?<br><lime>One word.</lime>",
+   "say": "What's your dream job? One word."
+  }
+ ]
+}
