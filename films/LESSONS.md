@@ -112,3 +112,14 @@ Improve next time:
 - Reporters at night stayed a bit dark: with the current three.js, point lights need much higher intensity (or raise ambient) — test lighting in stills first.
 - Render took ~18 min for 1,802 frames.
 - YouTube queue still 2 days behind (film10 -> 20 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
+
+## From film11 (ILOVEYOU / Love Bug, 4 May 2000, 2026-12-19)
+Fixed from film10's list: every board/label checked at the START and END of moving shots (stills at @0.1/@0.9, not only 60%) — the counter/damage boards were too far at first and got moved closer; audio now gets a measured final gain + alimiter (limit=0.8, level=disabled) pass built into build.py → -14.05 LUFS / -2.0 dBTP on the first try, no manual fix; night scenes (Manila street, student room) tested in stills first with much stronger point lights (warm window light 12, desk light 8) + ambient 1.0–1.1 — faces read in every night shot.
+New this time: POV second-person story ("You open your email... Of course you click it.") — the viewer becomes the victim; a "screen insert" CRT set (big CRT off to the side of the room) so inbox / subject / attachment / photos-eaten / contacts-sent screens fill the portrait frame and carry the facts as a text thread; an original villain (red heart "Love Bug" with spider legs) for the abstract virus; a real dot-matrix world map from world-atlas + topojson-client (npm) for the globe and the "traced to Manila" board — much better than hand-made continents; 31 cuts in 63 s (avg 2.0 s, longest 2.7 s), 8 places (red cyber void + CRT pile, morning bedroom + screen inserts, space globe, office floor + server corner, government building, Manila night street, student room + college office, investigators' room + law book, mall phone stall); two-part ending: twist (no law → charges dropped) + epilogue (20 years later fixing phones, regrets) before the "Genius or villain?" question; loop to the cover.
+Improve next time:
+- Lamps/props placed near a seated bean poke into its head (lamp shade over the student): keep desk props ≥0.6 m from the character's centre.
+- A book on a lectern: rotation.x positive tilts the page toward the camera; the lectern top hid the bottom of the page at first — raise the book above the lectern edge.
+- The hand-on-mouse insert reads but is plain; a nicer hand model (fingers) would sell close-up actions.
+- The counter/damage shots lost the bug when the camera moved in — keep a character in frame for reveal boards (beside the board top, not on the floor).
+- Render: 1,899 frames ~25 min.
+- YouTube queue still 2 days behind (film11 -> 21 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
