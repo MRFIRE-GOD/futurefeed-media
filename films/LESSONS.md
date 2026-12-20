@@ -123,3 +123,16 @@ Improve next time:
 - The counter/damage shots lost the bug when the camera moved in — keep a character in frame for reveal boards (beside the board top, not on the floor).
 - Render: 1,899 frames ~25 min.
 - YouTube queue still 2 days behind (film11 -> 21 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
+
+## From film12 (AlphaGo vs Lee Sedol, March 2016, 2026-12-20)
+Fixed from film11's list: a real hand model with fingers (palm, index + middle finger pinching the stone, curled ring/pinky, thumb, sleeve + cuff) for the close-up actions — the stone is placed by fingers in 3 inserts (hook, move 37, move 78); desk props kept ≥0.6 m from seated characters (game clock moved to the table corner, nothing pokes into heads); reveal boards always have a character in frame (score stand beside Lee, the AI orb under the 1-in-10,000 / win-chance boards, crowd heads under the final billboard).
+New this time: AI pillar again with an "AI vs human" duel; an original AI character (dark orb with a screen eye — calm / thinking spinner / wide / red glitch — and an orbit ring) instead of showing a computer; colour language AI = cyan, human = gold (glowing stone + light beam for move 37 vs move 78, same 1-in-10,000 dot-grid board in both colours = a visual rhyme); reaction hook (champion walking out) with cover = his shocked face + the cyan beam; 28 shots in 58.6 s (avg 2.1 s, longest 3.0 s), 7 places (match hall, Seoul street with giant screen, cosmos board, commentary studio, hotel corridor, inside-the-AI network, press room 2016/2019) + a duel shot; game clock prop carries "nearly 15 minutes" / "half an hour"; pentatonic pluck music that turns major exactly when move 78 lands. Loudness -14.0 LUFS / -3.6 dBTP on the first try.
+Learned / improve next time:
+- PORTRAIT WIDTH AGAIN: a bean is ~1 m wide, so a medium shot needs the camera ~3.5 m away (fov 54); first stills had heads filling the frame in 8 hall shots.
+- A bean seen from >60° to the side shows the face cap as a white strip and the shirt V + tie look like fangs — turn seated characters ~50° toward the camera (rotation π/2-0.85) and check the angle between their front and the camera.
+- Point lights placed just above a prop (glowing stone) blow out anything near them in close-ups (hand turned into a white glove, board went yellow): drop the prop light to ~0.5 and the spot to ~3 for inserts.
+- Captions (y 1430–1650 px) hide anything in the lower 25% of the frame: stack boards high and characters mid-frame (orb at 1.45 m, board above).
+- Seated foreground extras still blocked the press shots until they were moved off the camera line (x ±0.75/±1.5) and hidden within 2.3 m.
+- The game-clock digits were half-hidden by the clock's own top edge; tilt the face less or raise it.
+- Render: 1,759 frames ~10 min.
+- YouTube queue still 2 days behind (film12 -> 22 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
