@@ -199,3 +199,23 @@ Story structures
 3. Twist + values debate ending ("Genius, or villain? One word.") and loop back to the cover image; no like/subscribe line in the voice.
 
 Used in film11 (ILOVEYOU / Love Bug, 4 May 2000).
+
+## 2026-12-20 (research for film12)
+Sources: virvid.ai "First 3 seconds: hooks for faceless Shorts (2026)" (5 hook structures: bold claim, curiosity gap, micro-story mid-narrative, visual shock, direct question; first spoken word within 0.5 s; ONE clear promise; captions from the first word; aim for 70–90% viewed-vs-swiped, under 60% = hook broken; immediate 2-s hooks +19% retention; average watch ~14 s per Short), easyviral.ai "We analyzed 500 viral faceless Shorts" (hook 1–3 s with conflict/surprise and no setup → build 4–25 s with rising stakes → payoff timed near the loop point; story Shorts do best at ~30–50 s; ~120–170 words for 45–60 s; text as a main visual layer, mid-frame, clear of UI), blog.mean.ceo "Viral YouTube video trends, December 2026" (result-first / mistake-first openings in the first 2–3 s; test/challenge "put it under pressure" formats).
+
+Hook patterns
+1. Micro-story mid-action: open on the reaction, not the cause ("This move was so strange, the world champion got up and walked out of the room") — the viewer has to stay to see the move.
+2. Visual shock on frame 0 that matches the voice and the text: the champion half-standing in shock next to a glowing stone + cover text "THIS AI MOVE MADE THE CHAMPION WALK OUT".
+3. One promise only (what was the move / did he come back?), paid off twice: move 37 at ~10 s, his own move 78 at ~38 s.
+
+Title patterns
+1. Reaction title: "[thing] was so [adjective] that [expert] [did something extreme]" — the reaction proves the stakes without explaining the game.
+2. Keep it concrete and under ~65 characters with #Shorts; no question in the title (the question goes in the last line + caption).
+3. "AI vs human" framing in the title words (AI move / world champion) instead of a name nobody outside Go knows.
+
+Story structures
+1. Hook (reaction) → setup in one line (who, where) → stakes (impossible game + his 5–0 prediction) → fall (0–3) → comeback (move 78) → bittersweet twist (still loses 4–1, retires: "an entity that cannot be defeated").
+2. Mirror device: the AI's 1-in-10,000 move is answered by the human's 1-in-10,000 move — same graphic, new colour (cyan AI vs gold human).
+3. Values ending with a yes/no ("Would you keep playing? Yes or no?") and loop to the cover frame; ~59 s (inside the 40–60 s sweet spot).
+
+Used in film12 (AlphaGo vs Lee Sedol, March 2016).
