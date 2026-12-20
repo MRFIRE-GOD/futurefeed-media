@@ -1,0 +1,45 @@
+{
+ "slug": "futurefeed-reel16",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "<lime>$408 a year</lime> I forgot I was paying.",
+   "sub": "AI found it in my bank statement.",
+   "say": "AI found four hundred dollars a year I forgot I was paying.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "SCREENSHOT YOUR STATEMENT + ASK",
+   "text": "List every subscription and repeat payment, with the yearly total.",
+   "say": "Screenshot your bank statement, hide the account number, and give it to ChatGPT or Gemini with this.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "IT FINDS THEM ALL",
+   "msgs": [
+    [
+     "ai",
+     "Music $11 · Gym app $12"
+    ],
+    [
+     "ai",
+     "Old trial $8 · Cloud $3"
+    ],
+    [
+     "ai",
+     "Total: <lime>$408 a year</lime>"
+    ]
+   ],
+   "footer": "Cancel the ones you <lime>forgot</lime>.",
+   "say": "It lists every one with the yearly cost. Cancel the ones you forgot.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Which one goes first?<br><lime>One word.</lime>",
+   "say": "Which subscription would you cancel first? One word."
+  }
+ ]
+}
