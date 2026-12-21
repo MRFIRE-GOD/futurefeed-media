@@ -219,3 +219,23 @@ Story structures
 3. Values ending with a yes/no ("Would you keep playing? Yes or no?") and loop to the cover frame; ~59 s (inside the 40–60 s sweet spot).
 
 Used in film12 (AlphaGo vs Lee Sedol, March 2016).
+
+## 2026-12-21 (research for film13)
+Sources: vuela.ai "What goes viral with AI on YouTube Shorts" (week of 21 Dec 2026: small channels still break out — 6 channels under 30k subs passed 200k views in 60 days; comedy, family and emotional-story framings lead), viralhookanalyzer.com Shorts hooks (best openers combine a visual interrupt + an on-screen text promise + an open loop in the first ~60 frames), opus.pro research (14k clips: expert explainer and confession-style anecdote are the most common viral storylines; captions in 80%; 15–60 s), blog.mean.ceo December 2026 (result-first, mistake-first, contrast-first openings; first 3 s decide). Own Instagram numbers so far (skip rate, lower is better): AlphaGo 0.34, Tay 0.36, Ariane 0.38, ILOVEYOU 0.39 vs 0.44–0.51 for Flappy Bird, WannaCry, Knight Capital, Twitter hack. AI-themed films lead on skip rate (small sample, 70–350 reach each).
+
+Hook patterns
+1. Spot-the-odd-one-out: "Everyone on this video call is fake. Except him." — the viewer scans the picture to check the claim, and that scan is the hold.
+2. Visual interrupt + text promise + open loop on one frame: half-peeled faces, FAKE/REAL stamps, and the unanswered "why is he the only real one?".
+3. Stakes in the second sentence (by ~4 s): "And he's about to send them twenty-five million dollars."
+
+Title patterns
+1. Impossible situation + cost: "Everyone on this video call was fake. He sent $25 million".
+2. Two short sentences: the first is the mystery, the second the damage; under ~65 characters with #Shorts, no question.
+3. Everyday object in the title (video call), so everyone feels it could happen to them.
+
+Story structures
+1. Hook → he suspects the scam (he's smart, like you) → the call removes the doubt → money → discovery → reveal → second reveal (it was a recording) → third turn (45 minutes) → it's your turn (mom).
+2. Three reveals, each bigger than the last, spaced ~5 s apart in the last 25 s, instead of one twist.
+3. End on the viewer's own life ("if your mom video calls you and asks for money...") with a yes/no question, then loop to the cover.
+
+Used in film13 (deepfake video call, Hong Kong, January 2024).

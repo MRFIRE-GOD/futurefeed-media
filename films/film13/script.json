@@ -1,0 +1,18 @@
+[
+[[["hookWall",0.55],["hookHim",0.45]], "Everyone on this video call is fake. Except him.", {"rate":"+4%"}],
+[[["hookMoney",1.0]], "And he's about to send them twenty-five million dollars.", {"rate":"+8%"}],
+[[["skyline",0.4],["shells",0.6]], "January 2024, Hong Kong. He works for the engineers behind the Sydney Opera House.", {"rate":"+10%"}],
+[[["message",0.5],["secret",0.5]], "He gets a message from his finance chief in the UK. It's about a secret payment.", {"rate":"+10%"}],
+[[["doubt",0.55],["right",0.45]], "He thinks: this looks like a scam. And he's right.", {"rate":"+2%"}],
+[[["joinCall",0.42],["bossTile",0.3],["teamTile",0.28]], "But then he joins a video call. There's his boss. There are colleagues he knows.", {"rate":"+8%"}],
+[[["sameFace",0.55],["relief",0.45]], "Same faces. Same voices. So he stops doubting.", {"rate":"+2%"}],
+[[["intro",0.5],["orders",0.5]], "They ask him to introduce himself. Then they just give orders.", {"rate":"+8%"}],
+[[["pay1",0.34],["pay2",0.26],["payCount",0.4]], "Fifteen transfers. Five bank accounts. Two hundred million Hong Kong dollars.", {"rate":"+8%"}],
+[[["headOffice",0.55],["realise",0.45]], "Then he checks with head office. And it hits him.", {"rate":"+2%"}],
+[[["reveal",0.5],["bossPeel",0.5]], "His boss was never there. Every face was a deepfake.", {"rate":"+0%"}],
+[[["behind",0.5],["playBtn",0.5]], "And police say the call wasn't even live. It was a recording.", {"rate":"+4%"}],
+[[["clips",0.55],["machine",0.45]], "Made with AI, from videos anyone could find online.", {"rate":"+8%"}],
+[[["clone",0.5],["clock45",0.5]], "Later, the company's tech boss tried to deepfake himself. It took about 45 minutes.", {"rate":"+10%"}],
+[[["momCall",0.52],["momGlitch",0.48]], "So if your mom video calls you, and asks for money...", {"rate":"+2%"}],
+[[["youClose",0.55],["endLoop",0.45]], "Would you believe your eyes? Yes or no?", {"rate":"+0%"}]
+]
