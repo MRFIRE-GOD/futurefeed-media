@@ -136,3 +136,17 @@ Learned / improve next time:
 - The game-clock digits were half-hidden by the clock's own top edge; tilt the face less or raise it.
 - Render: 1,759 frames ~10 min.
 - YouTube queue still 2 days behind (film12 -> 22 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
+
+## From film13 (deepfake video call, Hong Kong, January 2024, 2026-12-21)
+Fixed from film12's list: portrait width (video tiles and the giant screen are built for 9:16; speech labels scaled to fit after the first stills); captions no longer cover the action (screens and boards sit in the upper 70%, characters' faces above y 1430); no foreground extras blocking the lens; prop lights kept low so hands and faces don't blow out; characters face the camera (±0.45 rad) even when "looking" at a screen.
+New this time: real-time cast shadows + a coloured rim light in every set (big step up in depth, only a little slower); a peel effect (`mkFake` in sets.js: a normal bean + a red scan mesh, cut by a moving clip plane) that shows "deepfake" without words, and gives the cover its half-real/half-scan faces; FAKE/REAL stamps readable at thumbnail size; 33 shots in 61 s (avg 1.85 s, longest 3.4 s), 9 sets; brighter palette (sunset office, Sydney harbour, orange workshop) against the dark call wall; three stacked reveals in the last 25 s; per-line voice speed in script.json (slow for the twist lines, faster for the facts); a "what if it was your mom" ending. Loudness -14.05 LUFS / -2.7 dBTP.
+Learned / improve next time:
+- Collar shapes: white triangles looked like fangs and a white arc looked like a second smile. A thin V + two buttons works.
+- A counter that is still running must not show the final conversion under it ("HK$137M = 25.6 million US dollars" was wrong mid-count): show the total only when the count is done.
+- Check the START of build-up shots: the plywood back of the call wall showed before the tiles popped in.
+- Hard hats/caps cover the eyes; the brim must sit above y 0.37 on the head.
+- Splicing re-rendered frames: ffmpeg overlay with setpts silently kept the old frames. Piping raw frames through Python (read v.mp4, swap in part/*.jpg) works. Always look at the spliced frames.
+- alimiter=limit=0.8:level=disabled gave +3.9 dBTP this time; removed from build.py (loudnorm + gain alone lands at -2.7 dBTP).
+- 'behind' (camera swings round the wall) is dark and empty in its first third; start closer to the plywood side. The 'shells' shot is the longest (3.4 s): split it.
+- Render ~14 min for 1,830 frames; encode the final at crf 21 to stay under GitHub's 50 MB warning.
+- YouTube queue still 2 days behind (film13 -> 23 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
