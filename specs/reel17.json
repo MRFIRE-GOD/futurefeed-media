@@ -1,0 +1,41 @@
+{
+ "slug": "futurefeed-reel17",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Late flight?<br><lime>Claim €400.</lime>",
+   "sub": "3+ hours late, in the EU.",
+   "say": "Your late flight could be worth four hundred euros.",
+   "shot": "desk"
+  },
+  {
+   "type": "prompt",
+   "chip": "GIVE AI YOUR FLIGHT + ASK",
+   "text": "My flight [number, date] landed 4 hours late. Does EU261 apply? Write my claim to the airline.",
+   "say": "In the EU, if you land three hours late and it's the airline's fault, they owe you cash. Ask ChatGPT or Gemini this.",
+   "shot": "medium"
+  },
+  {
+   "type": "chat",
+   "chip": "AMSTERDAM → ATHENS",
+   "msgs": [
+    [
+     "ai",
+     "4 h late, about 2,200 km: <lime>€400</lime>"
+    ],
+    [
+     "ai",
+     "Your claim letter is ready."
+    ]
+   ],
+   "footer": "Send it <lime>yourself.</lime> It's free.",
+   "say": "It checks the rule and writes the claim. Send it to the airline yourself, for free.",
+   "shot": "desk"
+  },
+  {
+   "type": "cta",
+   "title": "Your worst airline?<br><lime>One word.</lime>",
+   "say": "Which airline made you wait the longest? One word."
+  }
+ ]
+}
