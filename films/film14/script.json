@@ -1,0 +1,18 @@
+[
+[[["hookAsk",0.5],["hookDoor",0.5]], "She asked her boss to leave the room, so she could talk to a computer. Alone.", {"rate":"+4%"}],
+[[["campus",0.38],["lab",0.32],["labTty",0.3]], "MIT, the 1960s. A professor named Joseph Weizenbaum builds a program called ELIZA.", {"rate":"+10%"}],
+[[["typeIn",0.5],["typeOut",0.5]], "You type to it. It types back, like a therapist.", {"rate":"+6%"}],
+[[["menAlike",0.5],["whatWay",0.5]], "Someone types: Men are all alike. ELIZA asks: In what way?", {"rate":"+4%"}],
+[[["secret",0.45],["curtain",0.55]], "But here's the secret. ELIZA understands nothing.", {"rate":"+0%"}],
+[[["keyword",0.5],["flip",0.5]], "It grabs one word, and turns your sentence into a question.", {"rate":"+8%"}],
+[[["iamSad",0.5],["howLong",0.5]], "You say: I am sad. It says: How long have you been sad?", {"rate":"+4%"}],
+[[["watched",0.5],["knew",0.5]], "His secretary watched him build it for months. She knew it was a trick.", {"rate":"+8%"}],
+[[["fewLines",0.42],["leave",0.58]], "After a few lines, she turned to him: Would you mind leaving the room, please?", {"rate":"+2%"}],
+[[["doctors",0.5],["hundreds",0.5]], "Then three psychiatrists wrote that a computer like this could handle several hundred patients an hour.", {"rate":"+10%"}],
+[[["horror",1.0]], "Weizenbaum was horrified.", {"rate":"-4%"}],
+[[["quote",0.55],["normal",0.45]], "He wrote that a simple program could cause powerful delusional thinking in quite normal people.", {"rate":"+6%"}],
+[[["warn",0.5],["years",0.5]], "He spent the rest of his life warning the world about AI.", {"rate":"+6%"}],
+[[["today",0.5],["billion",0.5]], "Today, one AI chatbot is used by nearly a billion people every week.", {"rate":"+8%"}],
+[[["archive",0.5],["runs",0.5]], "And ELIZA? Its lost code was found in his papers at MIT. In 2024, it ran again.", {"rate":"+8%"}],
+[[["youType",0.74],["endLoop",0.26]], "Would you tell an AI your secrets? Yes or no?", {"rate":"+0%"}]
+]

@@ -239,3 +239,23 @@ Story structures
 3. End on the viewer's own life ("if your mom video calls you and asks for money...") with a yes/no question, then loop to the cover.
 
 Used in film13 (deepfake video call, Hong Kong, January 2024).
+
+## 2026-12-22 (research for film14)
+Sources: virvid.ai "Viral Shorts structures for faceless channels (2026)" (Story Hook + Reveal works best at 40–60 s for history; reveal-style hooks +41% average watch time per a DriveEditor analysis; a cut every 2–3 s; >80% of engagement in the first 10 s; hook in the first 2 s keeps 19% more viewers), opus.pro "YouTube Shorts hook formulas" (mid-action hook for stories; deliver the whole hook in 2–2.5 s; most mobile Shorts watched muted → text hook must stand alone), faceless.so "Faceless Shorts Benchmark 2026" (4,604 posts: length barely matters — best vs worst band only 24% apart; evening posting 17:00–24:00 local indexed 134 vs 84–99; "Narrated AI story" is the most common format, so stand out with a real, checkable story), blog.mean.ceo Instagram Reels trends December 2026 (hidden-message / text-reveal format; 3-line caption: topic, angle, CTA; year-end and "then vs now" framing).
+
+Hook patterns
+1. Reveal hook with a human reaction: "She asked her boss to leave the room, so she could talk to a computer. Alone." — a strange human act, the cause withheld.
+2. Text-reveal device: a typed conversation (teletype paper) printed line by line carries the facts and doubles as the muted-viewer hook.
+3. Re-hook at ~15 s with a secret: "But here's the secret. ELIZA understands nothing." — flips what the viewer just believed.
+
+Title patterns
+1. Strange-reaction title: "[person] asked [authority] to leave so she could [do something with a machine]".
+2. "Then vs now" bridge in the story (1966 → a billion people a week) so an old story feels current.
+3. Under ~65 characters + #Shorts, no question in the title (question goes in the voice + caption).
+
+Story structures
+1. Story Hook + Reveal (40–60 s): reaction → setup (who/where) → how it works → secret (it's a trick) → payoff of the hook (she KNEW and still wanted privacy) → escalation (doctors want it for hundreds of patients) → creator's horror → then-vs-now → twist epilogue (the code was found and runs again).
+2. "Hidden message" visual: her lines are blacked out on the paper (privacy) while ELIZA's empty replies are readable.
+3. Personal yes/no ending tied to the viewer's own phone ("Would you tell an AI your secrets?"), loop back to the cover image.
+
+Used in film14 (ELIZA, MIT, 1960s).
