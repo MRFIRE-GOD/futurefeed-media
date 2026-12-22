@@ -24,8 +24,10 @@ Every Reel is presented by Finn in his 3D cel-shaded studio (tools/finn3d.js: ro
 
 ## Setup in a fresh workspace
 ```
-mkdir -p /home/claude/render && cd /home/claude/render && npm init -y && npm i three @fontsource/space-grotesk @fontsource/inter @fontsource/jetbrains-mono
-pip install --break-system-packages edge-tts numpy
+mkdir -p /home/claude/render && cd /home/claude/render && npm init -y && npm i three gsap @fontsource/space-grotesk @fontsource/inter @fontsource/jetbrains-mono
+pip install --break-system-packages edge-tts numpy scipy mido opencv-python-headless pillow
+apt-get install -y fluidsynth fluid-soundfont-gm   # real instruments for engine/sound.py; run apt-get update first if it fails
+# films also need the engine to find three/gsap over http: page root is /home/claude, so /render/node_modules must exist
 # Chrome: /usr/bin/google-chrome via Python playwright (executable_path)
 # edge-tts needs: --proxy "$HTTPS_PROXY"
 ```

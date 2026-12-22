@@ -1,0 +1,16 @@
+# film14 sources — ELIZA, MIT, 1960s (checked 2026-12-22)
+
+Every fact in the narration, with where it was confirmed:
+
+- ELIZA built by Joseph Weizenbaum at MIT, 1964–1966; scanned for keywords and reflected the user's words back as questions, in the style of a Rogerian therapist — IEEE Spectrum ("Why people demanded privacy to confide in the world's first chatbot"), Smithsonian Magazine ("Why the computer scientist behind the world's first chatbot dedicated his life to publicizing the threat posed by AI"), 99% Invisible.
+  - https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot
+  - https://www.smithsonianmag.com/history/why-the-computer-scientist-behind-the-worlds-first-chatbot-dedicated-his-life-to-publicizing-the-threat-posed-by-ai-180987971/
+- "Men are all alike." → "IN WHAT WAY?" (opening of the sample conversation) and the "I am BLAH" → "How long have you been BLAH" rule — Weizenbaum, "ELIZA", Communications of the ACM 9(1), January 1966: https://courses.cs.umbc.edu/331/papers/eliza.html
+- Secretary had watched him work on it for months, asked him to leave the room after a few lines; exact words "Would you mind leaving the room, please?" — ELIZA Archaeology project, quoting Weizenbaum 1967 (p. 477) and Computer Power and Human Reason 1976 (pp. 6–7): https://sites.google.com/view/elizaarchaeology/blog/3-weizenbaums-secretary ; also Smithsonian, IEEE Spectrum, History.com, New Yorker (via emhicglobal.com).
+- Three psychiatrists wrote "Several hundred patients an hour could be handled by a computer system designed for this purpose" — Colby, Watt & Gilbert, J. Nerv. Ment. Dis. 142(2), Feb 1966 (PubMed 5936301), quoted in The New Yorker "Can A.I. Treat Mental Illness?": https://pubmed.ncbi.nlm.nih.gov/5936301 , https://emhicglobal.com/case-studies/can-a-i-treat-mental-illness/
+- "extremely short exposures to a relatively simple computer program could induce powerful delusional thinking in quite normal people" (Computer Power and Human Reason, 1976) — Smithsonian, History.com, 99% Invisible: https://www.history.com/articles/ai-first-chatbot-eliza-artificial-intelligence-precursor-llms
+- Spent the rest of his life (to his death in 2008) warning about AI / technology — Smithsonian, History.com, 99% Invisible.
+- Today ChatGPT has ~900 million weekly users (Feb 2026), reported nearing/at 1 billion later in 2026 — TechCrunch https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users , The Next Web https://thenextweb.com/news/chatgpt-1-billion-weekly-active-users-openai-target
+- Original code found in 2021 among Weizenbaum's papers at MIT (Jeff Shrager, MIT archivist Myles Crowley); restored ELIZA first ran again on 21 December 2024 on an emulated IBM 7094 / CTSS — arXiv 2501.06707 "ELIZA Reanimated" https://arxiv.org/html/2501.06707v1 , Live Science https://www.livescience.com/technology/eliza-the-worlds-1st-chatbot-was-just-resurrected-from-60-year-old-computer-code
+
+On-screen text not in the narration: "HOW DO YOU DO. PLEASE TELL ME YOUR PROBLEM." (DOCTOR script greeting), "PLEASE GO ON." / "I SEE." / "TELL ME MORE." (ELIZA's fallback replies, Smithsonian). The secretary's own lines are shown as blacked-out bars (we don't know them). Characters are generic, no likenesses.

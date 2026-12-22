@@ -1,0 +1,175 @@
+# futur.efeed engine v2 — sound. exec'd by films/filmN/build.py after shots/words/TOTAL exist (needs: SR, N, TOTAL, tt, voice, shots, starts, setof, seg, S0, SD, mask).
+# Real instruments (FluidR3_GM soundfont through fluidsynth), stereo foley with a room, voice chain, ducking. Same effect names as before, all take vol; new: pan (-1..1), wet.
+import mido, tempfile, zlib
+from scipy.signal import lfilter, fftconvolve, butter, sosfilt
+SF2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'
+rng = np.random.default_rng(11); noise = rng.standard_normal(N + SR * 4).astype(np.float32); noise2 = rng.standard_normal(N + SR * 4).astype(np.float32)
+sfx = np.zeros((N, 2), np.float32); wetb = np.zeros((N, 2), np.float32); mus = np.zeros((N, 2), np.float32)
+def lp(x, fc): a = np.exp(-2 * np.pi * fc / SR); return lfilter([1 - a], [1, -a], x, axis=0).astype(np.float32)
+def hp(x, fc): return x - lp(x, fc)
+def bp(x, lo, hi): return sosfilt(butter(2, [lo, min(hi, SR * 0.45)], 'band', fs=SR, output='sos'), x, axis=0).astype(np.float32)
+_n = [0]
+def add(t0, x, vol=1.0, pan=None, wet=0.18):
+    """mono or stereo sound at t0. pan None = a small natural offset that changes every hit."""
+    x = np.asarray(x, np.float32); _n[0] += 1
+    if x.ndim == 1:
+        p = pan if pan is not None else 0.35 * np.sin(_n[0] * 2.4); g = (p + 1) * np.pi / 4; x = np.stack([x * np.cos(g), x * np.sin(g)], 1) * 1.414
+    a = int(t0 * SR)
+    if a < 0: x = x[-a:]; a = 0
+    e = min(N, a + len(x))
+    if e <= a: return
+    sfx[a:e] += x[:e - a] * vol; wetb[a:e] += x[:e - a] * vol * wet
+def _x(d): return np.arange(int(round(d * SR))) / SR
+def _ns(L, st=False): k = int(rng.integers(0, len(noise) - L)); return np.stack([noise[k:k + L], noise2[k:k + L]], 1) if st else noise[k:k + L]
+def modes(fs, amps, decs, d): x = _x(d); return sum(a * np.sin(2 * np.pi * f * x) * np.exp(-x * k) for f, a, k in zip(fs, amps, decs)).astype(np.float32)
+def boom(t0, vol=0.6, f0=42, L=2.2):
+    x = _x(L); st = _ns(len(x), True); sub = np.sin(2 * np.pi * (f0 * x + 60 / 9 * (1 - np.exp(-x * 9)))) * np.exp(-x * 2.4) * np.minimum(1, x / 0.004); body = lp(lp(st, 260), 260) * np.exp(-x * 2.2)[:, None] * 6; crack = hp(st, 1800) * np.exp(-x * 22)[:, None] * 0.35
+    add(t0, np.tanh((sub[:, None] * 1.1 + body + crack) * 1.3) * 0.8, vol, wet=0.5)
+def whoosh(t0, dur=0.45, vol=0.2, lr=None):
+    d = dur * 1.5; x = _x(d) / d; st = _ns(len(x), True); e = np.sin(np.pi * x ** 0.75) ** 2.4; out = 0
+    for lo, hi, c in ((180, 500, 0.2), (450, 1200, 0.38), (1000, 2800, 0.5), (2400, 7000, 0.62)): out = out + bp(st, lo, hi) * (np.exp(-((x - c) / 0.2) ** 2) * (700 / lo) ** 0.3)[:, None]
+    p = (1 if (lr if lr is not None else (1 if rng.random() > 0.5 else -1)) > 0 else -1) * (2 * x - 1) * 0.85; g = (p + 1) * np.pi / 4; add(max(0, t0 - d * 0.5), out * np.stack([np.cos(g), np.sin(g)], 1) * e[:, None] * 2.2, vol, wet=0.3)
+def beep(t0, f=880, d=0.12, vol=0.08, sq=False):
+    x = _x(d); y = np.sin(2 * np.pi * f * x); y = lp(np.sign(y), 5000) * 0.7 if sq else y + 0.2 * np.sin(4 * np.pi * f * x); add(t0, y * np.minimum(1, (d - x) / 0.012) * np.minimum(1, x / 0.003), vol)
+def buzz(t0, d=0.5, vol=0.08): x = _x(d); add(t0, lp(np.sign(np.sin(2 * np.pi * 110 * x)), 3000) * (np.sin(2 * np.pi * 8 * x) > 0) * np.exp(-x * 1.5), vol)
+def alarm(a, b, f1=880, f2=660, vol=0.05):
+    x = a
+    while x < b: beep(x, f1, 0.18, vol, True); beep(x + 0.25, f2, 0.18, vol, True); x += 0.6
+def click(t0, vol=0.4, pan=None): f = 2600 + rng.random() * 900; add(t0, hp(_ns(900), 2500) * np.exp(-np.arange(900) / 60) + modes([f, f * 1.7], [0.5, 0.25], [160, 220], 900 / SR), vol * 0.8, pan)
+def thud(t0, vol=0.5, L=5000, fc=400, pan=None): x = _x(L / SR); f = min(170, 55 + fc * 0.12); add(t0, lp(_ns(L), fc) * np.exp(-np.arange(L) / (L / 7)) * 1.3 + 0.7 * np.sin(2 * np.pi * f * (x + 0.012 * (1 - np.exp(-x * 60)))) * np.exp(-np.arange(L) / (L / 6)), vol, pan, 0.25)
+def tone(fq, amp): return np.sin(2 * np.pi * fq * tt) * amp
+def ding(t0, f=1568, vol=0.06, d=0.9): add(t0, modes([f, f * 2.0, f * 2.76, f * 5.4], [1, 0.35, 0.3, 0.12], [5, 7, 10, 18], max(d, 0.7)), vol, wet=0.45)
+def key(t0, vol=0.14, pan=None): # one mechanical key: strike + body + release
+    f = 210 + rng.random() * 90; b = modes([f, f * 2.3, 1900 + rng.random() * 700, 4200], [0.9, 0.5, 0.35, 0.18], [70, 95, 190, 260], 0.09); n = _ns(len(b)); add(t0, b + hp(n, 1800) * np.exp(-np.arange(len(b)) / 90) * 0.8, vol, pan); add(t0 + 0.055, hp(n[:900], 3000) * np.exp(-np.arange(900) / 70), vol * 0.25, pan)
+def keys(a, b, vol=0.12):
+    x = a + 0.03
+    while x < b: key(x, vol * (0.55 + rng.random() * 0.6), (rng.random() - 0.5) * 0.7); x += 0.075 + rng.random() * 0.09 + (0.12 if rng.random() < 0.12 else 0)
+def riser(a, b, f0=200, f1=1600, vol=0.05):
+    x = _x(b - a); u = x / (b - a); f = f0 * (f1 / f0) ** u; ph = 2 * np.pi * np.cumsum(f) / SR; st = _ns(len(x), True); t_ = sum(np.sin(ph * k * (1 + 0.003 * k)) / k for k in (1, 2, 3)); add(a, (np.stack([t_, np.roll(t_, 300)], 1) * 0.5 + hp(st, 1200) * (u ** 1.5)[:, None] * 0.9) * (u ** 2.2)[:, None], vol, wet=0.4)
+def pop(t0, vol=0.12, f=600): x = _x(0.13); add(t0, np.sin(2 * np.pi * (f * x + f * 0.9 / 32 * np.exp(-x * 32) * -1)) * np.exp(-x * 32) * np.minimum(1, x / 0.002) + 0.25 * hp(_ns(len(x)), 3000) * np.exp(-x * 220), vol * 1.1)
+def flap(t0, vol=0.08): L = int(0.09 * SR); add(t0, bp(_ns(L), 500, 3000) * np.sin(np.linspace(0, np.pi, L)) * 2, vol)
+def bonk(t0, vol=0.15): add(t0, modes([230, 620, 1130], [1, 0.6, 0.3], [16, 28, 45], 0.3), vol); thud(t0, vol * 0.6, 2500, 900)
+def fall(t0, d=0.6, vol=0.05): x = _x(d); f = 900 * np.exp(-x * 3) + 150; add(t0, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 2), vol)
+def shutter(t0, vol=0.12): click(t0, vol, 0); click(t0 + 0.06, vol * 0.7, 0); add(t0 + 0.02, hp(_ns(3000), 3000) * np.exp(-np.arange(3000) / 400), vol * 0.3, 0)
+def tick(t0, vol=0.08, pan=None): add(t0, modes([3100, 5200], [0.8, 0.4], [180, 260], 0.03), vol, pan)
+def coin(t0, vol=0.05):
+    for j, f in enumerate([1976, 2637]): ding(t0 + j * 0.06, f, vol, 0.7)
+def rustle(a, b, vol=0.03): L = int((b - a) * SR); g = lp(np.repeat(rng.random(L // 900 + 1), 900)[:L].astype(np.float32), 60) ** 2 * 3; add(a, bp(_ns(L, True), 1500, 7000) * g[:, None] * 2, vol)
+def gavel(t0, vol=0.4): thud(t0, vol, 4000, 1500); click(t0, vol * 0.8)
+def P(n, f=0): a, b = seg(n)[0]; return a + (b - a) * f
+def swell(a, b, vol=0.05, fc=700): L = int((b - a) * SR); add(a, lp(hp(_ns(L, True), 200), fc) * (np.sin(np.linspace(0, np.pi, L)) ** 1.5)[:, None], vol)
+def heartbeat(a, b, vol=0.25, bpm=90):
+    x = a
+    while x < b: thud(x, vol, 5000, 120, 0); thud(x + 0.18, vol * 0.7, 5000, 110, 0); x += 60 / bpm
+def tty(a, b, vol=0.14):
+    x = a
+    while x < b: key(x, vol * (0.6 + rng.random() * 0.5), (rng.random() - 0.5) * 0.5); x += 0.062 + rng.random() * 0.04
+def bell(t0, vol=0.05): ding(t0, 2093, vol * 1.2, 1.4); click(t0, vol * 0.6)
+def door(t0, vol=0.5): thud(t0, vol, 9000, 260); add(t0, modes([92, 187, 411, 760], [1, 0.7, 0.4, 0.2], [14, 18, 28, 40], 0.4), vol * 0.5, wet=0.5); click(t0 + 0.05, vol * 0.4)
+def gear(a, b, vol=0.05):
+    x = a; k = 0
+    while x < b: tick(x, vol * (1 if k % 2 else 0.7), 0.4 if k % 2 else -0.4); x += 0.09; k += 1
+def crowd(a, b, vol=0.03): # a room full of people: many short vowel-like murmurs
+    L = int((b - a) * SR); out = np.zeros((L, 2), np.float32)
+    for v in range(14):
+        f0 = 95 + rng.random() * 130; g = lp(np.repeat((rng.random(L // 4200 + 1) > 0.4) * rng.random(L // 4200 + 1), 4200)[:L].astype(np.float32), 30); ph = 2 * np.pi * np.cumsum(f0 * (1 + 0.12 * lp(np.repeat(rng.standard_normal(L // 6000 + 1), 6000)[:L].astype(np.float32), 12))) / SR
+        s = sum(np.sin(ph * k) / k for k in range(1, 9)); F = 350 + rng.random() * 500; s = bp(s, F, F * 2.6) * g; p = rng.random() * np.pi / 2; out += np.stack([s * np.cos(p), s * np.sin(p)], 1)
+    add(a, out * np.minimum(1, np.minimum(np.arange(L), L - np.arange(L)) / 6000)[:, None] * 1.6, vol, wet=0.6)
+def steps(a, b, vol=0.12, d=0.38):
+    x = a; k = 0
+    while x < b: thud(x, vol, 3500, 420, 0.25 * (-1) ** k); click(x + 0.012, vol * 0.25, 0.25 * (-1) ** k); x += d; k += 1
+def wind(a, b, vol=0.03): L = int((b - a) * SR); add(a, bp(_ns(L, True), 200, 900) * (0.6 + 0.4 * np.sin(np.arange(L) / SR * 1.7))[:, None] * np.minimum(1, np.minimum(np.arange(L), L - np.arange(L)) / 8000)[:, None], vol)
+for i in range(1, len(shots)):
+    if setof.get(shots[i]['shot']) != setof.get(shots[i - 1]['shot']): whoosh(shots[i]['start'], vol=0.16)
+
+# ---------------- music: score([(shot, mood), ...]) ----------------
+# moods: hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
+#        big (full band) · warm (strings + horn theme) · question (solo piano, hanging) . A mood lasts until the next entry. Changes get a cymbal swell / hit by themselves.
+KEYS = {'Dm': 62, 'Am': 57, 'Em': 64, 'Cm': 60, 'Gm': 55, 'Bm': 59}
+PROG = {'min': [(0, 'm'), (8, 'M'), (3, 'M'), (10, 'M')], 'eerie': [(0, 'm'), (1, 'M'), (0, 'm'), (7, 'M')], 'hope': [(3, 'M'), (10, 'M'), (0, 'm'), (8, 'M')]}
+THEME = [(0, 7, 1.5), (1.5, 8, .5), (2, 7, 1), (3, 3, 1), (4, 5, 1.5), (5.5, 3, .5), (6, 2, 2), (8, 3, 1.5), (9.5, 5, .5), (10, 7, 1), (11, 10, 1), (12, 8, 1), (13, 7, 1), (14, 5, 2)]
+def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
+    r = np.random.default_rng(seed); beat = 60 / bpm; root = KEYS[key]; ev = []; ch = {}
+    def note(prog, p, t0, d, v, pan=64):
+        c = ch.setdefault((prog, pan), len(ch)); t0 += r.normal(0, 0.006); ev.append((max(0, t0), 'on', c, int(p), int(np.clip(v + r.normal(0, 4), 8, 120)))); ev.append((max(0.02, t0 + d), 'off', c, int(p), 0))
+    def drum(p, t0, v): ev.append((max(0, t0 + r.normal(0, 0.004)), 'on', -1, p, int(np.clip(v + r.normal(0, 5), 5, 125)))); ev.append((t0 + 0.2, 'off', -1, p, 0))
+    marks = [(0.0 if i == 0 else P(s), m) for i, (s, m) in enumerate(sections)] + [(TOTAL, 'end')]
+    for (a, m), (b, m2) in zip(marks[:-1], marks[1:]):
+        nb = int(np.ceil((b - a) / beat)); prog = PROG['eerie' if m in ('eerie', 'dread') else 'hope' if m in ('warm', 'wonder') else 'min']; k0 = int(round(a / beat)) // 4
+        if a > 0: drum(49 if m in ('big', 'hook') else 51, a, 70 if m in ('big', 'hook') else 40)
+        for q in range(nb):                                    # sections start on their own cut, so harmony changes land on the picture
+            t0 = a + q * beat; left = b - t0; bar = q // 4; deg, qual = prog[(bar + (k0 if m not in ('eerie', 'dread', 'question') else 0)) % 4]; tri = [0, 3 if qual == 'm' else 4, 7]; R = root + deg - (12 if deg > 5 else 0); L4 = min(4 * beat, left + 0.15); first = q % 4 == 0
+            d1 = min(beat, left)
+            if m in ('hook', 'big'):
+                for h in range(2):
+                    if h * beat / 2 < left: note(33, R - 24 + (12 if (q * 2 + h) % 4 == 3 else 0), t0 + h * beat / 2, beat * 0.42, 92)
+                for h in range(4):
+                    if h * beat / 4 < left: note(45, R + (tri + [12])[(q * 4 + h) * 3 % 4] + (12 if h % 2 else 0), t0 + h * beat / 4, 0.14, 62 + 16 * (h == 0), 84)
+                if first:
+                    for p in tri: note(48, R + p, t0, L4, 58, 50)
+                drum(36, t0, 96 if q % 2 == 0 else 60); drum(42, t0 + beat / 2, 46)
+                if q % 2: drum(38 if m == 'big' else 37, t0, 82 if m == 'big' else 60)
+                for h in (1, 3): drum(42, t0 + h * beat / 4, 26)
+            if m == 'big' and first:
+                for p in tri: note(61, R + p, t0, min(beat * 1.2, L4), 66, 74)
+            if m == 'calm':
+                arp = [0, 7, 12, 12 + tri[1]]
+                for h in range(2):
+                    if h * beat / 2 < left: note(4, R - 12 + arp[(q * 2 + h) % 4] + (12 if (q // 2) % 2 and h else 0), t0 + h * beat / 2, beat * 0.9, 60 + 12 * (h == 0), 52)
+                note(45, R + tri[(q + 1) % 3] + 12, t0 + beat / 2, 0.15, 54, 88)
+                if q % 2 == 0: note(32, R - 24, t0, beat * 1.5, 84)
+                if first: [note(49, R + p, t0, L4, 38, 50) for p in tri]
+                drum(42, t0 + beat / 2, 24)
+                if q % 4 == 2: drum(37, t0, 34)
+            if m in ('wonder', 'warm'):
+                if first: [note(48, R + p + (12 if p == 0 else 0), t0, L4, 56 if m == 'warm' else 48, 50) for p in tri]; note(32, R - 24, t0, L4 * 0.8, 72)
+                for h in range(4):
+                    if h * beat / 4 < left: note(46, R + [0, 7, 12, 12 + tri[1], 19, 24, 19, 12][(q * 4 + h) % 8], t0 + h * beat / 4, beat, 46, 40)
+                if m == 'wonder' and q % 2 == 0: note(8, R + 24 + tri[(q // 2) % 3], t0, beat * 2, 62, 90)
+                if m == 'warm' and q % 2 == 0: drum(36, t0, 58)
+            if m == 'eerie':
+                if first: [note(44, R + p, t0, L4, 50, 46) for p in (0, tri[1], 7)]; note(53, R + 12, t0, L4, 44, 80); note(43, R - 24, t0, L4, 70)
+                if q % 2: note(11, R + 12 + [7, 6, 3, 1][(q // 2) % 4], t0 + beat / 2, beat * 2, 52, 92)
+                if q % 4 == 3: drum(41, t0 + beat / 2, 38)
+            if m == 'dread' and first:
+                note(43, R - 24, t0, L4, 88); note(44, R - 11, t0, L4, 42, 40); note(116, 40, t0, 1, 96)
+            if m == 'question':
+                if first: [note(0, R - 12 + p, t0, L4, 46, 58) for p in (0, 7)]; note(48, R + 7, t0, L4, 30, 50)
+                note(0, R + 12 + [7, 3, 2, 0][q % 4], t0, beat * 1.6, 52, 66)
+        if m in ('big', 'warm', 'hook', 'wonder', 'calm'):      # the film's own theme, on a different lead in each mood
+            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44)}[m]
+            for off, p, d in THEME:
+                if m in ('calm', 'hook') and off < 4: continue
+                if off * beat < b - a - 0.1: note(lead, root + p + oc, a + off * beat, d * beat * 0.95, v, 70)
+        if m2 in ('big', 'hook', 'warm') and b - a > 1.6: [drum(41 + 2 * (i % 3), b - (4 - i) * beat / 4, 40 + i * 14) for i in range(4)]
+    td = tempfile.mkdtemp(); y = np.zeros((N, 2), np.float32)                      # MIDI has 15 melodic channels, so instruments are rendered in groups (drums go with the first)
+    for g in range(len(ch) // 15 + 1):
+        mf = mido.MidiFile(ticks_per_beat=960); tr = mido.MidiTrack(); mf.tracks.append(tr); tr.append(mido.MetaMessage('set_tempo', tempo=500000)); cc = lambda c: 9 if c < 0 else c % 15 + (c % 15 >= 9)
+        for (pg, pan), c in ch.items():
+            if c // 15 == g: tr.append(mido.Message('program_change', channel=cc(c), program=pg)); tr.append(mido.Message('control_change', channel=cc(c), control=10, value=pan)); tr.append(mido.Message('control_change', channel=cc(c), control=93, value=20))
+        last = 0
+        for t0, kind, c, p, v in sorted(ev, key=lambda e: (e[0], e[1] == 'on')):
+            if (0 if c < 0 else c // 15) == g: tk = int(t0 * 1920); tr.append(mido.Message('note_' + kind, channel=cc(c), note=p, velocity=v, time=tk - last)); last = tk
+        mf.save(td + '/m.mid'); subprocess.run(['fluidsynth', '-ni', '-q', '-R', '0', '-g', '0.35', '-r', str(SR), '-F', td + '/m.wav', SF2, td + '/m.mid'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        raw = np.frombuffer(subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', td + '/m.wav', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-']), np.float32).reshape(-1, 2); n_ = min(N, len(raw)); y[:n_] += raw[:n_]
+    mus[:] += y / (np.sqrt(np.mean(y ** 2)) + 1e-9) * 0.075 * vol
+    print('music:', len(ev) // 2, 'notes,', len(ch), 'instruments')
+
+# ---------------- master ----------------
+def _ir(T, bright, pre): x = _x(T * 1.3); n = np.stack([rng.standard_normal(len(x)), rng.standard_normal(len(x))], 1).astype(np.float32); h_ = lp(hp(n, 180), bright) * np.exp(-x * 6.9 / T)[:, None] * np.minimum(1, x / pre)[:, None]; return h_ / np.sqrt((h_ ** 2).sum(0))
+def _rev(x, ir): return np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0, 1)], 1).astype(np.float32)
+def voice_chain(v):
+    af = 'highpass=f=85,equalizer=f=240:t=q:w=1.1:g=-2,equalizer=f=3400:t=q:w=0.9:g=2.5,equalizer=f=9500:t=q:w=0.8:g=1.5,acompressor=threshold=-21dB:ratio=3:attack=5:release=110:makeup=1.8,deesser=i=0.35'
+    y = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-i', '-', '-af', af, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'], input=v.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32); o = np.zeros(N, np.float32); o[:min(N, len(y))] = y[:N]; return o
+def master(mus_db=-18, sfx_db=-20):
+    """balance is set by level under the voice: music mus_db and effects sfx_db relative to the voice RMS, before ducking"""
+    v = voice_chain(voice); sp = np.abs(voice) > 0.02; rms = lambda x: np.sqrt(np.mean(x ** 2)) + 1e-9
+    v *= 0.14 / rms(v[sp]); V = np.stack([v, v], 1) + _rev(np.stack([v, v], 1), _ir(0.35, 5000, 0.004)) * 0.05
+    M = mus + _rev(mus, _ir(1.9, 4200, 0.012)) * 0.28; F = sfx + _rev(wetb, _ir(1.3, 5000, 0.006))
+    M *= 0.14 * 10 ** (mus_db / 20) / rms(M) * 1.9; F *= 1.0
+    e = lp(np.abs(v), 6); e = np.roll(e, -int(0.06 * SR)); e = np.clip(e / (np.percentile(e, 90) + 1e-9), 0, 1); dM = (1 - 0.55 * e)[:, None]; dF = (1 - 0.35 * e)[:, None]
+    k_ = 0.14 * 10 ** (sfx_db / 20) / rms((F * dF)[sp]); F *= np.clip(k_, 0.3, 3)
+    db = lambda x: round(20 * np.log10(rms(x)), 1); print('dB under speech: voice', db(V[sp]), 'music', db((M * dM)[sp]), 'sfx', db((F * dF)[sp]))
+    mx = V + M * dM + F * dF; fd = np.minimum(1, np.minimum(tt / 0.02, (TOTAL - tt) / 1.2)); mx = np.tanh(mx * fd[:, None] * 1.4) / 1.4
+    k = SR // 30; a = np.sqrt(np.convolve(voice ** 2, np.ones(k) / k, 'same'))[::k]; a = np.clip(a / (np.percentile(a[a > 0.01], 85) + 1e-9), 0, 1); amp = [round(float(q), 2) for q in a]   # lip sync, one value per film frame
+    return mx / (np.abs(mx).max() + 1e-9) * 0.9, amp

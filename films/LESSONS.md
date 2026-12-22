@@ -162,3 +162,11 @@ Learned / improve next time:
 - Captions over paper text (fewLines) cover the bottom lines: keep printed text above y≈1350 px or tilt the paper insert up.
 - Render ~22 min for 2,010 frames.
 - YouTube queue still 2 days behind (film14 -> 24 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
+
+## Engine v2 (2026-12-22, film14 remade as films/film14v2)
+New: one shared engine (engine/) with contact + cast shadows, glow, focus blur, motion blur, whip pans, grading, grain and dust; characters with real faces, eyelids, eye darts, elbows and hands, mouths that follow the voice; painted walls and floors; music from real instruments; stereo effects with a room.
+Learned / remember:
+- Only light sources may glow. Painted things must use toon(); a raw MeshToonMaterial or a white flat() card glows and washes out its text.
+- Old additive light cones are about 3x too strong in the new linear light.
+- three's lookAt works in world space: aim a part BEFORE adding it to a head or hand.
+- Still weak: the upper half of dark sets (lab), signs cropped at the frame edge (ELIZA sign), captions over faces in 'quote', crowd bodies all share one shape.
