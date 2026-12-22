@@ -170,3 +170,9 @@ Learned / remember:
 - Old additive light cones are about 3x too strong in the new linear light.
 - three's lookAt works in world space: aim a part BEFORE adding it to a head or hand.
 - Still weak: the upper half of dark sets (lab), signs cropped at the frame edge (ELIZA sign), captions over faces in 'quote', crowd bodies all share one shape.
+
+## People v3 (2026-12-22, asked for by Thomas: "they look like bubbles without legs")
+- The capsule "beans" are gone. bean() now builds small cartoon humans; Finn is built from the same code, so films and tip Reels share one style.
+- When pointing up, only the INDEX finger may be out (finger 0, next to the thumb). Always look at hands in close-up before publishing.
+- Slimmer bodies leave more empty frame: move the camera closer, but check that signs still fit.
+- Characters behind furniture now need the right height: stand beside a lectern, sit on a chair, do not sink them.

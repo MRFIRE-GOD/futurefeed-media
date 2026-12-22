@@ -11,23 +11,16 @@ function mkHand(sleeve, cuff = 0xffffff) { const g = new THREE.Group(); // wrist
     inked(new THREE.CapsuleGeometry(0.019, len, 6, 10), toon(SKIN), 1.12, f).position.y = -len / 2 - 0.01; return f; };
   const idx = fing(-0.03, 0.012, 0.09, 0.3, 0.05), mid = fing(0.005, 0.0, 0.1, 0.35, -0.0), ring_ = fing(0.04, -0.005, 0.09, 0.4, -0.05); fing(0.07, -0.012, 0.07, 0.45, -0.12);
   fing(-0.07, 0.02, 0.05, 0.4, 0.9); g.idx = idx; g.mid = mid; g.ring = ring_; return g; }
-function hairShell(b, c, long) { const h = inked(new THREE.SphereGeometry(0.55, 28, 18, Math.PI / 2 + 0.98, Math.PI * 2 - 1.96, 0, long ? Math.PI / 1.45 : Math.PI / 1.9), toon(c, { side: THREE.DoubleSide }), 1.03, b.head); h.position.set(0, 0.03, -0.03); h.scale.set(1.04, 1.05, 1.02);
-  const top = inked(new THREE.SphereGeometry(0.47, 24, 14, 0, Math.PI * 2, 0, Math.PI / 2.7), toon(c), 1.03, b.head); top.position.set(0, 0.2, 0.0); top.scale.set(1.08, 0.78, 1.08); }
-function bun(b, c) { const m = inked(new THREE.SphereGeometry(0.21, 16, 12), toon(c), 1.07, b.head); m.position.set(0, 0.62, -0.12); }
-function suit(b, tie = 0x8a1c2a) { const s = new THREE.Mesh(new THREE.CircleGeometry(0.2, 3), flat(0xf4f4f4)); s.rotation.z = -Math.PI / 2; s.scale.set(1.25, 0.75, 1); s.position.set(0, 1.0, 0.507); b.torso.add(s);
-  const tt = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 0.3), flat(tie)); tt.position.set(0, 0.88, 0.512); b.torso.add(tt); return b; }
-function collar(b, c) { for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.055), flat(c)); m.position.set(sx * 0.082, 1.0, 0.509); m.rotation.z = sx * 0.75; b.torso.add(m); } for (const y of [0.84, 0.72]) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.02, 12), flat(c)); m.position.set(0, y, 0.508); b.torso.add(m); } }
-function coat(b) { for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.06, 0.62), flat(0xc8ccd8)); m.position.set(sx * 0.1, 0.75, 0.507); m.rotation.z = sx * 0.12; b.torso.add(m); } const p = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.1), flat(0xc8ccd8)); p.position.set(0.25, 0.95, 0.47); p.rotation.y = 0.45; b.torso.add(p); }
-function clipboard(b, side = 1) { const g = new THREE.Group(); b.arms[side].add(g); g.position.set(0, -0.56, 0.12); g.rotation.x = -0.6; box(0.26, 0.34, 0.02, 0x8a5a2a, 1.04, g); const p = plane(0.22, 0.28, flat(0xffffff), g); p.position.z = 0.012; for (let i = 0; i < 4; i++) { const l = plane(0.16, 0.015, flat(0x5a6070), g); l.position.set(0, 0.08 - i * 0.05, 0.014); } return g; }
+function clipboard(b, side = 1) { const g = new THREE.Group(); b.hands[side].add(g); g.position.set(0, -0.08, 0.05); g.rotation.x = -0.75; box(0.22, 0.3, 0.02, 0x8a5a2a, 1.04, g); const p = plane(0.19, 0.25, toon(0xffffff), g); p.position.z = 0.012; for (let i = 0; i < 4; i++) { const l = plane(0.14, 0.012, flat(0x5a6070), g); l.position.set(0, 0.08 - i * 0.05, 0.014); } return g; }
 const LOOK = {
-  jw: () => { const b = bean(0x4a5060, { hair: 0x2a2018 }); suit(b, 0x2a4a8a); glasses(b); return b; },
-  jwOld: () => { const b = bean(0x4a5060, { hair: 0xd8d8de }); suit(b, 0x2a4a8a); glasses(b); return b; },
-  sec: () => { const b = bean(0xd8607a); hairShell(b, 0x6a3a1e, false); bun(b, 0x6a3a1e); collar(b, 0xffffff); return b; },
-  doc: i => { const b = bean(0xf4f4f6, { hair: [0x2a2018, 0x9a9aa2, 0x5a3a1e][i] }); coat(b); if (i !== 1) glasses(b); collar(b, 0x2a4a8a); return b; },
-  you: () => { const b = bean(0x3b3f52, { hair: 0x3a2414 }); hood(b, 0x4b5068); return b; },
+  jw: () => bean(0x4a5060, { hair: 0x2a2018, hairStyle: 'swoop', outfit: 'suit', accent: 0x2a4a8a, glasses: true, id: 1, build: 1, tall: 1 }),
+  jwOld: () => bean(0x4a5060, { hair: 0xd8d8de, hairStyle: 'bald', outfit: 'suit', accent: 0x2a4a8a, glasses: true, beard: true, id: 1, build: 1.04, tall: 0.97 }),
+  sec: () => bean(0xd8607a, { hair: 0x6a3a1e, hairStyle: 'bun', outfit: 'dress', accent: 0xffffff, lash: true, shoe: 0x8a1c2a, id: 4, build: 0.95, tall: 0.96 }),
+  doc: i => bean(0xf4f4f6, { hair: [0x2a2018, 0x9a9aa2, 0x5a3a1e][i], hairStyle: ['short', 'bald', 'long'][i], outfit: 'coat', accent: 0x2a4a8a, glasses: i !== 1, beard: i === 1, lash: i === 2, id: [0, 7, 3][i] }),
+  you: () => bean(0x4b5068, { hair: 0x3a2414, outfit: 'hoodie', hoodUp: true, id: 9, build: 1, tall: 0.98 }),
 };
 const PERSON = i => { const cols = [0xe2654a, 0x3f9a68, 0x8a58c8, 0xe0a83a, 0x3a8fe0, 0xd85a8a, 0x2aa6a0, 0x9a6a3a];
-  const b = bean(cols[i % 8], { hair: [0x2a1a14, 0x8a4a22, 0x15121a, 0x5a3a1e, 0xc8a060][i % 5], skin: [0xf2dcc6, 0xd8a880, 0xb07850, 0xf0c8a8, 0x8a5a3a][i % 5] }); if (i % 3 === 1) collar(b, 0xffffff); if (i % 4 === 2) glasses(b); return b; };
+  return bean(cols[i % 8], { hair: [0x2a1a14, 0x8a4a22, 0x15121a, 0x5a3a1e, 0xc8a060][i % 5], skin: [0xf2dcc6, 0xd8a880, 0xb07850, 0xf0c8a8, 0x8a5a3a][i % 5], glasses: i % 5 === 3, lash: ['bob', 'long', 'bun'].includes(HSTY[(i + 20) % 10]), beard: i % 7 === 4, id: i + 20 }); };
 
 function frame4(parent, w, h, t, d, mat) { const g = new THREE.Group(); parent.add(g); const m = mat || toon(0x14161f);
   for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.BoxGeometry(w + t * 2, t, d), m); a.position.y = s * (h / 2 + t / 2); g.add(a); const b = new THREE.Mesh(new THREE.BoxGeometry(t, h, d), m); b.position.x = s * (w / 2 + t / 2); g.add(b); } g.mat = m; return g; }
@@ -72,7 +65,7 @@ function mkElizaFace(parent, R = 0.62) { const T = canvasTex(512, 512); const g 
 // ============================ OFFICE (the secretary's terminal room) ============================
 const office = mkSet('office');
 mkFloor(office, 14, 12, 0x6a4430);
-mkWall(office, 14, 6, 0, 3, -2.4, 0, 0x24484a); mkWall(office, 12, 6, -3.2, 3, 0, Math.PI / 2, 0x1f3e40);
+mkWall(office, 14, 6, 0, 3, -2.4, 0, 0x24484a, [1.0, 2.1, 2.3]); mkWall(office, 12, 6, -3.2, 3, 0, Math.PI / 2, 0x1f3e40);
 { const rug = new THREE.Mesh(new THREE.CircleGeometry(1.8, 40), toon(0x8a2a34)); rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.01, 0.4); rug.scale.y = 0.7; office.add(rug); }
 const OWIN = new THREE.Group(); office.add(OWIN); OWIN.position.set(-1.55, 2.3, -2.38);
 { const T = canvasTex(256, 384); const c = T.x; const gr = c.createLinearGradient(0, 0, 0, 384); gr.addColorStop(0, '#0e1240'); gr.addColorStop(1, '#3a2a6a'); c.fillStyle = gr; c.fillRect(0, 0, 256, 384); c.fillStyle = '#fff6d0'; c.beginPath(); c.arc(170, 90, 34, 0, 7); c.fill(); for (let i = 0; i < 40; i++) { c.fillStyle = '#fff'; c.fillRect(rnd(i) * 256, rnd(i + 7) * 250, 2, 2); } c.fillStyle = '#141432'; for (let i = 0; i < 7; i++) c.fillRect(i * 38, 300 - rnd(i) * 80, 34, 200); T.t.needsUpdate = true;
@@ -82,7 +75,7 @@ const OWIN = new THREE.Group(); office.add(OWIN); OWIN.position.set(-1.55, 2.3, 
 // door (right side of the back wall), pivots open
 const DOOR = new THREE.Group(); office.add(DOOR); DOOR.position.set(1.0, 0, -2.36);
 frame4(DOOR, 1.1, 2.3, 0.09, 0.16, toon(0xe8e0cc)).position.set(0.55, 1.15, 0);
-{ const dark = plane(1.1, 2.3, flat(0x0c0a14), DOOR); dark.position.set(0.55, 1.15, -0.05); }
+{ const dark = plane(5, 3.4, toon(0x5a3a4a), DOOR); dark.position.set(0.55, 1.6, -1.9); box(0.7, 0.9, 0.05, 0xe8c547, 1.03, DOOR).position.set(0.5, 1.6, -1.86); }
 const DPIV = new THREE.Group(); DOOR.add(DPIV); DPIV.position.set(1.1, 0, 0.0);
 { const d = box(1.06, 2.26, 0.06, 0x8a5a34, 1.02, DPIV); d.position.set(-0.53, 1.13, 0); const k = inked(new THREE.SphereGeometry(0.05, 12, 10), toon(0xe8c547), 1.1, DPIV); k.position.set(-0.95, 1.05, 0.06);
   const pl = labelPlane('PROF.', '#111118', 70, 300, 110, 0.34, 0.125, '#e8c547', '#07070c'); pl.position.set(-0.53, 1.7, 0.035); DPIV.add(pl); }
@@ -94,7 +87,7 @@ const OHAND = [0.2, 0.14].map((L, i) => { const m = new THREE.Mesh(new THREE.Pla
 // desk + terminal
 const DESK = new THREE.Group(); office.add(DESK); DESK.position.set(-0.3, 0, 0.1);
 box(1.7, 0.07, 0.85, 0x7a4a2a, 1.02, DESK).position.y = 0.74; for (const [x, z] of [[-0.78, -0.36], [0.78, -0.36], [-0.78, 0.36], [0.78, 0.36]]) box(0.06, 0.72, 0.06, 0x5a3420, 1.04, DESK).position.set(x, 0.36, z);
-const TTY = mkTeletype(DESK); TTY.g.position.set(-0.5, 0.78, 0.05); TTY.g.rotation.y = 1.95;
+mkChair(office, 0, -0.45, -0.75, 0x3a5a5a); const TTY = mkTeletype(DESK); TTY.g.position.set(-0.5, 0.78, 0.05); TTY.g.rotation.y = 1.95;
 const MUG = new THREE.Group(); DESK.add(MUG); MUG.position.set(0.55, 0.78, 0.3); inked(new THREE.CylinderGeometry(0.06, 0.055, 0.13, 16), toon(0xe8e0cc), 1.08, MUG).position.y = 0.065;
 const LAMP = new THREE.Group(); DESK.add(LAMP); LAMP.position.set(0.75, 0.78, -0.25); { box(0.2, 0.03, 0.2, 0x1e3a3a, 1.05, LAMP); const a = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.5, 8), toon(0x1e3a3a)); a.position.y = 0.25; LAMP.add(a); const sh = inked(new THREE.ConeGeometry(0.16, 0.2, 20, 1, true), toon(0x2a6a5a, { side: THREE.DoubleSide }), 1.04, LAMP); sh.position.set(-0.06, 0.52, 0.04); sh.rotation.z = 0.5; }
 const lampL = new THREE.PointLight(0xffc080, 0, 6, 1.2); lampL.position.set(0.3, 1.7, 0.6); office.add(lampL);
@@ -135,7 +128,7 @@ const CONSOLE = new THREE.Group(); lab.add(CONSOLE); CONSOLE.position.set(0, 0, 
 { box(2.6, 0.95, 0.8, 0x8a98b4, 1.02, CONSOLE).position.y = 0.48; const t = box(2.6, 0.6, 0.12, 0x6a7898, 1.02, CONSOLE); t.position.set(0, 1.25, -0.34); t.rotation.x = -0.3; for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.035, 10), flat(i % 3 ? 0xff5a3a : 0xffe08a)); m.position.set(-1.0 + i * 0.13, 1.3, -0.26); m.rotation.x = -0.3; CONSOLE.add(m); } }
 const LTTY = mkTeletype(lab); LTTY.g.position.set(0.95, 0.0, -1.9); LTTY.g.scale.setScalar(1); { const st = box(0.85, 0.8, 0.65, 0x5a6478, 1.02, lab); st.position.set(0.95, 0.4, -1.9); } LTTY.g.position.y = 0.8; LTTY.g.rotation.y = Math.PI - 0.4;
 const LJW = LOOK.jw(); lab.add(LJW.g); const LSEC = LOOK.sec(); lab.add(LSEC.g);
-const LMUG = new THREE.Group(); LSEC.arms[0].add(LMUG); LMUG.position.set(0, -0.6, 0.08); inked(new THREE.CylinderGeometry(0.06, 0.055, 0.13, 16), toon(0xe8e0cc), 1.08, LMUG);
+const LMUG = new THREE.Group(); LSEC.hands[0].add(LMUG); LMUG.position.set(0, -0.09, 0.05); LMUG.rotation.x = 1.45; inked(new THREE.CylinderGeometry(0.06, 0.055, 0.13, 16), toon(0xe8e0cc), 1.08, LMUG);
 const ELIZAL = labelPlane('ELIZA', LIME, 150, 600, 200, 1.6, 0.53, 'rgba(8,8,14,0.92)', LIME); lab.add(ELIZAL);
 const CAL = new THREE.Group(); lab.add(CAL); CAL.position.set(-0.2, 2.9, -5.9); const CALT = canvasTex(400, 480); const CALM = texMat(CALT); box(1.25, 1.5, 0.05, 0x07070c, 1.0, CAL); plane(1.2, 1.44, CALM, CAL).position.z = 0.04; let calKey = '';
 function drawCal(m) { if (calKey === m) return; calKey = m; const c = CALT.x; c.fillStyle = '#f4f0e6'; c.fillRect(0, 0, 400, 480); c.fillStyle = '#d8152c'; c.fillRect(0, 0, 400, 130); c.fillStyle = '#fff'; c.font = '700 84px Space Grotesk'; c.textAlign = 'center'; c.fillText(m, 200, 98); c.fillStyle = '#3a3a44'; for (let r = 0; r < 5; r++) for (let k = 0; k < 7; k++) c.fillRect(30 + k * 50, 170 + r * 58, 34, 34); CALT.t.needsUpdate = true; }

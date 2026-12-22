@@ -1,7 +1,7 @@
 import json, subprocess, sys, os, re, http.server, threading, functools
 import numpy as np
 from scipy.signal import lfilter
-os.chdir('/home/claude/film14x'); PORT = 8000 + os.getpid() % 20000   # own port, so two parts can render at once
+os.chdir('/home/claude/film14y'); PORT = 8000 + os.getpid() % 20000   # own port, so two parts can render at once
 open('film.js', 'w').write(open('/home/claude/futurefeed-media/engine/common.js').read() + open('sets.js').read() + open('shots.js').read())
 json.dump(dict(re.findall(r"^\s*(\w+):\s*\{ set: '(\w+)'", open('shots.js').read(), re.M)), open('sets.json', 'w'))
 tm = json.load(open('timing.json'))
@@ -82,7 +82,7 @@ with sync_playwright() as p:
     pg.on('console', lambda m: print('console:', m.text) if m.type in ('error', 'warning') else None)
     pg.on('pageerror', lambda e: print('pageerror:', e))
     pg.add_init_script(inject)
-    pg.goto(f'http://127.0.0.1:{PORT}/film14x/film.html'); pg.wait_for_function('window.FILM_READY===true', timeout=120000); pg.evaluate('document.fonts.ready')
+    pg.goto(f'http://127.0.0.1:{PORT}/film14y/film.html'); pg.wait_for_function('window.FILM_READY===true', timeout=120000); pg.evaluate('document.fonts.ready')
     if mode == 'stills':
         def tok(x):
             if x[0].isdigit(): return float(x)

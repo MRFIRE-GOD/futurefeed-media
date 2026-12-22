@@ -1,5 +1,5 @@
 // ---------- shots ----------
-const GRADE = { office: { warm: 0.03, bloom: 0.3 }, lab: { warm: -0.02, bloom: 0.9 }, campus: { bloom: 0.5, aperture: 0 }, void: { bloom: 1.1, sat: 1.2, air: 0 }, clinic: { warm: 0.02 }, study: { warm: 0.05, vignette: 0.6, bloom: 0.8 }, stage: { bloom: 0.9 }, today: { bloom: 1.2, sat: 1.2 }, archive: { warm: 0.05, bloom: 0.22 }, room: { bloom: 1.0, sat: 1.15 } };
+const GRADE = { office: { warm: 0.03, bloom: 0.3 }, lab: { warm: -0.02, bloom: 0.9 }, campus: { bloom: 0.5, aperture: 0 }, void: { bloom: 1.1, sat: 1.2, air: 0 }, clinic: { warm: 0.02 }, study: { warm: 0.05, vignette: 0.6, bloom: 0.8 }, stage: { bloom: 0.9 }, today: { bloom: 1.2, sat: 1.2 }, archive: { warm: 0.05, bloom: 0.22 }, room: { bloom: 0.4, sat: 1.15 } };
 const S = {
   hookAsk: { set: 'office', c0: [-0.95, 1.85, 5.2], c1: [-0.75, 1.72, 4.5], l0: [0.4, 1.3, -1.0], l1: [0.4, 1.25, -1.0], fov: 54 },
   hookDoor: { set: 'office', c0: [0.55, 1.5, 1.0], c1: [0.9, 1.42, 0.45], l0: [1.6, 1.3, -2.0], l1: [1.6, 1.25, -2.1], fov: 54 },
@@ -44,7 +44,7 @@ const pop = popIn;
 const chat = (t, i) => clamp(0.5 + 0.5 * Math.sin(t * 13 + i * 2) + 0.3 * Math.sin(t * 7.3 + i));
 const keyFrom = (x, y, z, tx, ty, tz) => { key.position.set(x, y, z); key.target.position.set(tx, ty, tz); key.target.updateMatrixWorld(); };
 const at = (b, x, y, z, ry = 0, s = 1) => { b.g.position.set(x, y, z); b.g.rotation.y = ry; b.g.scale.setScalar(s); b.g.visible = true; };
-const typing = (t, k = 0) => ({ armL: [-1.25 + 0.12 * Math.sin(t * 17 + k), -0.12], armR: [-1.25 + 0.12 * Math.sin(t * 19 + 1 + k), 0.12] });
+const typing = (t, k = 0) => ({ armL: [-0.62 + 0.05 * Math.sin(t * 17 + k), 0.04], armR: [-0.62 + 0.05 * Math.sin(t * 19 + 1 + k), -0.04], elL: 1.02 + 0.12 * Math.sin(t * 17 + k), elR: 1.02 + 0.12 * Math.sin(t * 19 + 1 + k) });
 const P_HIST = [{ who: 'u', s: 'Men are all alike.' }, { who: 'e', s: 'IN WHAT WAY?' }];
 const P_COVER = [{ who: 'u', s: 'Men are all alike.' }, { who: 'e', s: 'IN WHAT WAY?' }, { who: 'x', s: '' }, { who: 'e', s: 'PLEASE GO ON.' }, { who: 'x', s: '' }, { who: 'e', s: 'TELL ME MORE.' }];
 const HELLO = [{ who: 'u', s: 'Hello.' }, { who: 'e', s: 'HOW DO YOU DO. PLEASE TELL ME YOUR PROBLEM.' }];
@@ -60,6 +60,7 @@ function render(t) {
   else camera.position.set(...lerp3(sh.c0, sh.c1, k));
   camera.fov = lerp(sh.fov, sh.fov1 ?? sh.fov, k);
   const L = lerp3(sh.l0, sh.l1, k);
+  { const d = { hookAsk: 0.03, endLoop: 0.12, leave: 0.04, menAlike: 0.1, doctors: 0.16, hundreds: 0.1, normal: 0.1, warn: 0.14, years: 0.14, today: 0.12, youType: 0.1, hookDoor: 0.12, watched: 0.12, horror: 0.1 }[name] ?? 0; camera.position.lerp(new THREE.Vector3(...L), d); }
 
   // ================= OFFICE =================
   if (sh.set === 'office') {
@@ -81,19 +82,19 @@ function render(t) {
     TTY.head.position.x = printing ? -0.25 + 0.5 * ((q * 9) % 1) : 0; TTY.head.position.y = 0.42 + (printing ? 0.01 * Math.sin(t * 60) : 0);
     // secretary
     const secOn = !ins; SEC.g.visible = secOn;
-    if (secOn) { at(SEC, 0, -0.2, -0.2, -0.75);
+    if (secOn) { at(SEC, 0, 0, -0.45, -0.75);
       let o = { t, expr: 'calm', ...typing(t), turn: 0.15, nod: 0.12 };
       if (name === 'hookAsk' || name === 'endLoop') o = { t, expr: 'focus', armL: [-1.25, -0.12], armR: [-0.5, 0.25], turn: lerp(0.2, 0.85, ease(p * 2)), nod: -0.05, talk: name === 'hookAsk' && local > 1.45 ? chat(t, 1) : 0 };
       if (name === 'leave') o = { t, expr: 'focus', armL: [-1.25, -0.12], armR: [-0.5 + 0.2 * Math.sin(t * 3), 0.3], turn: 0.85, nod: -0.05, talk: p < 0.55 ? chat(t, 1) : 0 };
       if (name === 'menAlike') o = { t, expr: 'focus', ...typing(t), turn: 0.35, nod: 0.15 };
       if (name === 'knew') o = { t, expr: 'happy', armL: [-1.25, -0.12], armR: [-1.0, 0.15], turn: -0.25 + 0.1 * Math.sin(t * 2), nod: -0.05, sway: 0.03 * Math.sin(t * 3) };
-      pose(SEC, o); }
+      o.sit = true; if (o.armL && o.armL[0] === -1.25) { o.armL = [-0.6, 0.05]; o.elL = 1.05; } pose(SEC, o); }
     // the professor
     const jwOn = ['hookAsk', 'hookDoor', 'leave', 'endLoop'].includes(name); JW.g.visible = jwOn;
     let dOpen = 0;
     if (name === 'hookAsk' || name === 'endLoop') { at(JW, 1.6, 0, -1.0, -0.45); pose(JW, { t, expr: name === 'hookAsk' && local > 1.6 ? 'shock' : 'shock', armL: [-0.3, -0.25], armR: [-0.6, 0.3], nod: -0.04 }); }
     if (name === 'leave') { const w = clamp((p - 0.55) / 0.45); at(JW, lerp(1.6, 1.55, w), 0, lerp(-1.0, -1.9, w), -0.45); pose(JW, { t, expr: p > 0.3 ? 'shock' : 'calm', walk: w > 0 ? t * 9 : null, armL: [-0.3, -0.25], armR: p > 0.3 ? [-1.2, 0.2] : [-0.2, 0.2] }); dOpen = 1.25 * clamp((p - 0.4) / 0.2); }
-    if (name === 'hookDoor') { const w = clamp(p / 0.6); at(JW, 1.55, 0, lerp(-1.4, -2.75, ease(w)), -0.1); pose(JW, { t, expr: 'shock', walk: w < 1 ? -t * 9 : null, armL: [-0.9, -0.2], armR: [-1.6, 0.3], sweat: true }); dOpen = 1.25 * (1 - ease(clamp((p - 0.62) / 0.3))); hallL.intensity = 3 * (dOpen / 1.25); JW.g.visible = p < 0.86; }
+    if (name === 'hookDoor') { const w = clamp(p / 0.6); at(JW, 1.42, 0, lerp(-1.4, -2.75, ease(w)), -0.1); pose(JW, { t, expr: 'shock', walk: w < 1 ? -t * 9 : null, armL: [-0.7, -0.2], elL: 1.1, armR: [-0.75, -0.12], elR: 1.3, sweat: true }); dOpen = 1.25 * (1 - ease(clamp((p - 0.62) / 0.3))); hallL.intensity = 3 * (dOpen / 1.25); JW.g.visible = p < 0.86; }
     DPIV.rotation.y = dOpen;
     for (const k2 in OBUB) OBUB[k2].visible = false;
     if (name === 'hookAsk') { pop(OBUB.leave, (local - 1.45) / 0.18, 0.95); OBUB.leave.position.set(-0.15, 2.6, -0.1); OBUB.leave.rotation.y = -0.15; }
@@ -108,7 +109,7 @@ function render(t) {
   if (sh.set === 'campus') { scene.background = new THREE.Color(0x0e1236); sky.visible = stars.visible = true; setSky(0x050820, 0x1a1e5a, 0x4a3a7a); amb.color.set(0xb8c4ff); amb.intensity = 0.9; keyFrom(-6, 10, 6, 0, 2, -10); key.intensity = 1.1; key.color.set(0xb8c8ff); rim.intensity = 0.8; campL.intensity = 20;
     SNOW.forEach((m, i) => { const y = 7 - ((t * 0.7 + rnd(i) * 7) % 7); m.position.set(rnd(i * 3) * 10 - 5 + 0.3 * Math.sin(t + i), y, 6 - rnd(i * 7) * 14); m.lookAt(camera.position); });
     WALKERS.forEach((b, i) => { const x = ((t * 0.7 + i * 2.7) % 9) - 4.5; at(b, i % 2 ? -x : x, 0, -3.5 - i * 1.6, i % 2 ? -1.2 : 1.2, 0.95); pose(b, { t: t + i, walk: t * 8 + i, expr: 'calm' }); });
-    at(CJW, lerp(-1.2, 0.4, p), 0, lerp(2.6, 1.4, p), 0.9); pose(CJW, { t, walk: t * 8, expr: 'happy', nod: -0.05 }); }
+    at(CJW, lerp(-1.2, 0.4, p), 0, lerp(1.7, 0.5, p), 0.9); pose(CJW, { t, walk: t * 8, expr: 'happy', nod: -0.05 }); }
 
   // ================= LAB =================
   if (sh.set === 'lab') { scene.background = new THREE.Color(0x10141f); amb.color.set(0xc8d4ff); amb.intensity = 0.85; keyFrom(3, 7, 5, 0.5, 1, -2); key.intensity = 1.5; rim.color.set(0xffb060); rim.intensity = 1.2; labL.intensity = 5;
@@ -148,24 +149,24 @@ function render(t) {
     QUEUE.forEach((b, i) => { b.g.visible = false; });
     if (name === 'hundreds' || name === 'doctors') QUEUE.forEach((b, i) => { if (i < 5) { at(b, -2.4 + i * 1.2, -0.25, -2.45, 0, 0.9); pose(b, { t: t + i, expr: 'happy', ...typing(t, i), nod: 0.12 }); return; }
       if (name === 'doctors') return; const s = ((t * 0.9 + (i - 5) * 0.75) % 6.75); at(b, 3.8 - s, 0, 0.6 + 0.15 * Math.sin(i), -Math.PI / 2 + 0.75, 0.9); pose(b, { t: t + i, walk: t * 9 + i, expr: 'calm' }); });
-    if (name === 'normal') QUEUE.forEach((b, i) => { if (i >= 5) return; at(b, -2.4 + i * 1.2, -0.1, -2.45, 0, 0.9); pose(b, { t: t + i, expr: 'happy', ...typing(t, i), nod: 0.12, sway: 0.04 * Math.sin(t * 3 + i) }); });
+    if (name === 'normal') QUEUE.forEach((b, i) => { if (i >= 5) return; at(b, -2.4 + i * 1.2, 0.12, -2.45, 0, 0.95); pose(b, { t: t + i, expr: 'happy', ...typing(t, i), nod: 0.12, sway: 0.04 * Math.sin(t * 3 + i) }); });
     HEARTS.forEach((m, i) => { m.visible = name === 'normal' || (name === 'hundreds' && i % 2 === 0); const q = (t * 0.5 + rnd(i)) % 1; m.position.set(-2.4 + (i % 5) * 1.2 + 0.3 * Math.sin(t * 2 + i), 2.0 + q * 1.4, -2.2); m.scale.setScalar(0.7 + q * 0.6); m.material.opacity = 1 - q; m.material.transparent = true; });
   }
 
   // ================= STUDY =================
   if (sh.set === 'study') { scene.background = new THREE.Color(0x140c1c); amb.color.set(0xd0c0ff); amb.intensity = 0.75; keyFrom(3, 6, 6, 0, 1, -0.6); key.intensity = 1.2; key.color.set(0xffd8b0); rim.color.set(0xff4a6a); rim.intensity = 1.6; studyL.intensity = 7;
     SDESK.position.set(0, 0, -0.2); NORMALS.forEach(b => b.g.visible = false);
-    at(SJW, 0, -0.22, -0.75, 0); const hr = name === 'horror';
+    at(SJW, 0, -0.12, -0.75, 0); const hr = name === 'horror';
     pose(SJW, hr ? { t, expr: 'shock', armL: [-1.9, -0.5], armR: [-1.9, 0.5], sweat: true, lean: -0.08, sway: 0.02 * Math.sin(t * 20) } : { t, expr: 'worry', armL: [-1.0, -0.15], armR: [-1.15 + 0.15 * Math.sin(t * 9), 0.1 + 0.05 * Math.sin(t * 5)], nod: 0.2 });
     BOOK.position.set(0.55, 0.95, -0.25); BOOK.rotation.set(-0.5, -0.3, 0); BOOK.visible = name === 'quote'; QUOTE.visible = name === 'quote'; }
 
   // ================= STAGE =================
   if (sh.set === 'stage') { scene.background = new THREE.Color(0x0e0812); amb.color.set(0xd0c0ff); amb.intensity = 0.7; keyFrom(2, 8, 6, 0.5, 1, 0); key.intensity = 1.0; rim.color.set(0xffc060); rim.intensity = 1.4; spotS.intensity = 60;
     const old = name === 'years' && p > 0.5; PJW.g.visible = !old; PJWO.g.visible = old; const B = old ? PJWO : PJW;
-    at(B, 0.55, 0.4, -0.5, -0.1); pose(B, { t, expr: name === 'warn' ? 'worry' : 'focus', talk: chat(t, 3), armR: [-2.4 + 0.25 * Math.sin(t * 4), 0.35], armL: [-1.1, -0.2], turn: 0.25 * Math.sin(t * 1.2), nod: 0.04 * Math.sin(t * 4) });
+    at(B, 0.06, 0.4, -0.35, 0.05); pose(B, { t, expr: name === 'warn' ? 'worry' : 'focus', talk: chat(t, 3), armR: [-2.4 + 0.25 * Math.sin(t * 4), 0.35], armL: [-1.1, -0.2], turn: 0.25 * Math.sin(t * 1.2), nod: 0.04 * Math.sin(t * 4) });
     AUD.forEach((b, i) => { const r = Math.floor(i / 6), c = i % 6; at(b, -1.9 + c * 0.8 + r * 0.4, -0.55, 2.0 + r * 1.0, Math.PI, 0.9); const d = camera.position.distanceTo(b.g.position); b.g.visible = d > 2.4; pose(b, { t: t + i, expr: 'calm', nod: 0.05 * Math.sin(t * 2 + i) }); });
-    WARN.visible = name === 'warn'; if (WARN.visible) { pop(WARN, (p - 0.15) / 0.12, 0.9); WARN.position.set(-0.75, 3.05, -1.6); }
-    YEAR.visible = name === 'years'; const YRS = ['1976', '1988', '1996', '2008']; drawYear(YRS[Math.min(3, Math.floor(p * 4.2))]); YEAR.position.set(-0.3, 3.15, -1.6); YEAR.scale.setScalar(0.8 + 0.03 * Math.sin(t * 20 * (p % 0.25 < 0.04 ? 1 : 0))); }
+    WARN.visible = name === 'warn'; if (WARN.visible) { pop(WARN, (p - 0.15) / 0.12, 0.9); WARN.position.set(-0.32, 3.05, -1.6); }
+    YEAR.visible = name === 'years'; const YRS = ['1976', '1988', '1996', '2008']; drawYear(YRS[Math.min(3, Math.floor(p * 4.2))]); YEAR.position.set(0.12, 3.15, -1.6); YEAR.scale.setScalar(0.8 + 0.03 * Math.sin(t * 20 * (p % 0.25 < 0.04 ? 1 : 0))); }
 
   // ================= TODAY =================
   if (sh.set === 'today') { scene.background = new THREE.Color(0x0c0e24); sky.visible = stars.visible = true; setSky(0x050820, 0x1a1450, 0x5a2a6a); amb.color.set(0xc8d0ff); amb.intensity = 0.95; keyFrom(3, 8, 7, 0, 1.5, -2); key.intensity = 1.4; rim.color.set(0x3de8ff); rim.intensity = 1.6;
@@ -184,9 +185,9 @@ function render(t) {
     else { drawTerm(clamp(p / 0.6)); pop(RAGAIN, (p - 0.6) / 0.12, 0.5); RAGAIN.position.set(0, 1.62, -0.3); } }
 
   // ================= ROOM =================
-  if (sh.set === 'room') { scene.background = new THREE.Color(0x14123a); amb.color.set(0xd0c8ff); amb.intensity = 0.95; keyFrom(3, 7, 7, 0, 1.5, -1); key.intensity = 1.3; rim.color.set(0x3de8ff); rim.intensity = 1.4; roomWarm.intensity = 6; youL.position.set(0.2, 1.3, 0.6); youL.intensity = 3;
+  if (sh.set === 'room') { scene.background = new THREE.Color(0x14123a); amb.color.set(0xd0c8ff); amb.intensity = 0.95; keyFrom(3, 7, 7, 0, 1.5, -1); key.intensity = 1.3; rim.color.set(0x3de8ff); rim.intensity = 1.4; roomWarm.intensity = 6; youL.position.set(0.2, 1.3, 0.6); youL.intensity = 1.1;
     FAIRY.forEach((m, i) => m.material.color.setHSL(0.1, 1, 0.55 + 0.25 * Math.sin(t * 4 + i * 1.3)));
-    at(YOU, 0.2, 0.32, -0.25, 0); const q = p > 0.62; pose(YOU, { t, expr: q ? 'worry' : 'calm', armR: [-1.35, -0.25], armL: [-1.1, 0.1], nod: 0.18, turn: q ? 0.25 * Math.sin(t * 2.6) : 0, sweat: q });
+    at(YOU, 0.2, 0.09, -0.12, 0); const q = p > 0.62; pose(YOU, { t, sit: true, expr: q ? 'worry' : 'calm', armR: [-1.35, -0.25], armL: [-1.1, 0.1], nod: 0.18, turn: q ? 0.25 * Math.sin(t * 2.6) : 0, sweat: q });
     YPH.scr.material.color.setHSL(0.52, 1, 0.6);
     pop(RBUB.ai, (p - 0.08) / 0.12, 0.9); RBUB.ai.position.set(0.2, 2.95, -0.2); RBUB.ai.visible = RBUB.ai.visible && !q;
     pop(RBUB.yes, (p - 0.66) / 0.1, 0.85); RBUB.yes.position.set(-0.3, 2.85, -0.1); RBUB.yes.rotation.z = 0.08; pop(RBUB.no, (p - 0.76) / 0.1, 0.85); RBUB.no.position.set(0.7, 2.85, -0.1); RBUB.no.rotation.z = -0.08; }

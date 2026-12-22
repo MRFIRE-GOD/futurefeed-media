@@ -34,6 +34,7 @@ apt-get install -y fluidsynth fluid-soundfont-gm   # real instruments for engine
 Templates load fonts from file:///home/claude/render/node_modules/@fontsource/...
 
 ## Fast path for Reels
+Since 2026-12-22 Finn is a full 3D person in a new studio (tools/finn_studio.js on engine/): he jumps in on the hook, sits with his phone on `prompt`, points at the text on `list`/`chat`, waves full-body on `cta`; the camera changes angle inside every scene; music and sound effects are added by themselves (optional in the spec: "music": {"bpm": 104, "key": "Am"}). Check quickly with `--stills` (writes work/quick.jpg, 3 frames per scene), then run without it; a 20 s Reel takes about 10 min, so run it in the background. Keep text short: Finn's head starts at y 1050 px, text must end above that. Setup needs gsap, fluidsynth and the soundfont too. The old flat Finn (finn3d.js) is only a fallback.
 Write a spec like specs/reel3.json, then run `python3 -I tools/make_reel.py specs/reelN.json /home/claude/out/reelN`. It makes the voiceover, timing, video, cover and a stills.jpg to check. Look at stills.jpg before publishing.
 
 ## Publishing
