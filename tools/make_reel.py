@@ -28,8 +28,12 @@ def lime(s): return s.replace('<lime>', '<span class="lime">').replace('</lime>'
 durs = []
 for i, sc in enumerate(spec['scenes']):
     mp3 = f'{work}/vo{i}.mp3'
-    subprocess.run(['edge-tts', '--proxy', os.environ.get('HTTPS_PROXY', ''), '--voice', VOICE, '--rate=+8%',
-                    '--text', sc['say'], '--write-media', mp3], check=True, capture_output=True)
+    for attempt in range(6):  # edge-tts drops connections now and then: retry
+        r = subprocess.run(['edge-tts', '--proxy', os.environ.get('HTTPS_PROXY', ''), '--voice', VOICE, '--rate=+8%',
+                            '--text', sc['say'], '--write-media', mp3], capture_output=True)
+        if r.returncode == 0 and os.path.getsize(mp3) > 1000: break
+        import time; time.sleep(3 + 3 * attempt)
+    else: sys.exit(f'edge-tts failed for scene {i}: {r.stderr.decode()[-300:]}')
     d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3]))
     if d < 0.5: sys.exit(f'voiceover {i} is empty')
     durs.append(max(3.0, round(d + 0.5, 2)))

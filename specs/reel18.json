@@ -1,0 +1,35 @@
+{
+ "slug": "futurefeed-reel18",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "This text is a<br><lime>scam.</lime>",
+   "sub": "AI spotted it in seconds.",
+   "say": "AI caught this scam text in seconds.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "SCREENSHOT THE TEXT + ASK",
+   "text": "Is this message a scam? List the red flags.",
+   "say": "Weird text? Don't tap the link. Screenshot it and ask ChatGPT or Gemini, free.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "\"YOUR PARCEL IS ON HOLD\"",
+   "msgs": [
+    ["me", "Pay $1.99 today or your parcel is returned: [link]"],
+    ["ai", "<lime>Likely a scam.</lime> Odd link, rush, tiny fee."]
+   ],
+   "footer": "Unsure? Call the company <lime>yourself.</lime>",
+   "say": "It lists the red flags. Still unsure? Contact the company yourself, never through the link.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Ever got one?<br><lime>Yes or no?</lime>",
+   "say": "Have you ever got a scam text? Yes or no?"
+  }
+ ]
+}
