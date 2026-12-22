@@ -150,3 +150,15 @@ Learned / improve next time:
 - 'behind' (camera swings round the wall) is dark and empty in its first third; start closer to the plywood side. The 'shells' shot is the longest (3.4 s): split it.
 - Render ~14 min for 1,830 frames; encode the final at crf 21 to stay under GitHub's 50 MB warning.
 - YouTube queue still 2 days behind (film13 -> 23 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
+
+## From film14 (ELIZA, MIT, 1960s, 2026-12-22)
+Fixed from film13's list: the longest shot is now 3.05 s (the 3.35 s 'lab' line was split into lab + labTty); START and END of moving shots checked (stills at @0.05/@0.95 on the hook, curtain orbit and end loop; the end-of-shot "RUNNING AGAIN" label was caught cropped in the final video and fixed by a part re-render); collars are the thin V + buttons, no fang shapes; the 1-billion counter only shows "NEARLY 1 BILLION" once the count is done (no total under a running count); splice done by piping raw frames through Python (splice.py), checked frame by frame.
+New this time: a TEXT DEVICE inside the world — a 1960s teletype whose paper sheet prints the conversation line by line (user lines in black, ELIZA in blue caps); paper inserts fill the portrait frame and work for muted viewers; her private lines are blacked-out bars (shows privacy without words); a "Wizard of Oz" reveal for "understands nothing": the friendly face is a mask on a stick, the camera orbits behind it to a small crank-and-gears machine with the rule card; word tiles + claw show the keyword trick (I AM SAD → HOW LONG HAVE YOU BEEN SAD?); 32 shots in 67 s (avg 2.09 s), 9 places (60s office, snowy domed campus, machine room, void, clinic, study, lecture stage, modern city, archive) + a modern bedroom for the ending; then-vs-now bridge (1966 → a billion users a week) and a twist epilogue (code found, runs again); cover = the human moment (her at the teletype, the professor shocked in the doorway) under a 4-line title. Loudness -14.0 LUFS / -3.1 dBTP. Final at crf 21 = 28.7 MB.
+Learned / improve next time:
+- A teletype paper sheet seen from behind shows mirrored text: give paper a single-sided textured front + a plain back plane.
+- Office staging for portrait: put the camera nearly in front (bearing spread ≤ ~25° between all subjects); a 3/4 side camera put the paper between the camera and her face.
+- Hand inserts: a sleeve pointing at the camera turns into a grey blob — film the hand from the side so the sleeve leaves the frame.
+- Labels in push-in shots must fit at the END distance (RAGAIN at 1.5 m wide was cropped at 1.6 m): scale to ≤0.75 m.
+- Captions over paper text (fewLines) cover the bottom lines: keep printed text above y≈1350 px or tilt the paper insert up.
+- Render ~22 min for 2,010 frames.
+- YouTube queue still 2 days behind (film14 -> 24 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
