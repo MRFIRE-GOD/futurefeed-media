@@ -270,3 +270,26 @@ const SHOOT = (t, S, L, look = {}) => {
 };
 // pop-in that overshoots and settles. k = progress 0..1 (as before) -> back/elastic feel
 const popIn = (m, k, base = 1) => { m.visible = k > 0; m.scale.setScalar(Math.max(0.001, base * (k >= 1 ? 1 : E('elastic.out(1, 0.55)', k * 0.92)))); };
+
+// ---------- planets, atmospheres and flames (added in film15) ----------
+// mkPlanet(parent, r, { base, dark, light, seed, ice }) -> group with .body (painted, toon-lit) and .atmo (fresnel rim glow). Atmosphere colour/strength: g.atmo.material.uniforms.col/.k
+function planetTex(o) { const T = canvasTex(2048, 1024), c = T.x, s = o.seed ?? 1, base = new THREE.Color(o.base ?? 0xc8643a), dk = new THREE.Color(o.dark ?? 0x7a2e1c), lt = new THREE.Color(o.light ?? 0xe8a070), css = col => `rgb(${col.r * 255 | 0},${col.g * 255 | 0},${col.b * 255 | 0})`;
+  c.fillStyle = css(base); c.fillRect(0, 0, 2048, 1024);
+  for (let i = 0; i < 90; i++) { const x = rnd(i * 3 + s) * 2048, y = 150 + rnd(i * 5 + s) * 724, rx = 60 + rnd(i + s * 7) * 260, ry = 20 + rnd(i * 9 + s) * 90; c.globalAlpha = 0.12 + 0.25 * rnd(i + 40); c.fillStyle = css(i % 3 ? dk : lt); c.beginPath(); c.ellipse(x, y, rx, ry, (rnd(i + 2) - 0.5) * 0.8, 0, 7); c.fill(); }
+  for (let i = 0; i < 160; i++) { const x = rnd(i * 11 + s) * 2048, y = 100 + rnd(i * 13 + s) * 824, r = 4 + rnd(i * 17 + s) ** 2.4 * 60; c.globalAlpha = 0.35; c.fillStyle = css(dk); c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.globalAlpha = 0.3; c.fillStyle = css(lt); c.beginPath(); c.arc(x - r * 0.18, y - r * 0.18, r * 0.78, 0, 7); c.fill(); }
+  c.globalAlpha = 0.55; c.fillStyle = css(dk); for (let k = 0; k < 3; k++) { c.beginPath(); c.ellipse(1024 + k * 120, 470 + k * 18, 520 - k * 90, 14 + k * 4, 0.04, 0, 7); c.fill(); } // one long canyon
+  if (o.ice !== false) { c.globalAlpha = 0.9; c.fillStyle = '#f4eee8'; c.fillRect(0, 0, 2048, 46); c.fillRect(0, 990, 2048, 34); for (let i = 0; i < 40; i++) { c.beginPath(); c.arc(rnd(i + s) * 2048, 46, 20 + rnd(i * 2) * 40, 0, 7); c.fill(); } }
+  c.globalAlpha = 1; T.t.needsUpdate = true; return T; }
+function mkPlanet(parent, r, o = {}) { const g = new THREE.Group(); parent.add(g); const T = planetTex(o);
+  const body = new THREE.Mesh(new THREE.SphereGeometry(r, 96, 64), toon(0xffffff, { map: T.t })); body.userData.noShadow = true; g.add(body); g.body = body;
+  const am = new THREE.ShaderMaterial({ uniforms: { col: { value: new THREE.Color(o.atmo ?? 0xff9a6a) }, k: { value: o.glow ?? 1.0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide, toneMapped: false,
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 col; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs(dot(vN, vV)); float a = pow(f, 2.2) * smoothstep(1.0, 0.86, f) * k; gl_FragColor = vec4(col * a, a); }' });
+  const atmo = new THREE.Mesh(new THREE.SphereGeometry(r * 1.045, 96, 64), am); atmo.userData.noShadow = true; g.add(atmo); g.atmo = atmo; return g; }
+// mkFlames(parent, n, col): additive flame/plasma puffs along -y of the group. g.upd(t, power 0..1, length m, spread). Pure function of t, so frames render in any order.
+const FLAMETEX = (() => { const T = canvasTex(128, 128), c = T.x, gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); T.t.needsUpdate = true; return T.t; })();
+function mkFlames(parent, n = 40, col = 0xff8a3a, hot = 0xfff0c0) { const g = new THREE.Group(); parent.add(g); const A = new THREE.Color(hot), B = new THREE.Color(col), D = new THREE.Color(0x401008);
+  for (let i = 0; i < n; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FLAMETEX, color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); m.userData.noShadow = true; g.add(m); }
+  g.upd = (t, pw = 1, len = 2, spread = 0.25, size = 0.5) => { g.visible = pw > 0.01; g.children.forEach((m, i) => { const life = (t * (1.6 + rnd(i) * 1.2) + rnd(i + 9)) % 1, a = rnd(i + 3) * 6.283, r = spread * life * (0.4 + rnd(i + 5));
+      m.position.set(Math.cos(a) * r + 0.03 * Math.sin(t * 40 + i), -life * len * (0.7 + 0.3 * pw), Math.sin(a) * r); m.scale.setScalar(size * (0.35 + life * 1.1) * (0.6 + 0.4 * pw));
+      const c = life < 0.25 ? A.clone().lerp(B, life / 0.25) : B.clone().lerp(D, (life - 0.25) / 0.75); m.material.color.copy(c).multiplyScalar(2.2 * pw); m.material.opacity = (1 - life) * pw; }); }; return g; }

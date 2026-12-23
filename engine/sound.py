@@ -78,12 +78,14 @@ def crowd(a, b, vol=0.03): # a room full of people: many short vowel-like murmur
 def steps(a, b, vol=0.12, d=0.38):
     x = a; k = 0
     while x < b: thud(x, vol, 3500, 420, 0.25 * (-1) ** k); click(x + 0.012, vol * 0.25, 0.25 * (-1) ** k); x += d; k += 1
+def radio(a, b, vol=0.04): L = int((b - a) * SR); n = bp(_ns(L), 900, 3200) * (0.5 + 0.5 * (np.sin(np.arange(L) / SR * 23) > -0.3)); add(a, n * np.minimum(1, np.minimum(np.arange(L), L - np.arange(L)) / 2000), vol)   # film15: radio static between beeps
+def rumble(a, b, vol=0.2, fc=180): L = int((b - a) * SR); x = np.arange(L) / SR; add(a, lp(_ns(L, True), fc) * np.minimum(1, x / 0.4)[:, None] * np.minimum(1, (b - a - x) / 0.5)[:, None] * (1 + 0.3 * np.sin(x * 9))[:, None], vol)  # film15: rocket / re-entry roar
 def wind(a, b, vol=0.03): L = int((b - a) * SR); add(a, bp(_ns(L, True), 200, 900) * (0.6 + 0.4 * np.sin(np.arange(L) / SR * 1.7))[:, None] * np.minimum(1, np.minimum(np.arange(L), L - np.arange(L)) / 8000)[:, None], vol)
 for i in range(1, len(shots)):
-    if setof.get(shots[i]['shot']) != setof.get(shots[i - 1]['shot']): whoosh(shots[i]['start'], vol=0.16)
+    if setof.get(shots[i]['shot']) != setof.get(shots[i - 1]['shot']) and shots[i]['shot'] not in globals().get('NO_WHOOSH', ()): whoosh(shots[i]['start'], vol=0.16)  # NO_WHOOSH: cuts that already carry a hit
 
 # ---------------- music: score([(shot, mood), ...]) ----------------
-# moods: hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
+# moods: space (choir pad, glockenspiel fifths, sub; film15) · hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
 #        big (full band) · warm (strings + horn theme) · question (solo piano, hanging) . A mood lasts until the next entry. Changes get a cymbal swell / hit by themselves.
 KEYS = {'Dm': 62, 'Am': 57, 'Em': 64, 'Cm': 60, 'Gm': 55, 'Bm': 59}
 PROG = {'min': [(0, 'm'), (8, 'M'), (3, 'M'), (10, 'M')], 'eerie': [(0, 'm'), (1, 'M'), (0, 'm'), (7, 'M')], 'hope': [(3, 'M'), (10, 'M'), (0, 'm'), (8, 'M')]}
@@ -133,6 +135,12 @@ def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
                 if q % 4 == 3: drum(41, t0 + beat / 2, 38)
             if m == 'dread' and first:
                 note(43, R - 24, t0, L4, 88); note(44, R - 11, t0, L4, 42, 40); note(116, 40, t0, 1, 96)
+            if m == 'space':                                     # film15: cold, wide, floating (choir pad, glock pulse in fifths, sub drone)
+                if first: [note(52, R + p, t0, L4, 44, 40) for p in (0, 7, 12 + tri[1])]; note(89, R - 12, t0, L4, 50, 88); note(38, R - 24, t0, L4, 64)
+                for h in range(2):
+                    if h * beat / 2 < left: note(9, R + 24 + [0, 7, 14, 7, 12, 19, 14, 7][(q * 2 + h) % 8], t0 + h * beat / 2, beat * 1.2, 40 + 8 * (h == 0), 30 if (q + h) % 2 else 98)
+                if q % 4 == 0: drum(45, t0, 44)
+                drum(42, t0 + beat / 2, 14)
             if m == 'question':
                 if first: [note(0, R - 12 + p, t0, L4, 46, 58) for p in (0, 7)]; note(48, R + 7, t0, L4, 30, 50)
                 note(0, R + 12 + [7, 3, 2, 0][q % 4], t0, beat * 1.6, 52, 66)

@@ -1,0 +1,3 @@
+score([('hookBurn', 'hook'), ('launch', 'big'), ('cruise', 'space'), ('denver', 'calm'), ('butCal', 'eerie'), ('scale', 'hook'), ('drift', 'space'), ('uneasy', 'eerie'), ('arrive', 'big'),
+       ('plan226', 'hook'), ('behind', 'dread'), ('burnUp', 'eerie'), ('nasaSays', 'warm'), ('youScale', 'question')], bpm=112, key='Bm', seed=15)
+g = np.ones(N, np.float32); g[int(P('arrive') * SR):int(P('plan226') * SR)] = 0.7; g[int(P('scale') * SR):int(P('drift') * SR)] = 0.85; g[int(P('real57', 0.2) * SR):int(P('behind') * SR)] = 0.35; g[int(P('silent') * SR):int(P('burnUp') * SR)] = 0.12; g[int(P('youScale') * SR):] = 2.0; mus *= lp(g, 4)[:, None]

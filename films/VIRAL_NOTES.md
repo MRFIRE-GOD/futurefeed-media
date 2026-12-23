@@ -259,3 +259,23 @@ Story structures
 3. Personal yes/no ending tied to the viewer's own phone ("Would you tell an AI your secrets?"), loop back to the cover image.
 
 Used in film14 (ELIZA, MIT, 1960s).
+
+## 2026-12-23 (research for film15)
+Sources: virvid.ai "First 3 seconds hook for faceless Shorts (2026)" (first spoken word within ~0.5 s, captions from the first word, >60% watch muted; Paddy Galloway's 3.3B-Shorts study: viewed-vs-swiped-away 70–90% for winners, under 60% distribution collapses; hook in the first 2 s keeps 19% more viewers; average watch ~14 s per Short), blog.mean.ceo "YouTube Shorts trends December 2026" (title templates "One mistake…", "I wasted [money] because I misunderstood…"; 5 beats: hook in 1 s → one line of context → proof → one takeaway; stories 50–60 s), Search Engine Journal "YouTube's AI slop problem" (Kapwing: 21% of the first 500 Shorts a new account sees are AI slop; YouTube's Jan 2026 letter targets slop, AI disclosure is mandatory; trust drops ~50% when content feels mass-made → stand out with a real, checkable story, visible craft and community questions).
+
+Hook patterns
+1. Price + tiny cause in one breath: "This spacecraft cost 125 million dollars. It was lost because of one tiny mistake." The gap between the size of the loss and the size of the cause is the hook.
+2. First spoken word at 0.0–0.3 s over the most dramatic image (the craft burning in the Mars sky), with the title card readable muted.
+3. Mid-film re-hook with a "but": "But California's software expects metric." — the moment the viewer understands the bug before the characters do (dramatic irony keeps them to the crash).
+
+Title patterns
+1. "One mistake" + money: "One tiny mistake destroyed a $125 million spacecraft" style — "One [small thing] [lost/destroyed] [huge price]".
+2. Everyday word inside a space story (pounds, inches, metric) so a 14-year-old gets it instantly.
+3. Under ~65 characters + #Shorts, a number in the first 5 words, no question (the question goes in the voice + caption).
+
+Story structures
+1. Dramatic irony: show the viewer the unit mix-up early (Colorado says pounds, California hears newtons) and let the next 30 s count down to arrival while "nobody catches it".
+2. Hook → context (one line) → the bug as a simple picture (4.45× bigger pushes) → warning ignored (a meeting, never fixed) → arrival with real numbers (226 km planned, 57 km real) → silence (49 s early) → lesson from NASA → debate question.
+3. Debate ending with a one-word camp question ("Metric or imperial? One word.") — tribal, easy to answer, drives comments.
+
+Used in film15 (Mars Climate Orbiter, 1999).

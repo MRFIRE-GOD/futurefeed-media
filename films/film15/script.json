@@ -1,0 +1,16 @@
+[
+[[["hookBurn", 0.45], ["hookCraft", 0.28], ["hookTiny", 0.27]], "This spacecraft cost 125 million dollars. It was lost because of one tiny mistake.", {"rate": "+6%"}],
+[[["launch", 0.38], ["liftoff", 0.3], ["cruise", 0.32]], "December 1998. NASA sends the Mars Climate Orbiter to study the weather on Mars.", {"rate": "+10%"}],
+[[["denver", 0.5], ["pasadena", 0.5]], "One team in Colorado built it. Another team in California steers it.", {"rate": "+8%"}],
+[[["thrust", 0.42], ["printLb", 0.33], ["lbStamp", 0.25]], "Again and again, small thrusters fire. Colorado's software reports every push in pounds.", {"rate": "+8%"}],
+[[["butCal", 0.5], ["newton", 0.5]], "But California's software expects metric. Newtons.", {"rate": "+2%"}],
+[[["scale", 0.5], ["scaleTip", 0.5]], "So every push is 4.45 times stronger than they think.", {"rate": "+4%"}],
+[[["drift", 0.5], ["nobody", 0.5]], "For nine months, the tiny errors add up. The ship drifts closer and closer to Mars.", {"rate": "+10%"}],
+[[["uneasy", 0.5], ["meeting", 0.5]], "Navigators feel something is wrong. There's even a big meeting. It never gets fixed.", {"rate": "+8%"}],
+[[["arrive", 0.5], ["fire", 0.5]], "September 23, 1999. It fires its engine to slip into orbit.", {"rate": "+6%"}],
+[[["plan226", 0.5], ["real57", 0.5]], "It should pass 226 kilometers above Mars. It's really at 57.", {"rate": "+4%"}],
+[[["behind", 0.5], ["silent", 0.5]], "It goes behind the planet, 49 seconds too early. And it never calls home.", {"rate": "+2%"}],
+[[["burnUp", 0.55], ["skip", 0.45]], "It probably burned up in the air of Mars. Or bounced off into space.", {"rate": "+6%"}],
+[[["nasaSays", 0.5], ["checks", 0.5]], "NASA said the problem wasn't the mistake. It was that nobody caught it.", {"rate": "+4%"}],
+[[["youScale", 0.4], ["youPick", 0.35], ["endLoop", 0.25]], "So, which side are you on? Metric or imperial? One word.", {"rate": "+0%"}]
+]
