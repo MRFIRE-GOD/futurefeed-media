@@ -1,0 +1,41 @@
+{
+ "slug": "futurefeed-reel19",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "\"Student\"?<br>Recruiters <lime>skip you.</lime>",
+   "sub": "The fix takes 20 seconds.",
+   "say": "Your LinkedIn just says student? Recruiters scroll right past.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "PASTE A JOB AD + ASK",
+   "text": "Write my LinkedIn headline with this ad's keywords. Only skills I really have.",
+   "say": "Paste a job ad into ChatGPT or Gemini, free, and ask for a headline with its keywords.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "BEFORE → AFTER",
+   "msgs": [
+    [
+     "me",
+     "Student"
+    ],
+    [
+     "ai",
+     "Marketing student | <lime>Social media · Canva · Excel</lime>"
+    ]
+   ],
+   "footer": "Recruiters search <lime>keywords.</lime>",
+   "say": "Recruiters search by keywords, so now you show up. Only list skills you really have.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Your headline now?<br><lime>One word.</lime>",
+   "say": "What does your headline say right now? One word."
+  }
+ ]
+}
