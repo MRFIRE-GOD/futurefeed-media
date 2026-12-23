@@ -176,3 +176,15 @@ Learned / remember:
 - When pointing up, only the INDEX finger may be out (finger 0, next to the thumb). Always look at hands in close-up before publishing.
 - Slimmer bodies leave more empty frame: move the camera closer, but check that signs still fit.
 - Characters behind furniture now need the right height: stand beside a lectern, sit on a chair, do not sink them.
+
+## From film15 (Mars Climate Orbiter, 1999, 2026-12-23)
+Fixed from earlier lists: upper half of dark sets no longer dead (space shots have Mars, sun, stars and HUD boards up top; press room got a warm light shaft + lamp; Colorado window with mountains); labels checked at START and END of every moving shot (three full stills sheets at 5/50/95 % before the render — caught cropped scale labels, a planet hiding the REAL 57 KM board, a too-close checklist); captions no longer cover the key text (boards in the upper 70 %, NOBODY CAUGHT IT stamp moved above the caption band); hook moves from frame 0 (first shot now starts at t=0 instead of after the 0.25 s lead).
+New this time: space pillar with a "dramatic irony" structure (viewer sees the unit mix-up 30 s before the crash); 32 shots in 66.9 s (avg 2.09 s, longest 2.62 s), 7 places (space, launch pad, Colorado office, California mission control, balance-scale void, press room, teen bedroom); a diagram-style orbit map (planned lime dashed vs real red, 226 vs 57 km); balance scale as the picture for "4.45 times"; a packet "1.3 POUNDS" flying into the navigator's screen that reads "READ AS NEWTONS"; per-shot camera easing (antic: wind-up, overshoot, settle) instead of one smoothstep for every shot; music in Bm 112 bpm with a new 'space' mood and a real drop (music ducked to 12 % on "never calls home").
+Engine: mkPlanet (painted planet + fresnel atmosphere), mkFlames (pure-function additive flames: rocket, thrusters, re-entry plasma), sound.py 'space' mood, radio() and rumble() effects, NO_WHOOSH list so a cut that already has a hit gets no automatic whoosh.
+Review round (animation-director, art-director, sound-designer, all FIX) → fixed: hookCraft got a real swing, thrusters visible, arrive no longer frozen, skip shows the craft, meeting faces worry on "never fixed", real57 is a drop-down instead of a 2nd push-in, navigator skin no longer blue-white, launch title on a plate, scale display/poster fixes, music drop + level fixes, beeps on the display switches.
+Improve next time:
+- Mars ice caps drawn as a texture band pinch into a white "flower" at the pole: keep poles away from camera (rotate planet) or paint caps as a spherical cap mesh.
+- Close cameras + bodies: a bean between camera and the subject turns into a big blurred head (meeting start). Hide any bean within ~2 m of the camera.
+- The orbiter is a simple box; a nicer craft model (struts, more panels, antenna detail) would help close-ups.
+- Render ~16 min for 2,008 frames in two parts; final 48 MB at crf 21 — near GitHub's 50 MB warning, try crf 22 next time.
+- YouTube queue still 2 days behind (film15 -> 25 Dec). Upgrading Windsor (Basic plan) would allow same-day Shorts.
