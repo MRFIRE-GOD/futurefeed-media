@@ -85,7 +85,7 @@ function clothes(kind, col, acc, id) { const print = kind === 'tee' ? id % 4 : 0
   if (kind === 'dress') { poly([[-0.1, 1.25], [-0.6, 1.2], [-0.42, 1.1], [0, 1.185]], A, dk2, 4); poly([[0.1, 1.25], [0.6, 1.2], [0.42, 1.1], [0, 1.185]], A, dk2, 4); for (const y of [1.09, 1.0, 0.91]) dot(0, y, 8, A); band(0.8, 0.835, dk2); }
   T.t.wrapS = THREE.RepeatWrapping; return CL[k] = T; }
 const G = { eye: new THREE.CircleGeometry(0.108, 28), iris: new THREE.CircleGeometry(0.079, 24), pup: new THREE.CircleGeometry(0.049, 20), gl: new THREE.CircleGeometry(0.02, 12), lid: new THREE.CircleGeometry(0.122, 28, 0, Math.PI), brow: new THREE.CapsuleGeometry(0.02, 0.125, 4, 8), palm: new THREE.SphereGeometry(0.108, 16, 12), fin: new THREE.CapsuleGeometry(0.034, 0.07, 4, 8), ball: new THREE.SphereGeometry(1, 20, 14), cheek: new THREE.CircleGeometry(0.075, 20), lash: new THREE.CapsuleGeometry(0.011, 0.045, 3, 6) };
-const MOUTHN = 22, FS = 0.62, LEG = [0.33, 0.3], HIPY = 0.685; let beanN = 0;
+const MOUTHN = 22, FS = 0.62, LEG = [0.33, 0.3], HIPY = 0.685; let beanN = 0; const BEANS = []; // every person, so SHOOT can hide the ones too close to the lens (film16)
 function bean(bodyColor, o = {}) {
   const g = new THREE.Group(), id = o.id ?? beanN; beanN++; const skin = o.skin ?? SKIN, SK = toon(skin), extra = !o.outfit, outfit = o.outfit ?? OUTF[id % OUTF.length], style = o.hairStyle ?? (o.cap || o.hoodUp ? 'short' : HSTY[id % HSTY.length]), hairC = o.hair ?? [0x2a1a14, 0x6a3a1e, 0x15121a, 0xc8a060][id % 4], acc = o.accent ?? [0xffffff, 0xffc83d, 0x3a4a8a, 0xff6a5a][id % 4];
   const rig = new THREE.Group(); g.add(rig); const wd = o.build ?? 0.94 + 0.16 * rnd(id + 0.5), tl = o.tall ?? 0.94 + 0.09 * rnd(id + 7.5); rig.scale.set(wd, tl, wd);
@@ -143,7 +143,7 @@ function bean(bodyColor, o = {}) {
   const b = { g, rig, hips, torso, head, skull, eyes, mouth, mg, teeth, tongue, nose, arms, elbows, hands, legs, feet, sweat, swp, tuft, id, headP };
   if (o.headphones) { const hp = new THREE.Group(); torso.add(hp); hp.position.set(0, 1.19, 0.02); const bd = inked(geo('hpb', () => new THREE.TorusGeometry(0.125, 0.017, 10, 32, Math.PI)), toon(0x23232b), 1.16, hp); bd.rotation.set(-Math.PI / 2 - 0.25, 0, 0); for (const sx of [-1, 1]) { const cu = inked(geo('hpc', () => new THREE.CylinderGeometry(0.056, 0.056, 0.045, 24)), toon(0x23232b), 1.1, hp); cu.position.set(sx * 0.12, -0.035, 0.115); cu.rotation.set(Math.PI / 2 - 0.35, 0, -sx * 0.35); const r = new THREE.Mesh(geo('hpr', () => new THREE.CircleGeometry(0.03, 20)), flat(o.headphones === true ? 0xc6ff3d : o.headphones)); r.rotation.x = -Math.PI / 2; r.position.y = 0.0235; r.scale.setScalar(1); r.rotation.x = -Math.PI / 2; cu.add(r); } }
   if (o.glasses) glasses(b, o.glasses === true ? undefined : o.glasses);
-  return b;
+  BEANS.push(b); return b;
 }
 // expr -> [browLift, browTilt(+ worried / - angry), lidTop 0..1, lidLow, eyeScale, mouthW, mouthOpen, curve(+ smile), cheeks]
 const EXPR = { calm: [0, 0.06, 0.1, 0, 1, 0.105, 0.012, 0.25, 0.16], happy: [0.03, 0.08, 0.04, 0.32, 1.02, 0.14, 0.045, 0.62, 0.42], focus: [-0.018, -0.2, 0.17, 0.12, 0.97, 0.085, 0.01, -0.02, 0.1], worry: [0.03, 0.42, 0.06, 0, 1.06, 0.095, 0.018, -0.42, 0.14],
@@ -266,7 +266,10 @@ const SHOOT = (t, S, L, look = {}) => {
   const Q = window.SHOTS; let i = Q.findIndex(s => t < s.start + s.dur); if (i < 0) i = Q.length - 1; if (i < 0) i = 0; const s = Q[i], a = t - s.start, z = s.start + s.dur - t, set = S[s.shot].set, P0 = i && S[Q[i - 1].shot].set !== set, N0 = Q[i + 1] && S[Q[i + 1].shot].set !== set, D = 0.12;
   const w = (P0 && a < D && a >= 0 ? (1 - a / D) ** 2 : 0) + (N0 && z < D * 0.8 ? (1 - z / (D * 0.8)) ** 2 : 0), o = { aperture: 0.7, ...look, ...(S[s.shot].look || {}) };
   if (o.insert) { o.aperture = Math.min(o.aperture, 0.45); o.air = 0; } SHAFTS.forEach(m => { m.visible = !o.insert; });
+  // film16: a person whose chest is closer than look.near (default 1.15 m) to the lens becomes a giant blurred blob — hide them for this frame only (LESSONS film9/12/15)
+  const hid = [], cp = camera.position, wp = new THREE.Vector3(); for (const b of BEANS) { if (!b.g.visible) continue; let v = true; for (let p_ = b.g.parent; p_; p_ = p_.parent) if (!p_.visible) { v = false; break; } if (!v) continue; b.torso.getWorldPosition(wp); wp.y += 1.0 * b.g.scale.y; if (wp.distanceTo(cp) < (o.near ?? 1.15)) { b.g.visible = false; hid.push(b); } }
   AIR(t, L, o.air ?? 1); PIPE.render(scene, camera, { t, cut: s.shot, focus: camera.position.distanceTo(new THREE.Vector3(...L)), whip: w * 0.16 * (i % 2 ? 1 : -1), ...o });
+  hid.forEach(b => { b.g.visible = true; });
 };
 // pop-in that overshoots and settles. k = progress 0..1 (as before) -> back/elastic feel
 const popIn = (m, k, base = 1) => { m.visible = k > 0; m.scale.setScalar(Math.max(0.001, base * (k >= 1 ? 1 : E('elastic.out(1, 0.55)', k * 0.92)))); };
@@ -293,3 +296,26 @@ function mkFlames(parent, n = 40, col = 0xff8a3a, hot = 0xfff0c0) { const g = ne
   g.upd = (t, pw = 1, len = 2, spread = 0.25, size = 0.5) => { g.visible = pw > 0.01; g.children.forEach((m, i) => { const life = (t * (1.6 + rnd(i) * 1.2) + rnd(i + 9)) % 1, a = rnd(i + 3) * 6.283, r = spread * life * (0.4 + rnd(i + 5));
       m.position.set(Math.cos(a) * r + 0.03 * Math.sin(t * 40 + i), -life * len * (0.7 + 0.3 * pw), Math.sin(a) * r); m.scale.setScalar(size * (0.35 + life * 1.1) * (0.6 + 0.4 * pw));
       const c = life < 0.25 ? A.clone().lerp(B, life / 0.25) : B.clone().lerp(D, (life - 0.25) / 0.75); m.material.color.copy(c).multiplyScalar(2.2 * pw); m.material.opacity = (1 - life) * pw; }); }; return g; }
+
+// ---------- CRT screens and snow (added in film16) ----------
+// mkCRT(parent, w, h, W, H, { curve, tint }) -> mesh with .draw(key, (c, W, H) => {...}): redraws only when key changes, then adds scanlines, a phosphor vignette and a glass glare by itself.
+// The screen is a light source (glows in the pipeline); .flick = 0..1 adds a rolling bar + brightness flicker (call m.upd(t) each frame).
+function mkCRT(parent, w, h, W = 640, H = 480, o = {}) { const T = canvasTex(W, H), seg = 24, cv = o.curve ?? 0.06; const g2 = new THREE.PlaneGeometry(w, h, seg, seg), a = g2.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i) / (w / 2), y = a.getY(i) / (h / 2); a.setZ(i, cv * Math.min(w, h) * (1 - 0.5 * (x * x + y * y))); } g2.computeVertexNormals();
+  const mat = new THREE.MeshBasicMaterial({ map: T.t, toneMapped: false, color: new THREE.Color(1, 1, 1) }); const m = new THREE.Mesh(g2, mat); parent.add(m); m.T = T; m.k = ''; m.flick = 0; m.bright = o.bright ?? 1.25;
+  m.draw = (key, fn) => { if (key === m.k) return; m.k = key; const c = T.x; c.save(); fn(c, W, H); c.restore();
+    c.globalAlpha = 0.22; c.fillStyle = '#000'; for (let y = 0; y < H; y += 4) c.fillRect(0, y, W, 2); c.globalAlpha = 1;
+    const v = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.72); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.6)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+    const gl = c.createLinearGradient(0, 0, W * 0.6, H * 0.6); gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(0.35, 'rgba(255,255,255,0.02)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gl; c.fillRect(0, 0, W, H); T.t.needsUpdate = true; };
+  m.upd = t => { const f = m.flick; mat.color.setScalar(m.bright * (1 - f * (0.25 + 0.25 * Math.sin(t * 53)) - 0.03 * Math.sin(t * 120))); mat.map.offset.y = f > 0.5 ? (Math.sin(t * 31) > 0.7 ? 0.01 * Math.sin(t * 90) : 0) : 0; }; return m; }
+// a CRT terminal box (case + recessed curved screen + keyboard). Returns group with .scr (the mkCRT) — screen faces +z.
+function mkTerminal(parent, col = 0xd8d0bc, sw = 0.42, sh = 0.32, kb = true) { const g = new THREE.Group(); parent.add(g); const d = sw * 1.05;
+  box(sw * 1.32, sh * 1.38, d, col, 1.03, g).position.set(0, sh * 0.69, -d / 2); box(sw * 1.1, sh * 1.12, d * 0.5, darker(col, 0.85), 1.03, g).position.set(0, sh * 0.69, -d - d * 0.2);
+  const bez = box(sw * 1.12, sh * 1.14, 0.02, 0x2a2a30, 1.02, g); bez.position.set(0, sh * 0.72, 0.005); const scr = mkCRT(g, sw, sh, 640, 480); scr.position.set(0, sh * 0.72, 0.017); g.scr = scr;
+  if (kb) { const k = box(sw * 1.25, 0.04, sw * 0.42, col, 1.04, g); k.position.set(0, 0.02, sw * 0.42); k.rotation.x = 0.06; for (let r = 0; r < 4; r++) for (let q = 0; q < 12; q++) { const ky = box(sw * 0.075, 0.016, sw * 0.07, r === 3 && q > 3 && q < 8 ? 0x8a8478 : 0xb8b0a0, 1.06, g); ky.position.set((q - 5.5) * sw * 0.095, 0.05 - r * 0.004, sw * 0.28 + r * sw * 0.085); if (r === 3 && q > 3 && q < 8) { ky.visible = q === 4; ky.scale.x = 4.2; ky.position.x = 0; } } }
+  return g; }
+// mkSnow(parent, n, [x0,y0,z0,x1,y1,z1]) -> Points; .upd(t) moves every flake as a pure function of t (sway + fall, wraps in the box)
+function mkSnow(parent, n, b3, size = 0.035, col = 0xffffff) { const pos = new Float32Array(n * 3), gq = new THREE.BufferGeometry(); gq.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const sT = (() => { const T = canvasTex(64, 64), c = T.x, gr = c.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); T.t.needsUpdate = true; return T.t; })();
+  const p = new THREE.Points(gq, new THREE.PointsMaterial({ size, map: sT, color: col, transparent: true, depthWrite: false, toneMapped: false, sizeAttenuation: true })); p.userData.noShadow = true; p.frustumCulled = false; parent.add(p);
+  p.upd = (t, wind = 0.15) => { for (let i = 0; i < n; i++) { const sp = 0.35 + rnd(i + 3) * 0.5, H = b3[4] - b3[1], y = b3[4] - (((rnd(i + 7) * H + t * sp) % H) + H) % H, ph = t * (0.8 + rnd(i) * 0.9) + i;
+      pos[i * 3] = b3[0] + (((rnd(i) * (b3[3] - b3[0]) + t * wind + 0.12 * Math.sin(ph)) % (b3[3] - b3[0])) + (b3[3] - b3[0])) % (b3[3] - b3[0]); pos[i * 3 + 1] = y; pos[i * 3 + 2] = b3[2] + rnd(i + 11) * (b3[5] - b3[2]) + 0.08 * Math.cos(ph * 0.7); } gq.attributes.position.needsUpdate = true; }; return p; }

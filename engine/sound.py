@@ -85,9 +85,9 @@ for i in range(1, len(shots)):
     if setof.get(shots[i]['shot']) != setof.get(shots[i - 1]['shot']) and shots[i]['shot'] not in globals().get('NO_WHOOSH', ()): whoosh(shots[i]['start'], vol=0.16)  # NO_WHOOSH: cuts that already carry a hit
 
 # ---------------- music: score([(shot, mood), ...]) ----------------
-# moods: space (choir pad, glockenspiel fifths, sub; film15) · hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
+# moods: festive (film16: swing celesta + pizzicato bass + jingle bells + brushed snare, a music-box feel) · space (choir pad, glockenspiel fifths, sub; film15) · hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
 #        big (full band) · warm (strings + horn theme) · question (solo piano, hanging) . A mood lasts until the next entry. Changes get a cymbal swell / hit by themselves.
-KEYS = {'Dm': 62, 'Am': 57, 'Em': 64, 'Cm': 60, 'Gm': 55, 'Bm': 59}
+KEYS = {'Dm': 62, 'Am': 57, 'Em': 64, 'Cm': 60, 'Gm': 55, 'Bm': 59, 'F#m': 54, 'C#m': 61, 'Fm': 53, 'G#m': 56}
 PROG = {'min': [(0, 'm'), (8, 'M'), (3, 'M'), (10, 'M')], 'eerie': [(0, 'm'), (1, 'M'), (0, 'm'), (7, 'M')], 'hope': [(3, 'M'), (10, 'M'), (0, 'm'), (8, 'M')]}
 THEME = [(0, 7, 1.5), (1.5, 8, .5), (2, 7, 1), (3, 3, 1), (4, 5, 1.5), (5.5, 3, .5), (6, 2, 2), (8, 3, 1.5), (9.5, 5, .5), (10, 7, 1), (11, 10, 1), (12, 8, 1), (13, 7, 1), (14, 5, 2)]
 def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
@@ -141,13 +141,23 @@ def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
                     if h * beat / 2 < left: note(9, R + 24 + [0, 7, 14, 7, 12, 19, 14, 7][(q * 2 + h) % 8], t0 + h * beat / 2, beat * 1.2, 40 + 8 * (h == 0), 30 if (q + h) % 2 else 98)
                 if q % 4 == 0: drum(45, t0, 44)
                 drum(42, t0 + beat / 2, 14)
+            if m == 'festive':                                   # film16: a swung, twinkly holiday groove (celesta melody fragments, pizzicato walking bass, jingle bells on the off-beats)
+                sw = beat * 0.62                                 # swing: the 2nd eighth comes late
+                note(45, R - 12 + [0, 7, 12, 7][q % 4], t0, beat * 0.5, 74, 54)
+                if left > sw: note(45, R - 12 + [4 if qual == 'M' else 3, 9, 10, 5][q % 4], t0 + sw, beat * 0.3, 58, 54)
+                note(8, R + 12 + (tri + [12])[(q * 2) % 4], t0, beat * 0.45, 58, 92); 
+                if left > sw: note(8, R + 12 + (tri + [12])[(q * 2 + 1) % 4] + 12 * (q % 4 == 3), t0 + sw, beat * 0.3, 46, 92)
+                if first: [note(48, R + p, t0, L4, 40, 40) for p in tri]; note(10, R + 24 + tri[2], t0, beat * 2, 44, 100)
+                drum(83, t0 + sw, 40 + 14 * (q % 2)); drum(83, t0, 26)
+                if q % 2: drum(38, t0, 30)
+                if q % 4 == 0: drum(36, t0, 52)
             if m == 'question':
                 if first: [note(0, R - 12 + p, t0, L4, 46, 58) for p in (0, 7)]; note(48, R + 7, t0, L4, 30, 50)
                 note(0, R + 12 + [7, 3, 2, 0][q % 4], t0, beat * 1.6, 52, 66)
-        if m in ('big', 'warm', 'hook', 'wonder', 'calm'):      # the film's own theme, on a different lead in each mood
-            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44)}[m]
+        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive'):      # the film's own theme, on a different lead in each mood
+            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54)}[m]
             for off, p, d in THEME:
-                if m in ('calm', 'hook') and off < 4: continue
+                if m in ('calm', 'hook', 'festive') and off < 4: continue
                 if off * beat < b - a - 0.1: note(lead, root + p + oc, a + off * beat, d * beat * 0.95, v, 70)
         if m2 in ('big', 'hook', 'warm') and b - a > 1.6: [drum(41 + 2 * (i % 3), b - (4 - i) * beat / 4, 40 + i * 14) for i in range(4)]
     td = tempfile.mkdtemp(); y = np.zeros((N, 2), np.float32)                      # MIDI has 15 melodic channels, so instruments are rendered in groups (drums go with the first)
@@ -181,3 +191,12 @@ def master(mus_db=-18, sfx_db=-20):
     mx = V + M * dM + F * dF; fd = np.minimum(1, np.minimum(tt / 0.02, (TOTAL - tt) / 1.2)); mx = np.tanh(mx * fd[:, None] * 1.4) / 1.4
     k = SR // 30; a = np.sqrt(np.convolve(voice ** 2, np.ones(k) / k, 'same'))[::k]; a = np.clip(a / (np.percentile(a[a > 0.01], 85) + 1e-9), 0, 1); amp = [round(float(q), 2) for q in a]   # lip sync, one value per film frame
     return mx / (np.abs(mx).max() + 1e-9) * 0.9, amp
+
+def jingle(t0, d=0.6, vol=0.05):   # film16: a shake of sleigh bells (many tiny bright bells, slightly random)
+    for k in range(int(d * 22)): f = 5200 + rng.random() * 2600; add(t0 + k / 22 + rng.random() * 0.015, modes([f, f * 1.37, f * 2.1], [0.6, 0.35, 0.2], [60, 80, 110], 0.12), vol * (0.5 + 0.5 * np.sin(np.pi * k / max(1, d * 22))), rng.random() * 1.2 - 0.6, 0.3)
+def mailsend(t0, vol=0.1):         # film16: a 1980s mainframe 'send': two quick relay clicks + a short data chirp
+    click(t0, vol); click(t0 + 0.05, vol * 0.7); x = _x(0.14); add(t0 + 0.06, np.sign(np.sin(2 * np.pi * (1200 + 900 * (np.sin(2 * np.pi * 37 * x) > 0)) * x)) * np.exp(-x * 14) * 0.5, vol * 0.4, None, 0.1)
+def hum(a, b, vol=0.03, f=60):     # film16: mains hum of a room full of machines
+    L = int((b - a) * SR); x = np.arange(L) / SR; add(a, (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x)) * np.minimum(1, np.minimum(x, (b - a) - x) / 0.2), vol)
+def powerdown(t0, vol=0.3, d=1.6): # film16: machines winding down (falling whine + thump)
+    x = _x(d); f = 900 * np.exp(-x * 2.2) + 40; add(t0, (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6 + lp(_ns(len(x)), 300) * 0.5) * np.exp(-x * 1.2), vol); thud(t0, vol * 1.2, 6000, 200)

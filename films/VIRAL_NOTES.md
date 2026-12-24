@@ -279,3 +279,23 @@ Story structures
 3. Debate ending with a one-word camp question ("Metric or imperial? One word.") — tribal, easy to answer, drives comments.
 
 Used in film15 (Mars Climate Orbiter, 1999).
+
+## 2026-12-24 (research for film16)
+Sources: vidIQ Research "YouTube title formulas study" (July 2026, 4M+ 2026 uploads: "caught on camera" >4×, "turning X into Y" >3×, "nobody knows" >2.5×, "inside X" 2.5×, age/role >2×, banned/illegal >2×, "how X did a surprising thing" ~2×, "X days/hours" ~1.5×; question-ending titles 0.82× — 18% below average; stacking 3–4 compatible frames gave the biggest outliers), Social Media Examiner "YouTube Shorts hooks and curiosity loops" (audio + visual + TEXT hook, text hooks the most underused; "but/therefore" chains that add a new conflict each beat; pair two unexpected elements; Shorts are tested on a ~1,000-viewer seed audience and low retention stops distribution; end on the twist, don't break momentum with like/subscribe asks), blog.mean.ceo Instagram Reels trends December 2026 (text-led videos built for mute; holiday/seasonal framing; "origin story" then-vs-now).
+
+Hook patterns
+1. Two unexpected elements in one line: "This Christmas card crashed IBM's worldwide network." (cosy object + giant failure) — seasonal on Christmas Eve.
+2. Innocent maker + huge effect in the second sentence: "A student made it for a few friends." (role frame, no villain).
+3. "But" re-hook at ~15 s that flips the cosy picture: "But while you look at the tree, it opens your address book…" — the viewer becomes the one who spreads it (POV).
+
+Title patterns
+1. Pair two unexpected things: "[cosy object] crashed [giant]" — "A Christmas card crashed IBM's entire network".
+2. Role/age frame + surprising act ("A student's Christmas card…") stacked with a superlative/size frame (worldwide, biggest).
+3. Statement title, no question (question-ending titles −18%); the question goes in the voice + caption.
+
+Story structures
+1. But/therefore chain: greeting → BUT a secret → THEREFORE it mails everyone → BUT friends run it too → THEREFORE it jumps to America → BUT it gets inside IBM → THEREFORE the mail crashes → shutdown → "the world just changed".
+2. Callback to an earlier channel story (ILOVEYOU used the same trick 13 years later) — rewards returning viewers and links the films.
+3. Seasonal POV yes/no ending on the exact action the viewer would take ("Would you have typed CHRISTMAS?"), loop to the cover tree.
+
+Used in film16 (CHRISTMA EXEC, December 1987).

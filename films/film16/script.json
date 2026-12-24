@@ -1,0 +1,16 @@
+[
+[[["hookTree", 0.42], ["hookCrash", 0.3], ["hookStudent", 0.28]], "This Christmas card crashed IBM's worldwide network. A student made it for a few friends.", {"rate": "+6%"}],
+[[["town", 0.45], ["student", 0.55]], "December 1987. A student in West Germany writes a little Christmas greeting program.", {"rate": "+10%"}],
+[[["note", 0.55], ["typeIt", 0.45]], "It comes with a note: Browsing this file is no fun at all. Just type CHRISTMAS.", {"rate": "+6%"}],
+[[["tree", 0.55], ["lights", 0.45]], "So you type it. A tree made of text appears, with blinking lights.", {"rate": "+6%"}],
+[[["but", 0.45], ["names", 0.55]], "But while you look at the tree, it opens your address book.", {"rate": "+2%"}],
+[[["sendAll", 0.36], ["friends", 0.34], ["fanOut", 0.3]], "It mails itself to every name in it. Each friend types CHRISTMAS. And it spreads again.", {"rate": "+8%"}],
+[[["dec9", 0.5], ["atlantic", 0.5]], "December 9th, around 1 p.m., the first copy is spotted. Then it jumps to America.", {"rate": "+8%"}],
+[[["ibm", 0.5], ["ibmFloor", 0.5]], "Then it gets inside IBM, one of the biggest computer networks on Earth.", {"rate": "+6%"}],
+[[["clog", 0.5], ["crash", 0.5]], "Copies flood every line. Then the mail system crashes.", {"rate": "+4%"}],
+[[["plug", 0.5], ["dark", 0.5]], "IBM shuts its network down to clean it out. Workers lose their mail and reports.", {"rate": "+8%"}],
+[[["changed", 0.42], ["quote", 0.58]], "One IBM researcher said: The world just changed.", {"rate": "-2%"}],
+[[["caught", 0.5], ["locked", 0.5]], "The student is tracked down, and locked out of the computer.", {"rate": "+6%"}],
+[[["love", 0.55], ["same", 0.45]], "Thirteen years later, the ILOVEYOU virus used the exact same trick.", {"rate": "+6%"}],
+[[["youQ", 0.4], ["youPick", 0.35], ["endLoop", 0.25]], "So be honest. Would you have typed CHRISTMAS? Yes or no?", {"rate": "+2%"}]
+]

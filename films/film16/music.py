@@ -1,0 +1,3 @@
+score([('hookTree', 'hook'), ('town', 'festive'), ('note', 'calm'), ('tree', 'festive'), ('but', 'eerie'), ('sendAll', 'hook'), ('dec9', 'eerie'), ('ibm', 'big'), ('clog', 'hook'), ('plug', 'dread'), ('changed', 'warm'),
+       ('caught', 'eerie'), ('love', 'hook'), ('youQ', 'question'), ('endLoop', 'festive')], bpm=118, key='F#m', seed=16)
+g = np.ones(N, np.float32); g[int(P('but') * SR):int(P('names') * SR)] = 0.45; g[int(P('plug', 0.4) * SR):int(P('changed') * SR)] = 0.25; g[int(P('youQ') * SR):] = 1.6; g[int(P('ibm') * SR):int(P('clog') * SR)] *= 0.75; g[int(P('same') * SR):int(P('youQ') * SR)] *= 0.7; mus *= lp(g, 4)[:, None]
