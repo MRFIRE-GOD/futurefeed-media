@@ -1,0 +1,35 @@
+{
+ "slug": "futurefeed-reel20",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "1-hour lecture.<br><lime>Notes in seconds.</lime>",
+   "sub": "I didn't watch it.",
+   "say": "I turned this one-hour lecture into exam notes, without watching it.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "PASTE THE YOUTUBE LINK INTO GEMINI",
+   "text": "Make exam notes from this video + 5 quiz questions.",
+   "say": "Copy the YouTube link, paste it into Gemini, it's free, and ask for exam notes plus five quiz questions.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT YOU GET",
+   "msgs": [
+    ["me", "youtu.be/… exam notes + quiz"],
+    ["ai", "<lime>8 key ideas</lime> · 5 quiz questions"]
+   ],
+   "footer": "Check facts in the <lime>video.</lime>",
+   "say": "It reads the video's captions, so check key facts in the video before your exam.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Which subject?<br><lime>One word.</lime>",
+   "say": "Which subject would you use this for? One word."
+  }
+ ]
+}
