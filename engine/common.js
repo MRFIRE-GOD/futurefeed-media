@@ -3,6 +3,7 @@
 import * as THREE from '/render/node_modules/three/build/three.module.js';
 import { makePipe } from '/futurefeed-media/engine/gfx.js';
 import { E, spring, antic, hit, shake, timeline } from '/futurefeed-media/engine/anim.js';
+import * as TOPO from '/render/node_modules/topojson-client/src/index.js';
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('gl');
@@ -319,3 +320,24 @@ function mkSnow(parent, n, b3, size = 0.035, col = 0xffffff) { const pos = new F
   const p = new THREE.Points(gq, new THREE.PointsMaterial({ size, map: sT, color: col, transparent: true, depthWrite: false, toneMapped: false, sizeAttenuation: true })); p.userData.noShadow = true; p.frustumCulled = false; parent.add(p);
   p.upd = (t, wind = 0.15) => { for (let i = 0; i < n; i++) { const sp = 0.35 + rnd(i + 3) * 0.5, H = b3[4] - b3[1], y = b3[4] - (((rnd(i + 7) * H + t * sp) % H) + H) % H, ph = t * (0.8 + rnd(i) * 0.9) + i;
       pos[i * 3] = b3[0] + (((rnd(i) * (b3[3] - b3[0]) + t * wind + 0.12 * Math.sin(ph)) % (b3[3] - b3[0])) + (b3[3] - b3[0])) % (b3[3] - b3[0]); pos[i * 3 + 1] = y; pos[i * 3 + 2] = b3[2] + rnd(i + 11) * (b3[5] - b3[2]) + 0.08 * Math.cos(ph * 0.7); } gq.attributes.position.needsUpdate = true; }; return p; }
+
+// ---------- debris, camera-locked cards, dot world map (added in film17) ----------
+// mkShards(parent, n, cols, size, { up, out, y0, floor }) -> group of inked cel chunks. g.upd(tb, power): tb = seconds since the burst (< 0 hides them).
+// Pure function of tb: ballistic arcs with gravity, spin, one damped bounce on the floor (group-local y = floor), then a short slide. Burst point = the group's origin + y0.
+function mkShards(parent, n = 24, cols = [0xc8ccd8, 0x8a90a0], size = 0.12, o = {}) { const g = new THREE.Group(); parent.add(g); const geos = [new THREE.TetrahedronGeometry(1), new THREE.BoxGeometry(1, 0.32, 0.7), new THREE.DodecahedronGeometry(0.75), new THREE.CylinderGeometry(0.6, 0.6, 0.25, 7, 1, false, 0, 2.4)];
+  for (let i = 0; i < n; i++) { const m = inked(geos[i % geos.length], toon(cols[i % cols.length], { side: THREE.DoubleSide }), 1.09, g); m.scale.setScalar(size * (0.45 + rnd(i + 0.3) * 0.9)); m.userData.base = m.scale.x; }
+  const y0 = o.y0 ?? 1.0, fl = o.floor ?? 0, G9 = 9.8;
+  g.upd = (tb, pw = 1) => { g.visible = tb >= 0; if (tb < 0) return; g.children.forEach((m, i) => { const a = rnd(i * 3 + 1) * 6.283, vy = (o.up ?? 3.0) * (0.35 + rnd(i + 5)) * pw, vh = (o.out ?? 2.4) * (0.3 + rnd(i + 9)) * pw, h0 = y0 - fl + (rnd(i + 2) - 0.5) * 0.3;
+      const tf = (vy + Math.sqrt(vy * vy + 2 * G9 * h0)) / G9; let y, d, sp; if (tb < tf) { y = h0 + vy * tb - G9 / 2 * tb * tb; d = vh * tb; sp = tb; } else { const t2 = tb - tf, vb = 0.28 * (G9 * tf - vy); y = Math.max(0, vb * t2 - G9 / 2 * t2 * t2); d = vh * tf + vh * 0.35 * (1 - Math.exp(-t2 * 3)) / 3; sp = tf + 0.3 * (1 - Math.exp(-t2 * 3)); }
+      m.position.set(Math.cos(a) * d, fl + y + m.userData.base * 0.3, Math.sin(a) * d); m.rotation.set(sp * (4 + rnd(i) * 9), sp * (3 + rnd(i + 1) * 7), sp * (2 + rnd(i + 4) * 6)); }); }; g.visible = false; return g; }
+// camCard(mesh, d, x, y, w): keep a 1-unit-wide card fixed in front of the camera: d metres out, x/y = -1..1 of the half frame, w = fraction of the frame width.
+// Call AFTER the camera is placed (position + lookAt) for this frame. Fixes "floating UI cards slide out of push-in shots" (LESSONS film16).
+function camCard(m, d = 1.2, x = 0, y = 0, w = 0.6) { camera.updateMatrixWorld(); const h = Math.tan(camera.fov * Math.PI / 360) * d; m.position.set(x * h * camera.aspect, y * h, -d).applyMatrix4(camera.matrixWorld); m.quaternion.copy(camera.quaternion); m.scale.setScalar(w * 2 * h * camera.aspect); m.visible = true; return m; }
+// dot world map: await landDots() once, then dotMapTex(lon:[a,b], lat:[a,b], W, H, { step, col, bg }) -> { T, xy(lon, lat) -> [u, v] in 0..1 } (the canvas texture of land as round dots)
+let LANDD = null;
+async function landDots() { if (LANDD) return LANDD; const L = await (await fetch('/render/node_modules/world-atlas/land-110m.json')).json(), F = TOPO.feature(L, L.objects.land), c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d'); x.fillStyle = '#fff';
+  const pt = ([lo, la]) => [(lo + 180) / 360 * 2048, (90 - la) / 180 * 1024]; for (const f of F.features) { const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates; for (const P of polys) { x.beginPath(); for (const ring of P) ring.forEach((q, i) => { const [a, b] = pt(q); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.fill('evenodd'); } }
+  const D = x.getImageData(0, 0, 2048, 1024).data; LANDD = (lo, la) => D[(Math.round((90 - la) / 180 * 1023) * 2048 + Math.round((lo + 180) / 360 * 2047)) * 4] > 128; return LANDD; }
+function dotMapTex(lon, lat, W, H, o = {}) { const T = canvasTex(W, H), c = T.x, st = o.step ?? 14; c.fillStyle = o.bg ?? '#050b1c'; c.fillRect(0, 0, W, H); const xy = (lo, la) => [(lo - lon[0]) / (lon[1] - lon[0]), (lat[1] - la) / (lat[1] - lat[0])];
+  c.fillStyle = o.col ?? '#2a4a7a'; for (let py = st / 2; py < H; py += st) for (let px = st / 2; px < W; px += st) { const lo = lon[0] + px / W * (lon[1] - lon[0]), la = lat[1] - py / H * (lat[1] - lat[0]); if (LANDD(lo, la)) { c.beginPath(); c.arc(px, py, st * 0.36, 0, 7); c.fill(); } }
+  T.t.needsUpdate = true; return { T, xy, base: c.getImageData(0, 0, W, H) }; }

@@ -85,9 +85,9 @@ for i in range(1, len(shots)):
     if setof.get(shots[i]['shot']) != setof.get(shots[i - 1]['shot']) and shots[i]['shot'] not in globals().get('NO_WHOOSH', ()): whoosh(shots[i]['start'], vol=0.16)  # NO_WHOOSH: cuts that already carry a hit
 
 # ---------------- music: score([(shot, mood), ...]) ----------------
-# moods: festive (film16: swing celesta + pizzicato bass + jingle bells + brushed snare, a music-box feel) · space (choir pad, glockenspiel fifths, sub; film15) · hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
+# moods: heist (film17: muted guitar off-beats, walking synth bass, rim + shaker, brass stabs, muted-trumpet theme) · festive (film16: swing celesta + pizzicato bass + jingle bells + brushed snare, a music-box feel) · space (choir pad, glockenspiel fifths, sub; film15) · hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
 #        big (full band) · warm (strings + horn theme) · question (solo piano, hanging) . A mood lasts until the next entry. Changes get a cymbal swell / hit by themselves.
-KEYS = {'Dm': 62, 'Am': 57, 'Em': 64, 'Cm': 60, 'Gm': 55, 'Bm': 59, 'F#m': 54, 'C#m': 61, 'Fm': 53, 'G#m': 56}
+KEYS = {'Dm': 62, 'Am': 57, 'Em': 64, 'Cm': 60, 'Gm': 55, 'Bm': 59, 'F#m': 54, 'C#m': 61, 'Fm': 53, 'G#m': 56, 'Ebm': 63, 'Bbm': 58}
 PROG = {'min': [(0, 'm'), (8, 'M'), (3, 'M'), (10, 'M')], 'eerie': [(0, 'm'), (1, 'M'), (0, 'm'), (7, 'M')], 'hope': [(3, 'M'), (10, 'M'), (0, 'm'), (8, 'M')]}
 THEME = [(0, 7, 1.5), (1.5, 8, .5), (2, 7, 1), (3, 3, 1), (4, 5, 1.5), (5.5, 3, .5), (6, 2, 2), (8, 3, 1.5), (9.5, 5, .5), (10, 7, 1), (11, 10, 1), (12, 8, 1), (13, 7, 1), (14, 5, 2)]
 def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
@@ -151,13 +151,23 @@ def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
                 drum(83, t0 + sw, 40 + 14 * (q % 2)); drum(83, t0, 26)
                 if q % 2: drum(38, t0, 30)
                 if q % 4 == 0: drum(36, t0, 52)
+            if m == 'heist':                                     # film17: a spy/heist groove (muted staccato guitar on the off-beats, walking synth-bass ostinato in octaves, tight rim + shaker, brass stabs on bar starts)
+                bl = [0, 0, 12, 0, 10, 0, 7, 6][(q * 2) % 8]; bl2 = [0, 12, 0, 10, 0, 7, 6, 3][(q * 2) % 8]
+                note(38, R - 24 + bl, t0, beat * 0.38, 92, 60)
+                if left > beat / 2: note(38, R - 24 + bl2, t0 + beat / 2, beat * 0.3, 74, 60)
+                if left > beat / 2: note(28, R + tri[(q + 1) % 3], t0 + beat / 2, 0.09, 66, 36); note(28, R + 12 + tri[q % 3], t0 + beat / 2, 0.09, 52, 36)
+                if first: note(61, R + 12, t0, beat * 0.35, 76, 92); note(61, R + 12 + tri[1], t0, beat * 0.35, 68, 92); note(49, R + 7, t0, L4, 34, 70)
+                if q % 4 == 3 and left > beat * 0.75: note(61, R + 11, t0 + beat * 0.75, 0.12, 70, 92)
+                drum(37, t0 + beat / 2 * (q % 2), 44); drum(70, t0, 30); drum(70, t0 + beat / 2, 22)
+                if q % 2 == 0: drum(36, t0, 70)
+                if q % 4 == 3: drum(36, t0 + beat * 0.75, 50)
             if m == 'question':
                 if first: [note(0, R - 12 + p, t0, L4, 46, 58) for p in (0, 7)]; note(48, R + 7, t0, L4, 30, 50)
                 note(0, R + 12 + [7, 3, 2, 0][q % 4], t0, beat * 1.6, 52, 66)
-        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive'):      # the film's own theme, on a different lead in each mood
-            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54)}[m]
+        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist'):      # the film's own theme, on a different lead in each mood
+            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56)}[m]
             for off, p, d in THEME:
-                if m in ('calm', 'hook', 'festive') and off < 4: continue
+                if m in ('calm', 'hook', 'festive', 'heist') and off < 4: continue
                 if off * beat < b - a - 0.1: note(lead, root + p + oc, a + off * beat, d * beat * 0.95, v, 70)
         if m2 in ('big', 'hook', 'warm') and b - a > 1.6: [drum(41 + 2 * (i % 3), b - (4 - i) * beat / 4, 40 + i * 14) for i in range(4)]
     td = tempfile.mkdtemp(); y = np.zeros((N, 2), np.float32)                      # MIDI has 15 melodic channels, so instruments are rendered in groups (drums go with the first)
@@ -200,3 +210,14 @@ def hum(a, b, vol=0.03, f=60):     # film16: mains hum of a room full of machine
     L = int((b - a) * SR); x = np.arange(L) / SR; add(a, (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x)) * np.minimum(1, np.minimum(x, (b - a) - x) / 0.2), vol)
 def powerdown(t0, vol=0.3, d=1.6): # film16: machines winding down (falling whine + thump)
     x = _x(d); f = 900 * np.exp(-x * 2.2) + 40; add(t0, (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6 + lp(_ns(len(x)), 300) * 0.5) * np.exp(-x * 1.2), vol); thud(t0, vol * 1.2, 6000, 200)
+def whine(a, b, f0=300, f1=900, vol=0.04, wob=0.0):   # film17: a machine spinning up or down (gliding tone + harmonics + air), wob = wobble depth for a failing rotor
+    L = int((b - a) * SR); x = np.arange(L) / SR; k = x / max(1e-3, b - a); f = f0 + (f1 - f0) * (k * k * (3 - 2 * k)); ph = 2 * np.pi * np.cumsum(f * (1 + wob * np.sin(2 * np.pi * 7 * x))) / SR
+    add(a, (np.sin(ph) + 0.35 * np.sin(2 * ph + 1) + 0.15 * np.sin(3.01 * ph) + 0.25 * bp(_ns(L), 900, 4000)) * np.minimum(1, np.minimum(x / 0.15, (b - a - x) / 0.2)), vol)
+def shatter(t0, vol=0.3):          # film17: metal tube bursting: crack + ringing metal + debris
+    thud(t0, vol, 4000, 900); x = _x(1.2); add(t0, modes([1180, 1730, 2650, 3900, 5210], [0.6, 0.5, 0.35, 0.3, 0.2], [6, 8, 11, 15, 20], 1.2) + hp(_ns(len(x)), 3500) * np.exp(-x * 9) * 0.8, vol * 0.5, None, 0.35)
+    for k in range(9): click(t0 + 0.12 + k * 0.07 + rng.random() * 0.05, vol * 0.25 * (1 - k / 10))
+def tape(a, b, vol=0.03):          # film17: tape recorder: hiss + reel motor + wow
+    L = int((b - a) * SR); x = np.arange(L) / SR; add(a, (hp(_ns(L), 4000) * 0.6 + 0.4 * np.sin(2 * np.pi * 95 * x * (1 + 0.01 * np.sin(2 * np.pi * 0.8 * x)))) * np.minimum(1, np.minimum(x, (b - a) - x) / 0.1), vol)
+def ring(t0, n=2, vol=0.06):       # film17: office desk phone ring (two-tone bell bursts)
+    for i in range(n):
+        x = _x(0.9); add(t0 + i * 1.4, (np.sin(2 * np.pi * 1300 * x) + np.sin(2 * np.pi * 1650 * x)) * (np.sin(2 * np.pi * 20 * x) > 0) * np.minimum(1, (0.9 - x) / 0.05), vol, 0.2, 0.25)

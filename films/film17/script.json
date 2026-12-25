@@ -1,0 +1,262 @@
+[
+[
+[
+[
+"hookHall",
+0.36
+],
+[
+"hookBurst",
+0.3
+],
+[
+"hookScreen",
+0.34
+]
+],
+"This computer virus destroyed a thousand machines in a secret bunker. And the screens said everything was fine.",
+{
+"rate": "+10%"
+}
+],
+[
+[
+[
+"natanz",
+0.36
+],
+[
+"hall",
+0.34
+],
+[
+"spin",
+0.3
+]
+],
+"Natanz, Iran. Underground, thousands of machines spin uranium, 63,000 times a minute.",
+{
+"rate": "+12%"
+}
+],
+[
+[
+[
+"airgap",
+0.5
+],
+[
+"gate",
+0.5
+]
+],
+"Its computers aren't even online. Hackers can't get in.",
+{
+"rate": "+10%"
+}
+],
+[
+[
+[
+"contractor",
+0.34
+],
+[
+"usb",
+0.33
+],
+[
+"travel",
+0.33
+]
+],
+"So the virus sneaks in. It infects companies that work for the plant, and rides on USB sticks.",
+{
+"rate": "+14%"
+}
+],
+[
+[
+[
+"wait",
+0.55
+],
+[
+"watch",
+0.45
+]
+],
+"Then it waits. Thirteen days. Just watching.",
+{
+"rate": "+0%"
+}
+],
+[
+[
+[
+"attack",
+0.36
+],
+[
+"slow",
+0.32
+],
+[
+"shake",
+0.32
+]
+],
+"Then it attacks. It spins the machines way too fast. Then almost to a stop. Again and again.",
+{
+"rate": "+12%"
+}
+],
+[
+[
+[
+"record",
+0.36
+],
+[
+"loop",
+0.32
+],
+[
+"heist",
+0.32
+]
+],
+"Here's the genius part. It records 21 seconds of normal readings, and plays them on a loop, like a heist movie.",
+{
+"rate": "+12%"
+}
+],
+[
+[
+[
+"allNormal",
+0.5
+],
+[
+"broken",
+0.5
+]
+],
+"Every screen says normal. But machines keep breaking. Nobody knows why.",
+{
+"rate": "+10%"
+}
+],
+[
+[
+[
+"thousand",
+1.0
+]
+],
+"About a thousand are destroyed.",
+{
+"rate": "+4%"
+}
+],
+[
+[
+[
+"minsk",
+0.34
+],
+[
+"call",
+0.36
+],
+[
+"crash",
+0.3
+]
+],
+"June 2010. A tiny antivirus company in Belarus gets a call. Computers in Iran keep crashing.",
+{
+"rate": "+14%"
+}
+],
+[
+[
+[
+"code",
+0.34
+],
+[
+"holes",
+0.33
+],
+[
+"certs",
+0.33
+]
+],
+"They find something never seen before. Four secret security holes, and stolen digital signatures.",
+{
+"rate": "+12%"
+}
+],
+[
+[
+[
+"escape",
+0.32
+],
+[
+"spread",
+0.3
+],
+[
+"globe",
+0.38
+]
+],
+"By then, it has escaped. About 100,000 computers, in over 155 countries.",
+{
+"rate": "+10%"
+}
+],
+[
+[
+[
+"weapon",
+0.33
+],
+[
+"who",
+0.37
+],
+[
+"unconfirmed",
+0.3
+]
+],
+"Experts call it the first cyber weapon. Reports say the US and Israel built it. Neither has officially confirmed it.",
+{
+"rate": "+12%"
+}
+],
+[
+[
+[
+"youQ",
+0.42
+],
+[
+"youPick",
+0.33
+],
+[
+"endLoop",
+0.25
+]
+],
+"So be honest. Would you plug in a USB stick you found? Yes or no?",
+{
+"rate": "+4%"
+}
+]
+]

@@ -1,0 +1,15 @@
+# film17 — Stuxnet (2009–2010): sources checked 2026-12-25
+
+| Fact in the narration | Source |
+|---|---|
+| Natanz (Iran) enrichment plant had about 9,000 centrifuges; ~900–1,000 broken machines replaced late 2009 – early 2010; inspectors couldn't tell why they failed; worm sent false signals so operators believed all was normal; first hit Iranian companies, then spread to Natanz | CBS News / AP, "Iran Nuclear Facility Recovers From Cyberattack" https://www.cbsnews.com/news/iran-nuclear-facility-recovers-from-cyberattack/ |
+| About 1,000 IR-1 centrifuges decommissioned/replaced (peak 8,692 installed) | ISIS, "Did Stuxnet take out 1,000 centrifuges at the Natanz enrichment plant?" https://www.isis-online.org/isis-reports/detail/did-stuxnet-take-out-1000-centrifuges-at-the-natanz-enrichment-plant |
+| Normal rotor speed 63,000 rpm; attack raised it to 84,600 rpm, then slowed to ~120 rpm ("almost to a stop"), repeated about monthly; recorded 21 s of normal sensor values and replayed them in a loop so the control room saw normal | Ralph Langner, "Stuxnet's Secret Twin", Foreign Policy, 19 Nov 2013 https://foreignpolicy.com/2013/11/19/stuxnets-secret-twin/ |
+| Monitored for 13 days before attacking; showed operators a picture that everything was normal | iTnews, "Analysis: Stuxnet dissected" (Symantec analysis) https://www.itnews.com.au/news/analysis-stuxnet-dissected-249061/page3 |
+| Spread via USB drives, including to computers not on the internet; four zero-day exploits; ~500 KB; ~1,000 centrifuges destroyed; authors never officially identified, leaks point to the US and Israel | IEEE Spectrum, "The Real Story of Stuxnet" https://spectrum.ieee.org/the-real-story-of-stuxnet |
+| Found in June 2010 by a small Belarusian antivirus firm (VirusBlokAda, Sergey Ulasen) after a customer in Iran reported computers crashing (blue screens) and rebooting | Eugene Kaspersky blog, "The man who found Stuxnet" https://eugene.kaspersky.com/2011/11/02/the-man-who-found-stuxnet-sergey-ulasen-in-the-spotlight/ ; Discover Magazine "#9 World's First Cyberweapon" https://discovermagazine.com/technology/9-worlds-first-cyberweapon |
+| Called the world's first cyberweapon; ~100,000 machines in more than 155 countries | Discover Magazine (above) |
+| Stolen (legitimate) driver signing certificates from two companies; ~100,000 infected systems, most in Iran | InfoWorld, "What we really know about the Stuxnet worm" https://www.infoworld.com/article/2626574/malware/what-we-really-know-about-the-stuxnet-worm.html |
+| Reported as part of a US–Israeli operation ("Olympic Games"); accidentally became public in summer 2010 | NPR on the New York Times report, 1 Jun 2012 https://www.npr.org/sections/thetwo-way/2012/06/01/154127061/obama-sped-up-wave-of-cyberattacks-against-iran-says-nyt |
+
+Notes: the 21-second replay belongs to the earlier (overpressure) version of the attack; the narration keeps it general ("it records 21 seconds of normal readings and plays them on a loop"). "Neither has officially confirmed it" — IEEE Spectrum: not officially identified. Characters are generic cartoon people; no logos.

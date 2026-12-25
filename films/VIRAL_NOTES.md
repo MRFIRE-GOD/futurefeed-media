@@ -299,3 +299,23 @@ Story structures
 3. Seasonal POV yes/no ending on the exact action the viewer would take ("Would you have typed CHRISTMAS?"), loop to the cover tree.
 
 Used in film16 (CHRISTMA EXEC, December 1987).
+
+## 2026-12-25 (research for film17)
+Sources: vidIQ "Viral hooks for YouTube Shorts: 18 ideas that stop the scroll in 2026" (secrecy hook "They don't want you to know this…" 21M views, "Did you know that…?" 31M, curiosity "Have you heard about…?" 16M; viewers decide in ~1 s; Paddy Galloway: winners keep 70–90% viewed-vs-swiped), blog.mean.ceo "YouTube Shorts trends December 2026" (one-mistake / stated-tension opener in the first second; 5 beats: hook → one line of context → proof → one takeaway → bridge; 50–60 s for stories; >61% of views come from the Shorts feed), Social Media Examiner "Shorts hooks and curiosity loops" (audio + visual + text hook; but/therefore chains; pair two unexpected elements), vidIQ title-formula study (July 2026, from film16 notes: "inside X" 2.5×, "nobody knows" 2.5×, numbers + role frames, question titles −18%).
+
+Hook patterns
+1. Contradiction in one breath: a huge physical result + a calm lie — "This computer virus destroyed a thousand machines in a secret bunker. And the screens said everything was fine." (two unexpected elements: destruction + 'fine').
+2. Secrecy/heist framing: the villain hides in plain sight ("It records 21 seconds of normal readings and plays them on a loop. Like a heist movie.") — a pop-culture picture every teen already knows makes a technical trick instant.
+3. Re-hook with a pause at ~15 s: "Then it waits. Thirteen days. Just watching." — short sentences + silence beat after the setup, before the attack.
+
+Title patterns
+1. "[Small thing] destroyed [big number] [things] inside a secret [place]" — stacks a number, "inside X" and secrecy.
+2. Number in the first 5 words, statement not question, under ~65 characters + #Shorts.
+3. Avoid jargon in the title (no "Stuxnet", no "centrifuge"): "computer virus", "machines", "bunker".
+
+Story structures
+1. Heist structure: the vault (underground, offline) → the way in (contractors, USB sticks) → the wait → the job (spin too fast / too slow) → the cover (replayed normal readings) → the mystery (machines break, nobody knows why) → the discovery (a tiny company gets a call) → the fallout (it escapes worldwide) → who did it (reports, never confirmed).
+2. Visual rhyme: the same green "NORMAL" screen appears in the hook, mid-film and at the end, each time meaning something different.
+3. Personal yes/no ending tied to how it spread ("Would you plug in a USB stick you found?"), loop back to the cover hall.
+
+Used in film17 (Stuxnet, 2009–2010).

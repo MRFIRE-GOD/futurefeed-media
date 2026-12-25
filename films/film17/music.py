@@ -1,0 +1,3 @@
+score([('hookHall', 'hook'), ('natanz', 'heist'), ('wait', 'eerie'), ('attack', 'hook'), ('record', 'heist'), ('allNormal', 'eerie'), ('thousand', 'dread'), ('minsk', 'calm'), ('code', 'eerie'), ('holes', 'heist'),
+       ('escape', 'big'), ('weapon', 'dread'), ('who', 'eerie'), ('youQ', 'question'), ('endLoop', 'heist')], bpm=116, key='Ebm', seed=17)
+g = np.ones(N, np.float32); g[int(P('wait') * SR):int(P('attack', 0.25) * SR)] = 0.55; g[int(P('thousand') * SR):int(P('minsk') * SR)] = 0.5; g[int(P('weapon') * SR):int(P('youQ') * SR)] *= 0.75; g[int(P('youQ') * SR):] = 1.5; g[int(P('record') * SR):int(P('record', 0.3) * SR)] = 0.25; mus *= lp(g, 4)[:, None]
