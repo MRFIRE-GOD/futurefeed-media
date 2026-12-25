@@ -1,0 +1,41 @@
+{
+ "slug": "futurefeed-reel21",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "Unwanted gift?<br><lime>Listing done in seconds.</lime>",
+   "sub": "Photo in. Ad out.",
+   "say": "Unwanted gift? One photo became a ready-to-post sale listing, in seconds.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "SNAP IT + ASK CHATGPT OR GEMINI",
+   "text": "Write a listing for this: title, description, fair price.",
+   "say": "Snap it, give the photo to ChatGPT or Gemini, free, and ask for a title, description and fair price.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT YOU GET",
+   "msgs": [
+    [
+     "me",
+     "[photo] hoodie, never worn"
+    ],
+    [
+     "ai",
+     "<lime>Title · description · ~$25</lime>"
+    ]
+   ],
+   "footer": "Check <lime>sold</lime> prices on eBay.",
+   "say": "Then check sold prices on eBay, so you don't sell too cheap.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Your worst gift?<br><lime>One word.</lime>",
+   "say": "What was your worst gift this year? One word."
+  }
+ ]
+}
