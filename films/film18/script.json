@@ -1,0 +1,306 @@
+[
+ [
+  [
+   [
+    "hookCity",
+    0.55
+   ],
+   [
+    "hookStreet",
+    0.45
+   ]
+  ],
+  "Fifty million people lost power in three minutes.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "hookAlarm",
+    0.5
+   ],
+   [
+    "hookOp",
+    0.5
+   ]
+  ],
+  "And the alarm that should have warned them? It never made a sound.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "ohio",
+    0.55
+   ],
+   [
+    "plantExt",
+    0.45
+   ]
+  ],
+  "August 14, 2003. A hot day in Ohio.",
+  {
+   "rate": "+6%"
+  }
+ ],
+ [
+  [
+   [
+    "ctrlWide",
+    0.5
+   ],
+   [
+    "ctrlScreens",
+    0.5
+   ]
+  ],
+  "In a control room, a wall of screens watches the power grid.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "clock214",
+    0.4
+   ],
+   [
+    "freeze",
+    0.3
+   ],
+   [
+    "silence",
+    0.3
+   ]
+  ],
+  "At 2:14 p.m., the alarm software freezes. No beep. Just silence.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "dive",
+    0.4
+   ],
+   [
+    "race",
+    0.6
+   ]
+  ],
+  "Inside, two parts of the code grab the same data at once.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "loop",
+    0.55
+   ],
+   [
+    "backup",
+    0.45
+   ]
+  ],
+  "The alarm program gets stuck in a loop. Then the backup computer fails too.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "normal",
+    0.5
+   ],
+   [
+    "nobody",
+    0.5
+   ]
+  ],
+  "But the screens still look normal. Nobody knows.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "sag",
+    0.45
+   ],
+   [
+    "zap",
+    0.25
+   ],
+   [
+    "lineOff",
+    0.3
+   ]
+  ],
+  "At 3:05, a sagging power line touches a tree. Zap. The line shuts off.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "second",
+    0.5
+   ],
+   [
+    "third",
+    0.5
+   ]
+  ],
+  "Then a second. Then a third.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "call",
+    0.5
+   ],
+   [
+    "noClue",
+    0.5
+   ]
+  ],
+  "Other grid centers call. Their answer: We have no clue.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "clock342",
+    0.45
+   ],
+   [
+    "realize",
+    0.55
+   ]
+  ],
+  "At 3:42, they finally see it. The alarms have been dead for over an hour.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "tooLate",
+    0.4
+   ],
+   [
+    "overload",
+    0.6
+   ]
+  ],
+  "Too late. At 4:10, the overload jumps from grid to grid.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "cities",
+    0.38
+   ],
+   [
+    "cities2",
+    0.32
+   ],
+   [
+    "plants",
+    0.3
+   ]
+  ],
+  "Detroit. Cleveland. Toronto. New York. Over 260 power plants shut down.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "subway",
+    0.45
+   ],
+   [
+    "bridge",
+    0.55
+   ]
+  ],
+  "In New York, the subway stops. Thousands walk home over the bridges.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "lookUp",
+    0.5
+   ],
+   [
+    "stars",
+    0.5
+   ]
+  ],
+  "Above the dark city, people see stars they never see there.",
+  {
+   "rate": "+6%"
+  }
+ ],
+ [
+  [
+   [
+    "cause",
+    0.5
+   ],
+   [
+    "weeks",
+    0.5
+   ]
+  ],
+  "The cause? Overgrown trees, and one tiny bug that took weeks to find.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "youQ",
+    0.4
+   ],
+   [
+    "youPick",
+    0.42
+   ],
+   [
+    "endLoop",
+    0.18
+   ]
+  ],
+  "If your alarm went silent, would you even notice? Yes or no?",
+  {
+   "rate": "+8%"
+  }
+ ]
+]

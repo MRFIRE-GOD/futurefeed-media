@@ -319,3 +319,23 @@ Story structures
 3. Personal yes/no ending tied to how it spread ("Would you plug in a USB stick you found?"), loop back to the cover hall.
 
 Used in film17 (Stuxnet, 2009–2010).
+
+## 2026-12-26 (research for film18)
+Sources: virvid.ai "Viral Shorts structures for faceless channels (2026)" (Story Hook + Reveal 40–60 s: open on the most dramatic moment, withhold the resolution, pay off in the last 10 s; hooks in the first 2 s keep 19% more viewers; reveal-style hooks +41% watch time; >80% of engagement in the first 10 s; a cut/visual change every 2–3 s), AIR Media-Tech title study (18,080 channels, 11 niches: 30–50 characters best, 90+ worst; numbers help in Tech when they make a specific promise; "what nobody tells you"-style curiosity language the most consistent positive; for browse traffic lead with the hook), Opus Clip "YouTube Shorts hook formulas" (full hook in ~2–2.5 s; pattern interrupt / mid-action start for stories; contradiction + promise combos; text overlay because most watch muted), vidIQ title-formula study (July 2026, earlier notes: question-ending titles −18%).
+
+Hook patterns
+1. Huge number + tiny time in the first line, over the moment itself: "Fifty million people lost power in three minutes." while a skyline goes dark block by block (mid-action start, no setup).
+2. Contradiction second line: "And the alarm that should have warned them? It never made a sound." — the hero object of the story fails silently (silence as the hook, then the music drops out to prove it).
+3. Real quote as a pattern interrupt at ~40 s: "Their answer: We have no clue." — a short, human, almost funny line in a tense story re-hooks the viewer before the cascade.
+
+Title patterns
+1. "[One small thing] [did huge thing] to [big number] people" — "One silent alarm turned off the lights for 50 million people" (number + specific promise, ~50 chars before #Shorts).
+2. Lead with the hook word ("One silent alarm…") for browse traffic; no jargon ("race condition", "FirstEnergy", "XA/21" stay out of the title).
+3. Statement title, never a question (question titles −18%); the question lives in the voice + last caption.
+
+Story structures
+1. Story Hook + Reveal: blackout first (the result), rewind to 2:14 pm, then a ticking-clock structure with on-screen times (2:14 → 3:05 → 3:42 → 4:10) so the viewer always knows how close the disaster is.
+2. Dramatic irony again: the viewer sees the frozen alarm 40 s before the operators do ("Nobody knows."), and a calm "normal" screen contrasted with the zaps outside.
+3. Wonder payoff after the disaster (stars over the dark city) → cause in one line → personal yes/no question ("If your alarm went silent, would you even notice?") → loop to the cover skyline.
+
+Used in film18 (2003 Northeast blackout).

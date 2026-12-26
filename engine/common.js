@@ -339,5 +339,57 @@ async function landDots() { if (LANDD) return LANDD; const L = await (await fetc
   const pt = ([lo, la]) => [(lo + 180) / 360 * 2048, (90 - la) / 180 * 1024]; for (const f of F.features) { const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates; for (const P of polys) { x.beginPath(); for (const ring of P) ring.forEach((q, i) => { const [a, b] = pt(q); i ? x.lineTo(a, b) : x.moveTo(a, b); }); x.fill('evenodd'); } }
   const D = x.getImageData(0, 0, 2048, 1024).data; LANDD = (lo, la) => D[(Math.round((90 - la) / 180 * 1023) * 2048 + Math.round((lo + 180) / 360 * 2047)) * 4] > 128; return LANDD; }
 function dotMapTex(lon, lat, W, H, o = {}) { const T = canvasTex(W, H), c = T.x, st = o.step ?? 14; c.fillStyle = o.bg ?? '#050b1c'; c.fillRect(0, 0, W, H); const xy = (lo, la) => [(lo - lon[0]) / (lon[1] - lon[0]), (lat[1] - la) / (lat[1] - lat[0])];
-  c.fillStyle = o.col ?? '#2a4a7a'; for (let py = st / 2; py < H; py += st) for (let px = st / 2; px < W; px += st) { const lo = lon[0] + px / W * (lon[1] - lon[0]), la = lat[1] - py / H * (lat[1] - lat[0]); if (LANDD(lo, la)) { c.beginPath(); c.arc(px, py, st * 0.36, 0, 7); c.fill(); } }
+  c.fillStyle = o.col ?? '#2a4a7a'; for (let py = st / 2; py < H; py += st) for (let px = st / 2; px < W; px += st) { const lo = lon[0] + px / W * (lon[1] - lon[0]), la = lat[1] - py / H * (lat[1] - lat[0]); if (LANDD(lo, la) && !(o.lakes && inLake(lo, la))) { c.beginPath(); c.arc(px, py, st * 0.36, 0, 7); c.fill(); } }
   T.t.needsUpdate = true; return { T, xy, base: c.getImageData(0, 0, W, H) }; }
+
+// ---------- film18: cities that black out, power lines, trees, electric arcs, Great Lakes on dot maps ----------
+// Great Lakes (lon, lat) so dotMapTex(..., { lakes: true }) leaves them as water (world-atlas land has no lakes)
+const LAKES = [
+  [[-92.1, 46.7], [-90, 46.6], [-87.5, 46.5], [-85, 46.5], [-84.6, 46.9], [-85, 47.8], [-86.5, 48.7], [-88.5, 48.4], [-89.6, 48.0], [-91, 47.4]],
+  [[-87.8, 41.7], [-87.0, 41.7], [-86.4, 42.4], [-86.2, 43.5], [-86.5, 44.5], [-85.6, 45.2], [-85.0, 45.8], [-86.0, 45.9], [-87.0, 45.5], [-87.6, 44.6], [-87.9, 43.2], [-87.8, 42.4]],
+  [[-84.6, 45.9], [-83.5, 46.1], [-81.7, 46.0], [-80.5, 45.9], [-80.0, 45.0], [-80.5, 44.5], [-81.3, 44.9], [-81.7, 44.3], [-81.7, 43.2], [-82.4, 43.0], [-82.6, 43.6], [-83.4, 43.9], [-83.3, 44.7], [-84.0, 45.3], [-84.6, 45.7]],
+  [[-83.5, 41.7], [-82.5, 41.4], [-81.6, 41.5], [-80.5, 41.9], [-79.8, 42.2], [-79.0, 42.6], [-78.9, 42.9], [-79.8, 42.8], [-80.8, 42.6], [-81.9, 42.3], [-82.8, 42.0], [-83.4, 42.0]],
+  [[-79.8, 43.3], [-79.2, 43.2], [-78.0, 43.35], [-76.8, 43.3], [-76.2, 43.5], [-76.3, 44.1], [-77.2, 43.9], [-78.5, 43.9], [-79.4, 43.7]]];
+function inLake(lo, la) { for (const P of LAKES) { let ins = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > la) !== (yj > la) && lo < (xj - xi) * (la - yi) / (yj - yi) + xi) ins = !ins; } if (ins) return true; } return false; }
+// lit-window texture shared by every building (warm office lights, ~20% dark windows)
+const WINTEX = (() => { const T = canvasTex(256, 512), c = T.x; c.fillStyle = '#000'; c.fillRect(0, 0, 256, 512);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 8; x++) { if (rnd(x * 31 + y * 7 + 3) < 0.22) continue; const a = 0.55 + 0.45 * rnd(x + y * 13); c.fillStyle = `rgba(255,${(196 + 50 * rnd(x * 3 + y)) | 0},${(120 + 90 * rnd(y * 5 + x)) | 0},${a})`; c.fillRect(x * 32 + 7, y * 32 + 8, 18, 18); }
+  T.t.wrapS = T.t.wrapT = THREE.RepeatWrapping; T.t.needsUpdate = true; return T.t; })();
+// mkSkyline(parent, { n, x:[a,b], z:[a,b], h:[a,b], w:[a,b], col, seed, keep(x,z), list:[[x,z,w,d,h],...] }) -> group; g.upd(lit(x, z) -> 0..1, t): windows (and the red roof beacons) dim per building, so a blackout can sweep across a city as a wave
+function mkSkyline(parent, o = {}) { const g = new THREE.Group(); parent.add(g); const n = o.n ?? 90, sd = o.seed ?? 1, R = (i, a, b) => a + (b - a) * rnd(i * 7.31 + sd * 13.7), items = [];
+  const LS = o.list; for (let i = 0; i < (LS ? LS.length : n * 3) && (LS || items.length < n); i++) { const x = LS ? LS[i][0] : R(i, ...(o.x ?? [-40, 40])), z = LS ? LS[i][1] : R(i + 0.5, ...(o.z ?? [-80, -10])); if (o.keep && !o.keep(x, z)) continue;
+    const w = LS ? LS[i][2] : R(i + 0.2, ...(o.w ?? [3, 7])), d = LS ? LS[i][3] : w * R(i + 0.9, 0.7, 1.2), h = LS ? LS[i][4] : R(i + 0.3, ...(o.h ?? [8, 40])) * (1 + 0.8 * rnd(i + 0.77) ** 6), b = new THREE.Group(); g.add(b); b.position.set(x, 0, z);
+    inked(new THREE.BoxGeometry(w, h, d), toon(o.col ?? [0x2a3048, 0x323a56, 0x262c40][i % 3]), 1.012, b).position.y = h / 2;
+    const mats = []; for (const [fw, rx, px, pz] of [[w, 0, 0, d / 2 + 0.03], [d, Math.PI / 2, w / 2 + 0.03, 0], [d, -Math.PI / 2, -w / 2 - 0.03, 0]]) { const T = WINTEX.clone(); T.repeat.set(fw / 9, h / 18); T.offset.set(rnd(i + rx) , rnd(i * 3 + rx)); T.needsUpdate = true; const m = new THREE.MeshBasicMaterial({ map: T, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }); const pl = new THREE.Mesh(new THREE.PlaneGeometry(fw * 0.92, h * 0.94), m); pl.rotation.y = rx; pl.position.set(px, h / 2, pz); b.add(pl); mats.push(m); }
+    if (rnd(i + 0.31) < 0.25 && h > 20) { inked(new THREE.BoxGeometry(w * 0.4, 2, d * 0.4), toon(0x1c2032), 1.03, b).position.y = h + 1; const bl = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff3020, toneMapped: false })); bl.position.y = h + 2.4; b.add(bl); mats.push(bl.material); bl.material.userData.beacon = 1; }
+    items.push({ x, z, h, mats, ph: rnd(i + 0.11) * 6.28 }); }
+  g.items = items; g.upd = (lit, t = 0) => { for (const it of items) { const k = clamp(lit(it.x, it.z)), fl = k > 0.02 && k < 0.98 ? 0.6 + 0.4 * Math.sin(t * 50 + it.ph * 9) : 1; for (const m of it.mats) { if (m.userData.beacon) m.color.setRGB(3 * k * (Math.sin(t * 3 + it.ph) > 0.2), 0.3 * k, 0.2 * k); else m.color.setScalar(1.7 * k * fl); } } };
+  return g; }
+// mkPylon(parent, h): a lattice steel tower with two cross-arms; .tips = 6 local attach points (3 per side) for wires
+function mkPylon(parent, h = 14, col = 0x8a909c) { const g = new THREE.Group(); parent.add(g); const M = toon(col), b0 = h * 0.16, b1 = h * 0.035;
+  const strut = (a, b, r = 0.07) => { const d = b.clone().sub(a), m = inked(new THREE.CylinderGeometry(r, r, d.length(), 6), M, 1.25, g); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); return m; };
+  const P = (y, s) => [[-s, y, -s], [s, y, -s], [s, y, s], [-s, y, s]].map(q => V3(...q)); const lv = [0, 0.3, 0.55, 0.75, 1].map(f => P(h * f, lerp(b0, b1, Math.sqrt(f))));
+  for (let k = 0; k < 4; k++) for (let j = 0; j < 4; j++) { strut(lv[k][j], lv[k + 1][j], 0.09); strut(lv[k][j], lv[k + 1][(j + 1) % 4], 0.04); strut(lv[k + 1][j], lv[k + 1][(j + 1) % 4], 0.04); }
+  g.tips = []; for (const [y, L] of [[h * 0.72, h * 0.42], [h * 0.92, h * 0.3]]) { strut(V3(-L, y, 0), V3(L, y, 0), 0.08); strut(V3(-L, y, 0), V3(0, y + h * 0.08, 0), 0.04); strut(V3(L, y, 0), V3(0, y + h * 0.08, 0), 0.04);
+    for (const s of [-1, 1]) { const ins = inked(new THREE.CylinderGeometry(0.09, 0.09, 0.9, 8), toon(0x6ab0a0), 1.15, g); ins.position.set(s * L * 0.92, y - 0.45, 0); g.tips.push(V3(s * L * 0.92, y - 0.9, 0)); } }
+  return g; }
+// sagging wire between two world points (parabola close to a catenary); .set(a, b, sag) rebuilds only when it changes; wireAt(a, b, sag, u) gives the point at u (0..1)
+const wireAt = (a, b, sag, u) => V3(lerp(a.x, b.x, u), lerp(a.y, b.y, u) - 4 * sag * u * (1 - u), lerp(a.z, b.z, u));
+function mkWire(parent, a, b, sag = 1, r = 0.035, col = 0x1c1e26) { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: col })); parent.add(m); m.k = '';
+  m.set = (a2, b2, s2) => { const k = [a2.x, a2.y, a2.z, b2.x, b2.y, b2.z, s2.toFixed(3)].join(); if (k === m.k) return m; m.k = k; m.geometry.dispose(); const pts = []; for (let i = 0; i <= 28; i++) pts.push(wireAt(a2, b2, s2, i / 28)); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 56, r, 5); return m; };
+  m.userData.noShadow = true; return m.set(a, b, sag); }
+// mkTree(parent, s, seed): a cel-shaded leafy tree (trunk + inked foliage blobs); .sway(t, k) moves the crown
+function mkTree(parent, s = 1, seed = 1, cols = [0x3f8a3a, 0x4f9e42, 0x2f7434]) { const g = new THREE.Group(); parent.add(g); g.scale.setScalar(s);
+  const tr = inked(new THREE.CylinderGeometry(0.16, 0.26, 2.4, 8), toon(0x6a4a30), 1.06, g); tr.position.y = 1.2; const crown = new THREE.Group(); crown.position.y = 2.2; g.add(crown); g.crown = crown;
+  for (let i = 0; i < 6; i++) { const r = 0.85 + 0.55 * rnd(seed * 9 + i), m = inked(new THREE.IcosahedronGeometry(r, 1), toon(cols[i % cols.length], { flatShading: true }), 1.05, crown); m.position.set((rnd(seed + i * 3) - 0.5) * 1.8, 0.6 + rnd(seed + i * 5) * 1.6, (rnd(seed + i * 7) - 0.5) * 1.4); }
+  g.sway = (t, k = 1) => { crown.rotation.z = 0.03 * k * Math.sin(t * 1.3 + seed); crown.rotation.x = 0.02 * k * Math.sin(t * 1.7 + seed * 2); }; return g; }
+// mkArc(parent, col): a jagged electric arc between two world points, re-jagged 30 times a second (pure function of t); .upd(t, A, B, k, wd) k = strength 0..1 (0 hides it), wd = thickness (raise it for far shots)
+function mkArc(parent, col = 0xbfe4ff, n = 14) { const g = new THREE.Group(); parent.add(g); const seg = [], unit = new THREE.CylinderGeometry(1, 1, 1, 5); unit.translate(0, 0.5, 0);
+  for (let i = 0; i < n * 2; i++) { const core = i < n, m = new THREE.Mesh(unit, new THREE.MeshBasicMaterial({ color: core ? 0xffffff : col, transparent: true, opacity: core ? 1 : 0.35, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); m.userData.noShadow = true; g.add(m); seg.push(m); }
+  g.light = new THREE.PointLight(col, 0, 18, 1.4); g.add(g.light);
+  g.ball = (() => { const T = canvasTex(128, 128), x = T.x, gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(220,240,255,0.8)'); gr.addColorStop(1, 'rgba(120,180,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); T.t.needsUpdate = true; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.t, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, transparent: true })); s.userData.noShadow = true; g.add(s); return s; })(); // contact flash at B
+  g.upd = (t, A, B, k = 1, wd = 1) => { g.visible = k > 0.01; if (!g.visible) { g.light.intensity = 0; return; } const f = Math.floor(t * 30), L = A.distanceTo(B), pts = [A.clone()];
+    for (let i = 1; i < n; i++) { const u = i / n, p = A.clone().lerp(B, u), j = L * 0.13 * Math.sin(u * Math.PI); p.x += (rnd(f * 37 + i) - 0.5) * j; p.y += (rnd(f * 53 + i * 3) - 0.5) * j; p.z += (rnd(f * 71 + i * 5) - 0.5) * j; pts.push(p); } pts.push(B.clone());
+    for (let i = 0; i < n; i++) for (const [m, r] of [[seg[i], 0.025], [seg[i + n], 0.09]]) { const d = pts[i + 1].clone().sub(pts[i]); m.position.copy(pts[i]); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d.clone().normalize()); m.scale.set(r * wd * (0.6 + 0.6 * k), d.length(), r * wd * (0.6 + 0.6 * k)); m.material.opacity = (m === seg[i] ? 1 : 0.35) * k; }
+    g.light.position.copy(A).lerp(B, 0.5); g.light.intensity = 40 * k * (0.7 + 0.3 * rnd(f)); g.ball.position.copy(B); g.ball.scale.setScalar(0.5 * wd * k * (0.8 + 0.4 * rnd(f + 9))); };
+  return g; }
