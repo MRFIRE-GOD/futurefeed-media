@@ -1,0 +1,41 @@
+{
+ "slug": "futurefeed-reel23",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "“Any questions?”<br><lime>Never say no.</lime>",
+   "sub": "AI finds 3 smart ones in seconds.",
+   "say": "When they ask, any questions? Never say no. AI finds you three smart ones in seconds.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "JOB AD → CHATGPT OR GEMINI (FREE)",
+   "text": "Look up this company. Give me 3 smart questions to ask at the end of my interview.",
+   "say": "Paste the job ad into ChatGPT or Gemini, free, and ask this.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT YOU GET",
+   "msgs": [
+    [
+     "me",
+     "[job ad]"
+    ],
+    [
+     "ai",
+     "<lime>“What would a great first 3 months look like in this role?”</lime>"
+    ]
+   ],
+   "footer": "Shows you did your <lime>homework.</lime>",
+   "say": "It checks the company, so your questions show you did your homework.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Interview soon?<br><lime>Yes or no?</lime>",
+   "say": "Got an interview coming up? Yes or no?"
+  }
+ ]
+}
