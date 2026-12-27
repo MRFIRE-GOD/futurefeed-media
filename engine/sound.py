@@ -85,7 +85,7 @@ for i in range(1, len(shots)):
     if setof.get(shots[i]['shot']) != setof.get(shots[i - 1]['shot']) and shots[i]['shot'] not in globals().get('NO_WHOOSH', ()): whoosh(shots[i]['start'], vol=0.16)  # NO_WHOOSH: cuts that already carry a hit
 
 # ---------------- music: score([(shot, mood), ...]) ----------------
-# moods: grid (film18: 16th synth arpeggio, pulsing saw bass, clock-tick hats, four-on-the-floor; tension that keeps climbing) · heist (film17: muted guitar off-beats, walking synth bass, rim + shaker, brass stabs, muted-trumpet theme) · festive (film16: swing celesta + pizzicato bass + jingle bells + brushed snare, a music-box feel) · space (choir pad, glockenspiel fifths, sub; film15) · hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
+# moods: descent (film19: driving low-string ostinato + timpani + sonar ping, thickening snare — falling toward something) · grid (film18: 16th synth arpeggio, pulsing saw bass, clock-tick hats, four-on-the-floor; tension that keeps climbing) · heist (film17: muted guitar off-beats, walking synth bass, rim + shaker, brass stabs, muted-trumpet theme) · festive (film16: swing celesta + pizzicato bass + jingle bells + brushed snare, a music-box feel) · space (choir pad, glockenspiel fifths, sub; film15) · hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
 #        big (full band) · warm (strings + horn theme) · question (solo piano, hanging) . A mood lasts until the next entry. Changes get a cymbal swell / hit by themselves.
 KEYS = {'Dm': 62, 'Am': 57, 'Em': 64, 'Cm': 60, 'Gm': 55, 'Bm': 59, 'F#m': 54, 'C#m': 61, 'Fm': 53, 'G#m': 56, 'Ebm': 63, 'Bbm': 58}
 PROG = {'min': [(0, 'm'), (8, 'M'), (3, 'M'), (10, 'M')], 'eerie': [(0, 'm'), (1, 'M'), (0, 'm'), (7, 'M')], 'hope': [(3, 'M'), (10, 'M'), (0, 'm'), (8, 'M')]}
@@ -170,13 +170,22 @@ def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
                 if first: [note(49, R + p, t0, L4, 46, 54) for p in tri]; note(50, R + 24, t0, L4, 40, 74)
                 drum(36, t0, 84); [drum(42, t0 + h * beat / 4, 18 + 16 * (h == 2)) for h in range(4) if h * beat / 4 < left]
                 if q % 2: drum(39, t0, 54)
+            if m == 'descent':                                   # film19: a lander falling toward the ground (driving 8th-note low string ostinato on two notes, timpani on bar starts, a sonar-like celesta ping every 2 beats, brushed snare 16ths that thicken through the section)
+                pr = (t0 - a) / max(1e-3, b - a)
+                for h in range(2):
+                    if h * beat / 2 < left: note(48, R - 12 + [0, 0, 1 if qual == 'm' else 2, 0][(q * 2 + h) % 4], t0 + h * beat / 2, beat * 0.36, 70 + 12 * (h == 0), 44); note(43, R - 24, t0 + h * beat / 2, beat * 0.36, 66, 58)
+                if first: drum(41, t0, 92); note(47, R - 24, t0, beat, 96, 64); [note(49, R + p, t0, L4, 42, 80) for p in (0, 7, 12 + tri[1])]
+                if q % 2 == 0: note(8, R + 24 + [7, 12, 3 if qual == 'm' else 4, 10][(q // 2) % 4], t0, beat * 1.4, 50, 100)
+                for h in range(4):
+                    if h * beat / 4 < left and (h % 2 == 0 or pr > 0.4): drum(38, t0 + h * beat / 4, 14 + int(26 * pr) + 10 * (h == 0))
+                if q % 2: drum(42, t0 + beat / 2, 30)
             if m == 'question':
                 if first: [note(0, R - 12 + p, t0, L4, 46, 58) for p in (0, 7)]; note(48, R + 7, t0, L4, 30, 50)
                 note(0, R + 12 + [7, 3, 2, 0][q % 4], t0, beat * 1.6, 52, 66)
-        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid'):      # the film's own theme, on a different lead in each mood
-            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50)}[m]
+        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid', 'descent'):      # the film's own theme, on a different lead in each mood
+            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50), 'descent': (56, 0, 50)}[m]
             for off, p, d in THEME:
-                if m in ('calm', 'hook', 'festive', 'heist', 'grid') and off < 4: continue
+                if m in ('calm', 'hook', 'festive', 'heist', 'grid', 'descent') and off < 4: continue
                 if off * beat < b - a - 0.1: note(lead, root + p + oc, a + off * beat, d * beat * 0.95, v, 70)
         if m2 in ('big', 'hook', 'warm') and b - a > 1.6: [drum(41 + 2 * (i % 3), b - (4 - i) * beat / 4, 40 + i * 14) for i in range(4)]
     td = tempfile.mkdtemp(); y = np.zeros((N, 2), np.float32)                      # MIDI has 15 melodic channels, so instruments are rendered in groups (drums go with the first)
@@ -239,3 +248,14 @@ def cicadas(a, b, vol=0.02):         # film18: hot summer afternoon (pulsing hig
 def phonebeep(t0, n=3, vol=0.05):    # film18: early-2000s desk phone (electronic warble)
     for i in range(n):
         x = _x(0.5); add(t0 + i * 0.9, np.sign(np.sin(2 * np.pi * (1000 + 300 * (np.sin(2 * np.pi * 16 * x) > 0)) * x)) * 0.4 * np.minimum(1, (0.5 - x) / 0.04), vol, -0.2, 0.2)
+
+def quindar(t0, vol=0.05, out=False):   # film19: the short radio 'beep' that opens (2525 Hz) or closes (2475 Hz) each Mission Control transmission
+    x = _x(0.25); f = 2475 if out else 2525; add(t0, np.sin(2 * np.pi * f * x) * np.minimum(1, np.minimum(x, 0.25 - x) / 0.006), vol, 0.1, 0.08)
+def masteralarm(a, b, vol=0.05):        # film19: cockpit master alarm: a harsh two-tone warble (~750/2500 Hz) pulsing ~2.5x a second, band-limited like a headset
+    L = int((b - a) * SR); x = np.arange(L) / SR; w = np.where(np.sin(2 * np.pi * 10 * x) > 0, 750, 2500); y = np.sign(np.sin(2 * np.pi * np.cumsum(w) / SR)) * (np.sin(2 * np.pi * 2.5 * (x + a)) > -0.2)
+    add(a, bp(y.astype(np.float32), 400, 3500) * np.minimum(1, np.minimum(x, (b - a) - x) / 0.02), vol, 0.0, 0.1)
+def thruster(a, b, vol=0.1, rough=0.3):  # film19: a rocket engine heard through the hull: low roar + hiss + slow throttle wobble (rough = crackle)
+    L = int((b - a) * SR); x = np.arange(L) / SR; st = _ns(L, True); env = np.minimum(1, np.minimum(x / 0.3, (b - a - x) / 0.4)) * (1 + 0.15 * np.sin(2 * np.pi * 0.7 * x))
+    y = lp(lp(st, 220), 220) * 5 + bp(st, 800, 3000) * 0.25 + hp(st, 2500) * rough * (rng.random((L, 1)) < 0.02) * 2; add(a, y * env[:, None], vol, None, 0.15)
+def breath(t0, vol=0.08, d=1.1):        # film19: a long relieved exhale (shaped breathy noise)
+    x = _x(d); e = np.sin(np.pi * np.minimum(1, x / d)) ** 0.7 * np.exp(-x * 1.2); add(t0, bp(_ns(len(x)), 300, 2400) * e * 1.5, vol, None, 0.3)

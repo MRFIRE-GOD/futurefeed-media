@@ -393,3 +393,33 @@ function mkArc(parent, col = 0xbfe4ff, n = 14) { const g = new THREE.Group(); pa
     for (let i = 0; i < n; i++) for (const [m, r] of [[seg[i], 0.025], [seg[i + n], 0.09]]) { const d = pts[i + 1].clone().sub(pts[i]); m.position.copy(pts[i]); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d.clone().normalize()); m.scale.set(r * wd * (0.6 + 0.6 * k), d.length(), r * wd * (0.6 + 0.6 * k)); m.material.opacity = (m === seg[i] ? 1 : 0.35) * k; }
     g.light.position.copy(A).lerp(B, 0.5); g.light.intensity = 40 * k * (0.7 + 0.3 * rnd(f)); g.ball.position.copy(B); g.ball.scale.setScalar(0.5 * wd * k * (0.8 + 0.4 * rnd(f + 9))); };
   return g; }
+
+// ---------- craters, blown dust, 7-segment displays (added in film19) ----------
+// mkCraters(parent, { size, seg, n, seed, craters: [[x, z, r, depth]], col, rim, rocks, rockAt: [[x, z, spread, n, maxSize]] }) -> one painted cratered ground (bowls darker, rims lighter, gentle rolling noise) + inked boulders.
+//   g.hAt(x, z) = ground height there (stand people, landers, footpads and low cameras on it). Works for the Moon, deserts, a bomb-cratered field.
+function mkCraters(parent, o = {}) {
+  const g = new THREE.Group(); parent.add(g); const size = o.size ?? 200, sg = o.seg ?? 220, seed = o.seed ?? 1, list = [...(o.craters ?? [])];
+  for (let i = 0; i < (o.n ?? 60); i++) list.push([(rnd(i * 3 + seed) - 0.5) * size * 0.95, (rnd(i * 7 + seed) - 0.5) * size * 0.95, 0.6 + rnd(i * 11 + seed) ** 3 * size * 0.07, 0.25 + 0.25 * rnd(i + seed)]);
+  const prof = (d, r, dep) => { const u = d / r; return u < 1 ? dep * r * 0.35 * (u * u - 1) + 0.12 * r * dep * u ** 6 : 0.12 * r * dep * Math.exp(-(((u - 1) / 0.4) ** 2)); };
+  const hAt = (x, z) => { let h = 0.35 * Math.sin(x * 0.045 + seed) * Math.cos(z * 0.06 + seed * 2) + 0.12 * Math.sin(x * 0.21 + z * 0.17); for (const [cx, cz, r, dep] of list) { const d = Math.hypot(x - cx, z - cz); if (d < r * 2) h += prof(d, r, dep); } return h; };
+  const geo2 = new THREE.PlaneGeometry(size, size, sg, sg); geo2.rotateX(-Math.PI / 2); const P = geo2.attributes.position, col = new Float32Array(P.count * 3), base = new THREE.Color(o.col ?? 0xa8a6a2), rimC = new THREE.Color(o.rim ?? 0xd8d4cc), lowC = base.clone().multiplyScalar(0.62), c = new THREE.Color();
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), h = hAt(x, z); P.setY(i, h); c.copy(base).lerp(h < 0 ? lowC : rimC, clamp(Math.abs(h) * 0.6)); c.multiplyScalar(0.94 + 0.12 * rnd(i * 0.37 + seed)); col.set([c.r, c.g, c.b], i * 3); }
+  geo2.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo2.computeVertexNormals(); const m = new THREE.Mesh(geo2, toon(0xffffff, { vertexColors: true })); g.add(m); g.ground = m;
+  const rk = geo('rock', () => new THREE.IcosahedronGeometry(1, 0)), RM = toon(o.rockCol ?? 0x8e8a84); g.rocks = [];
+  const rock = (x, z, s, i) => { const r = inked(rk, RM, 1.06, g); r.scale.set(s * (0.8 + 0.5 * rnd(i)), s * (0.55 + 0.4 * rnd(i + 1)), s * (0.8 + 0.5 * rnd(i + 2))); r.rotation.set(rnd(i + 3) * 3, rnd(i + 4) * 3, rnd(i + 5) * 3); r.position.set(x, hAt(x, z) + s * 0.25, z); g.rocks.push(r); return r; };
+  for (let i = 0; i < (o.rocks ?? 80); i++) rock((rnd(i * 13 + seed) - 0.5) * size * 0.9, (rnd(i * 17 + seed) - 0.5) * size * 0.9, 0.08 + rnd(i * 19 + seed) ** 4 * 0.9, i * 7 + seed);
+  (o.rockAt ?? []).forEach(([x, z, sp, n, mx], k) => { for (let i = 0; i < n; i++) { const a = rnd(i * 5 + k * 31) * 6.283, d = Math.sqrt(rnd(i * 9 + k * 17)) * sp; rock(x + Math.cos(a) * d, z + Math.sin(a) * d, 0.15 + rnd(i * 3 + k) ** 2 * (mx ?? 1.4), i * 11 + k * 101); } });
+  g.hAt = hAt; g.list = list; return g; }
+// mkBlowDust(parent, n, col): a flat sheet of dust blown outward from the group's origin (rocket landing, helicopter, explosion shock). g.upd(t, power 0..1, radius m). Pure function of t.
+function mkBlowDust(parent, n = 70, col = 0xc8c4bc) { const g = new THREE.Group(); parent.add(g);
+  for (let i = 0; i < n; i++) { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: FLAMETEX, color: col, transparent: true, depthWrite: false })); m.userData.noShadow = true; g.add(m); }
+  g.upd = (t, pw = 1, R = 6) => { g.visible = pw > 0.01; g.children.forEach((m, i) => { const life = (t * (0.9 + rnd(i) * 0.9) + rnd(i + 9)) % 1, a = rnd(i + 3) * 6.283 + 0.3 * Math.sin(t + i), r = (0.3 + life * R) * (0.7 + 0.3 * pw);
+    m.position.set(Math.cos(a) * r, 0.05 + life * 0.35 * (0.5 + rnd(i + 2)), Math.sin(a) * r); m.scale.set(0.5 + life * 2.2, (0.25 + life * 0.7) * (0.6 + 0.4 * rnd(i + 4)), 1); m.material.opacity = Math.sin(Math.PI * Math.min(1, life * 1.4)) * 0.55 * pw; }); }; return g; }
+// seg7(ctx, '1202', x, y, h, col, ghost): glowing 7-segment digits (calculators, clocks, cockpit displays) with unlit segments ghosted. x = left edge, y = top. Returns the width drawn. Also draws '-', ' ' and ':'.
+const SEG7 = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g', ' ': '', '+': 'g', E: 'afged', r: 'eg', o: 'cdeg', P: 'abfge', A: 'abcefg' };
+function seg7(c, txt, x, y, h, col = '#7dff6a', ghost = 'rgba(125,255,106,0.08)') { const w = h * 0.52, t = h * 0.12, sk = h * 0.09, gap = t * 0.18;
+  const S = { a: [[0, 0], [1, 0]], b: [[1, 0], [1, 0.5]], c: [[1, 0.5], [1, 1]], d: [[0, 1], [1, 1]], e: [[0, 0.5], [0, 1]], f: [[0, 0], [0, 0.5]], g: [[0, 0.5], [1, 0.5]] }, X = (u, v, x0) => [x0 + u * w + (1 - v) * sk, y + v * h];
+  let cx = x; for (const ch of String(txt)) { if (ch === ':') { c.fillStyle = col; for (const v of [0.3, 0.72]) { c.beginPath(); c.arc(...X(0.15, v, cx), t * 0.55, 0, 7); c.fill(); } cx += w * 0.55; continue; }
+    const on = SEG7[ch] ?? ''; for (const k in S) { const [[u0, v0], [u1, v1]] = S[k], [ax, ay] = X(u0, v0, cx), [bx, by] = X(u1, v1, cx), dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy), nx = -dy / L * t / 2, ny = dx / L * t / 2, ex = dx / L * gap, ey = dy / L * gap;
+      c.beginPath(); c.moveTo(ax + ex, ay + ey); c.lineTo(ax + ex * 3 + nx, ay + ey * 3 + ny); c.lineTo(bx - ex * 3 + nx, by - ey * 3 + ny); c.lineTo(bx - ex, by - ey); c.lineTo(bx - ex * 3 - nx, by - ey * 3 - ny); c.lineTo(ax + ex * 3 - nx, ay + ey * 3 - ny); c.closePath(); c.fillStyle = on.includes(k) ? col : ghost; c.fill(); }
+    cx += w * 1.42; } return cx - x; }

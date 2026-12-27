@@ -1,0 +1,338 @@
+[
+ [
+  [
+   [
+    "hookCock",
+    0.55
+   ],
+   [
+    "hookLM",
+    0.45
+   ]
+  ],
+  "Seven minutes before the first Moon landing, the computer flashes an alarm.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "dsky",
+    0.5
+   ],
+   [
+    "faces",
+    0.5
+   ]
+  ],
+  "Twelve-oh-two. Neither astronaut knows what it means.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "radio",
+    0.45
+   ],
+   [
+    "hWide",
+    0.55
+   ]
+  ],
+  "Armstrong radios Houston: Give us a reading on the twelve-oh-two.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "abortBtn",
+    0.5
+   ],
+   [
+    "earthFar",
+    0.5
+   ]
+  ],
+  "If the computer is failing, they abort. Mission over.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "bales",
+    0.55
+   ],
+   [
+    "balesClose",
+    0.45
+   ]
+  ],
+  "In Houston, Steve Bales, 26, has to decide.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "sim",
+    0.45
+   ],
+   [
+    "simAbort",
+    0.3
+   ],
+   [
+    "wrong",
+    0.25
+   ]
+  ],
+  "Two weeks earlier, a practice alarm like this. He aborted. Wrong call.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "gWrite",
+    0.55
+   ],
+   [
+    "list",
+    0.45
+   ]
+  ],
+  "So Jack Garman, 24, wrote down every alarm code. By hand.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "gCheck",
+    0.45
+   ],
+   [
+    "gSay",
+    0.55
+   ]
+  ],
+  "Twelve-oh-two: overloaded. If it doesn't happen too often, we're fine.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "balesGo",
+    0.52
+   ],
+   [
+    "cockGo",
+    0.48
+   ]
+  ],
+  "Bales: We're go on that alarm!",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "dive",
+    0.4
+   ],
+   [
+    "junk",
+    0.6
+   ]
+  ],
+  "But why overloaded? A radar switch was flooding it with junk.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "chip",
+    0.42
+   ],
+   [
+    "photo",
+    0.58
+   ]
+  ],
+  "This computer had less memory than one photo on your phone.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "weave",
+    0.55
+   ],
+   [
+    "weaveClose",
+    0.45
+   ]
+  ],
+  "Its programs were woven into wire. By hand.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "hamilton",
+    0.4
+   ],
+   [
+    "restart",
+    0.3
+   ],
+   [
+    "keep",
+    0.3
+   ]
+  ],
+  "But Margaret Hamilton's team built it to restart and keep only what matters.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "alarm2",
+    0.35
+   ],
+   [
+    "same",
+    0.35
+   ],
+   [
+    "alarm3",
+    0.3
+   ]
+  ],
+  "Alarm. Restart. Alarm. Five alarms in all.",
+  {
+   "rate": "+6%"
+  }
+ ],
+ [
+  [
+   [
+    "window",
+    0.4
+   ],
+   [
+    "crater",
+    0.6
+   ]
+  ],
+  "Then the landing spot: a crater full of boulders.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "manual",
+    0.45
+   ],
+   [
+    "skim",
+    0.55
+   ]
+  ],
+  "Armstrong takes over and flies it himself.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "fuelH",
+    0.4
+   ],
+   [
+    "dustLow",
+    0.3
+   ],
+   [
+    "fuel30",
+    0.3
+   ]
+  ],
+  "Fuel is running out. Sixty seconds. Thirty.",
+  {
+   "rate": "+6%"
+  }
+ ],
+ [
+  [
+   [
+    "touch",
+    0.5
+   ],
+   [
+    "landed",
+    0.5
+   ]
+  ],
+  "Houston, Tranquility Base here. The Eagle has landed.",
+  {
+   "rate": "+6%"
+  }
+ ],
+ [
+  [
+   [
+    "cheer",
+    0.55
+   ],
+   [
+    "breathe",
+    0.45
+   ]
+  ],
+  "Houston: You got a bunch of guys about to turn blue. We're breathing again.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "youQ",
+    0.65
+   ],
+   [
+    "endLoop",
+    0.35
+   ]
+  ],
+  "Would you have said go? Yes or no?",
+  {
+   "rate": "+6%"
+  }
+ ]
+]

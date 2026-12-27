@@ -339,3 +339,23 @@ Story structures
 3. Wonder payoff after the disaster (stars over the dark city) → cause in one line → personal yes/no question ("If your alarm went silent, would you even notice?") → loop to the cover skyline.
 
 Used in film18 (2003 Northeast blackout).
+
+## 2026-12-27 (research for film19)
+Sources: fluxnote.io "YouTube Shorts storytelling format 2026" (open at the climax, never the backstory; keep the resolution out of the hook; reverse-chronological telling; hook ~5 s → context → conflict → resolution → takeaway in 45–60 s; pair two emotional triggers), creatorstack "Instagram Reels retention heatmaps 2026" (skip rate = swipes before 3 s, under 20 % strong / over 40 % repelling; 'cliff' = first frame + first words; 'steady bleed' fixed by a visual/audio change every 5–8 s; most 60–90 s Reels lose viewers at ~45 s → put the strongest pattern interrupt there; replay spikes = make more of that moment), Opus Clip "15 TikTok hooks 2026" (POV frame, interrupted setup, "wait, what?" visual + one-line caption, specific-number hook), AIR Media-Tech + vidIQ title studies (from earlier notes: 30–50 characters, numbers with a specific promise, statement titles beat question titles by ~18 %).
+
+Hook patterns
+1. Climax-first with a countdown: "Seven minutes before the first Moon landing, the computer flashes an alarm." — the most dramatic second of the story, a number and a clock in one line, resolution withheld.
+2. A code nobody understands as the "wait, what?" image: a big flashing 1202 on the cover and in the hook, then "Nobody on board knows what it means." (mystery the viewer wants solved).
+3. The underdog with a past failure: "Two weeks earlier… he aborted. Wrong call." — stakes become personal (a 26-year-old who already got it wrong once) before the decision.
+
+Title patterns
+1. "[Huge event] almost [failed] because of [tiny thing]" — "The Moon landing almost failed because of one computer alarm".
+2. Stack age/role frame + a superlative event ("two guys in their twenties", "the first Moon landing") — role frames >2×.
+3. Statement, no question, 40–60 characters + #Shorts; no jargon (no "AGC", "1202" only on screen and in the voice).
+
+Story structures
+1. Ticking-clock descent with two countdowns: altitude/time to the surface AND fuel ("Sixty seconds. Thirty."), the second clock arriving at ~45 s exactly where retention usually drops (pattern interrupt per creatorstack).
+2. Decision under pressure: alarm → who decides (young, failed once) → the list → GO → but why? (inside the computer) → the design that saves it → new problem (boulders) → fuel → landed → the relief quote.
+3. Personal yes/no ending on the decision itself ("Would you have said go?"), loop back to the flashing 1202 cover frame.
+
+Used in film19 (Apollo 11 program alarms, 20 July 1969).
