@@ -8,3 +8,5 @@ export const hit = (t, t0, d = 0.35) => t < t0 ? 0 : Math.exp(-(t - t0) / d * 4)
 export const shake = (t, amt) => [amt * (Math.sin(t * 61) + 0.5 * Math.sin(t * 97 + 1)), amt * (Math.cos(t * 53) + 0.5 * Math.sin(t * 89 + 2))];
 const TL = {};
 export const timeline = (key, build) => { if (!TL[key]) { const o = {}, tl = gsap.timeline({ paused: true }); build(tl, o); TL[key] = { tl, o }; } return s => { TL[key].tl.seek(Math.max(0, s), true); return TL[key].o; }; }; // const v = timeline('door', (tl,o)=>{o.a=0; tl.to(o,{a:1,duration:.5})})(local)
+// film20: camera ease that never parks — 80 % antic (wind-up, overshoot, settle) + 20 % linear drift, so the lens is still moving on the last frame of a shot (review: cameras froze in the back half of shots)
+export const camK = (x, a = 0.035) => { x = c01(x); return 0.8 * antic(x, a) + 0.2 * x; };

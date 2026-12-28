@@ -179,13 +179,27 @@ def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
                 for h in range(4):
                     if h * beat / 4 < left and (h % 2 == 0 or pr > 0.4): drum(38, t0 + h * beat / 4, 14 + int(26 * pr) + 10 * (h == 0))
                 if q % 2: drum(42, t0 + beat / 2, 30)
+            if m == 'trap':                                      # film20: dark trap / money beat (half-time: kick on 1 and the 'and' of 3, clap on 3, 16th hats with triplet rolls every 2nd bar, long 808-style sub notes, a music-box bell motif, a cold pad)
+                bq = q % 4
+                if bq == 0: note(38, R - 24, t0, min(beat * 2.6, left), 104, 64); note(87, R - 12, t0, min(beat * 0.5, left), 40, 64)
+                if bq == 2 and left > beat * 0.5: note(38, R - 24 + (7 if (q // 4) % 2 else -2), t0 + beat * 0.5, min(beat * 1.4, left - beat * 0.5), 96, 64)
+                if bq == 0: drum(36, t0, 104)
+                if bq == 2: drum(36, t0 + beat * 0.5, 84); drum(39, t0, 92); drum(38, t0, 54)
+                roll = (q // 4) % 2 == 1 and bq == 3
+                for h in range(6 if roll else 4):
+                    dt = h * beat / (6 if roll else 4)
+                    if dt < left: drum(42, t0 + dt, 30 + 18 * (h % 2 == 0) + (10 * h if roll else 0))
+                if bq == 1: drum(46, t0 + beat / 2, 36)
+                if first: [note(89, R + p, t0, L4, 44, 40) for p in tri]
+                mel = [12, 15, 19, 17, 15, 12, 10, 7][(q // 2) % 8] if qual == 'm' else [12, 16, 19, 17, 16, 12, 11, 7][(q // 2) % 8]
+                if q % 2 == 0: note(10, R + 12 + mel, t0, beat * 0.9, 64, 92); note(10, R + mel, t0 + beat * 0.5, beat * 0.4, 40, 30)
             if m == 'question':
                 if first: [note(0, R - 12 + p, t0, L4, 46, 58) for p in (0, 7)]; note(48, R + 7, t0, L4, 30, 50)
                 note(0, R + 12 + [7, 3, 2, 0][q % 4], t0, beat * 1.6, 52, 66)
-        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid', 'descent'):      # the film's own theme, on a different lead in each mood
-            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50), 'descent': (56, 0, 50)}[m]
+        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid', 'descent', 'trap'):      # the film's own theme, on a different lead in each mood
+            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50), 'descent': (56, 0, 50), 'trap': (81, 12, 42)}[m]
             for off, p, d in THEME:
-                if m in ('calm', 'hook', 'festive', 'heist', 'grid', 'descent') and off < 4: continue
+                if m in ('calm', 'hook', 'festive', 'heist', 'grid', 'descent', 'trap') and off < 4: continue
                 if off * beat < b - a - 0.1: note(lead, root + p + oc, a + off * beat, d * beat * 0.95, v, 70)
         if m2 in ('big', 'hook', 'warm') and b - a > 1.6: [drum(41 + 2 * (i % 3), b - (4 - i) * beat / 4, 40 + i * 14) for i in range(4)]
     td = tempfile.mkdtemp(); y = np.zeros((N, 2), np.float32)                      # MIDI has 15 melodic channels, so instruments are rendered in groups (drums go with the first)
@@ -259,3 +273,15 @@ def thruster(a, b, vol=0.1, rough=0.3):  # film19: a rocket engine heard through
     y = lp(lp(st, 220), 220) * 5 + bp(st, 800, 3000) * 0.25 + hp(st, 2500) * rough * (rng.random((L, 1)) < 0.02) * 2; add(a, y * env[:, None], vol, None, 0.15)
 def breath(t0, vol=0.08, d=1.1):        # film19: a long relieved exhale (shaped breathy noise)
     x = _x(d); e = np.sin(np.pi * np.minimum(1, x / d)) ** 0.7 * np.exp(-x * 1.2); add(t0, bp(_ns(len(x)), 300, 2400) * e * 1.5, vol, None, 0.3)
+
+def coins(a, b, vol=0.05, rate=14):      # film20: a stream of coins clinking and sliding (many small bright metal ticks, random pitch, plus a soft hiss of sliding)
+    n = max(1, int((b - a) * rate))
+    for i in range(n):
+        t0 = a + (b - a) * (i + rng.random() * 0.8) / n; f = 2600 + rng.random() * 3200; add(t0, modes([f, f * 1.48, f * 2.31], [1, 0.5, 0.3], [40, 55, 80], 0.18), vol * (0.5 + 0.5 * rng.random()), pan=rng.random() * 2 - 1, wet=0.3)
+    L = int((b - a) * SR); add(a, bp(_ns(L, True), 3000, 9000) * np.minimum(1, np.minimum(np.arange(L), L - np.arange(L)) / (0.1 * SR))[:, None] * 0.6, vol * 0.25)
+def coindrop(t0, vol=0.08):              # film20: one coin landing and ringing out (spin-down rattle)
+    for k in range(7): add(t0 + 0.5 * (1 - 0.72 ** k) / 0.28 * 0.12, modes([3100, 4570, 7100], [1, 0.5, 0.25], [25, 35, 50], 0.25), vol * 0.8 ** k)
+def flash(t0, vol=0.08):                 # film20: a press camera flash (capacitor whine up + shutter click + pop)
+    x = _x(0.35); add(t0 - 0.35, np.sin(2 * np.pi * np.cumsum(3000 + 6000 * x / 0.35) / SR) * (x / 0.35) ** 2 * 0.15, vol * 0.4); shutter(t0, vol); pop(t0 + 0.01, vol * 0.5, 1800)
+def cabin(a, b, vol=0.04):               # film20: inside a jet at night (low engine roar + air hiss)
+    rumble(a, b, vol, 160); L = int((b - a) * SR); add(a, bp(_ns(L, True), 400, 2400) * np.minimum(1, np.minimum(np.arange(L), L - np.arange(L)) / (0.3 * SR))[:, None] * 0.5, vol * 0.5)

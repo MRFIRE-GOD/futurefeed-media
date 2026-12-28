@@ -359,3 +359,23 @@ Story structures
 3. Personal yes/no ending on the decision itself ("Would you have said go?"), loop back to the flashing 1202 cover frame.
 
 Used in film19 (Apollo 11 program alarms, 20 July 1969).
+
+## 2026-12-28 (research for film20)
+Sources: Opus Clip "YouTube Shorts hook formulas that drive 3-second holds" (full hook in 2–2.5 s; contradiction + promise combos; a buried lede at 15–20 s means ~70 % have already swiped; 45–60 s Shorts need a stronger promise; text on screen ≥ 2 s because >60 % watch muted), overseeros.com "Best YouTube Shorts title formulas" (observational study of ~32,000 Shorts: number-led titles 1.19× the same channel's statement titles, ranking 1.16×, "Why" 1.08×, yes/no question openers 0.96×), AIR Media-Tech "13 types of Shorts that always go viral" ("wait for it" reveal with the payoff in the last seconds, data drop = surprising number + the why, "nobody talks about this" angle), revid.ai "Anatomy of a viral Short 2026" (hook = first 10–15 words, write it last; cut any line a picture can carry).
+
+Hook patterns
+1. Number + one-word verdict: "Eight hundred fifty thousand bitcoins. Gone." — the loss before any context (data drop), over the image of the empty vault.
+2. Two unexpected things in one breath: "the biggest bitcoin exchange in the world" + "it started as a website for trading Magic cards" (contradiction of scale: a hobby site → a $470M collapse).
+3. Invisible-problem re-hook at ~20 s, before the buried-lede cliff: "But there's a problem nobody can see." then show it (the secret drain), so the viewer knows more than the people in the story.
+
+Title patterns
+1. Number-led, specific promise: "850,000 bitcoins vanished from a site built for trading game cards" style — number in the first word (1.19× in the study).
+2. Origin contrast in the title (hobby → giant) instead of jargon (no "Mt. Gox", no "exchange hack" in the title).
+3. Statement, not a yes/no question (question openers 0.96×); the question stays in the voice + last caption.
+
+Story structures
+1. Data drop → origin → rise → hidden problem → collapse → human face (a man in the snow with a sign) → twist (coins found) → long-tail twist (10 years, worth billions) → yes/no question.
+2. Dramatic irony: the viewer watches the vault drain while the trading floor stays busy and happy ("like nothing happened").
+3. "Wait for it" payoff in the last 10 s: the leftover coins grow from $470M-era value to about $9 billion by the 2024 payback, then the personal question ("Would you leave your money on an exchange?") and a loop back to the snowy cover frame.
+
+Used in film20 (Mt. Gox, 2007–2024).

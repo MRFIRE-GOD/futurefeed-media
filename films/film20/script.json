@@ -1,0 +1,330 @@
+[
+ [
+  [
+   [
+    "hookSign",
+    0.5
+   ],
+   [
+    "hookVault",
+    0.5
+   ]
+  ],
+  "Eight hundred fifty thousand bitcoins. Gone.",
+  {
+   "rate": "+6%"
+  }
+ ],
+ [
+  [
+   [
+    "hookFloor",
+    1.0
+   ]
+  ],
+  "From the world's biggest bitcoin exchange.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "cards",
+    0.5
+   ],
+   [
+    "cardsClose",
+    0.5
+   ]
+  ],
+  "And it started as a website for trading Magic cards.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "dorm",
+    0.55
+   ],
+   [
+    "dormScreen",
+    0.45
+   ]
+  ],
+  "2007. A programmer builds a site to trade game cards like stocks.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "nameCard",
+    0.62
+   ],
+   [
+    "nameGox",
+    0.38
+   ]
+  ],
+  "Its name: Magic, the Gathering Online Exchange. Mt. Gox.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "swap",
+    0.5
+   ],
+   [
+    "coinBorn",
+    0.5
+   ]
+  ],
+  "In 2010, he turns it into a bitcoin market.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "sell",
+    0.5
+   ],
+   [
+    "tokyo",
+    0.5
+   ]
+  ],
+  "Months later, he sells it to a French programmer in Tokyo.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "floor",
+    0.45
+   ],
+   [
+    "globe",
+    0.55
+   ]
+  ],
+  "It explodes. Seven out of ten bitcoin trades on Earth go through it.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "vaultCalm",
+    1.0
+   ]
+  ],
+  "But there's a problem nobody can see.",
+  {
+   "rate": "+4%"
+  }
+ ],
+ [
+  [
+   [
+    "server",
+    0.5
+   ],
+   [
+    "thief",
+    0.5
+   ]
+  ],
+  "From late 2011, hackers secretly get into the server that holds the coins.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "drain",
+    0.3
+   ],
+   [
+    "drainClose",
+    0.35
+   ],
+   [
+    "books",
+    0.35
+   ]
+  ],
+  "And they drain it. Quietly. Coin by coin. For years.",
+  {
+   "rate": "+6%"
+  }
+ ],
+ [
+  [
+   [
+    "empty",
+    0.5
+   ],
+   [
+    "floorBusy",
+    0.5
+   ]
+  ],
+  "By 2013, the vault is almost empty. And the site runs like nothing happened.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "stop",
+    0.5
+   ],
+   [
+    "phones",
+    0.5
+   ]
+  ],
+  "February 2014. Withdrawals stop.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "flight",
+    0.45
+   ],
+   [
+    "snow",
+    0.55
+   ]
+  ],
+  "One customer flies twelve hours from London to stand outside the office. In the snow.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "signClose",
+    1.0
+   ]
+  ],
+  "His sign: Where is our money?",
+  {
+   "rate": "+4%"
+  }
+ ],
+ [
+  [
+   [
+    "blank",
+    1.0
+   ]
+  ],
+  "Days later, the website goes blank.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "bow",
+    1.0
+   ]
+  ],
+  "The boss bows to the cameras.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "flashes",
+    0.42
+   ],
+   [
+    "lossBoard",
+    0.58
+   ]
+  ],
+  "Four hundred seventy million dollars. Gone.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "twist",
+    0.34
+   ],
+   [
+    "oldWallet",
+    0.36
+   ],
+   [
+    "oldCoins",
+    0.3
+   ]
+  ],
+  "Then, a twist. A month later, they find two hundred thousand bitcoins in an old wallet they thought was empty.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "wait",
+    0.34
+   ],
+   [
+    "payback",
+    0.3
+   ],
+   [
+    "worth",
+    0.36
+   ]
+  ],
+  "Ten years later, payback starts. And those leftover coins are worth about nine billion dollars.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "youQ",
+    0.97
+   ],
+   [
+    "endLoop",
+    0.03
+   ]
+  ],
+  "Would you leave your money on an exchange? Yes or no?",
+  {
+   "rate": "+6%"
+  }
+ ]
+]

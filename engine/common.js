@@ -2,7 +2,7 @@
 // Differences from the per-film common.js of film1–14: PIPE (gfx.js), GSAP motion (anim.js), people with legs, hands and clothes (source: engine/people.js text below), painted walls and floors.
 import * as THREE from '/render/node_modules/three/build/three.module.js';
 import { makePipe } from '/futurefeed-media/engine/gfx.js';
-import { E, spring, antic, hit, shake, timeline } from '/futurefeed-media/engine/anim.js';
+import { E, spring, antic, hit, shake, timeline, camK } from '/futurefeed-media/engine/anim.js';
 import * as TOPO from '/render/node_modules/topojson-client/src/index.js';
 
 const W = 1080, H = 1920;
@@ -423,3 +423,34 @@ function seg7(c, txt, x, y, h, col = '#7dff6a', ghost = 'rgba(125,255,106,0.08)'
     const on = SEG7[ch] ?? ''; for (const k in S) { const [[u0, v0], [u1, v1]] = S[k], [ax, ay] = X(u0, v0, cx), [bx, by] = X(u1, v1, cx), dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy), nx = -dy / L * t / 2, ny = dx / L * t / 2, ex = dx / L * gap, ey = dy / L * gap;
       c.beginPath(); c.moveTo(ax + ex, ay + ey); c.lineTo(ax + ex * 3 + nx, ay + ey * 3 + ny); c.lineTo(bx - ex * 3 + nx, by - ey * 3 + ny); c.lineTo(bx - ex, by - ey); c.lineTo(bx - ex * 3 - nx, by - ey * 3 - ny); c.lineTo(ax + ex * 3 - nx, ay + ey * 3 - ny); c.closePath(); c.fillStyle = on.includes(k) ? col : ghost; c.fill(); }
     cx += w * 1.42; } return cx - x; }
+
+// ---------- film20: coins (instanced, inked), coin heaps that drain, coin flights, trading-card art, camera flashes ----------
+// mkCoins(parent, n, r, { col, face }) -> InstancedMesh of inked gold coins (rim + embossed ₿ face). Up to n coins drawn per frame:
+//   c.put(i, x, y, z, rx, ry, rz, s)  place coin i (group-local), c.done(count) uploads the first `count`. Rims/ink follow by themselves.
+//   coinHeap(i, R, H, seed) -> [x, y, z, rx, ry, rz]: coin i of a round heap (cone, radius R, height H): fill a heap by placing 0..k.
+//   coinFly(u, A, B, h) -> [x, y, z]: point at u (0..1) on an arc from A to B with apex h above the higher end (gravity-like). All pure functions of time.
+const COINFACE = {};
+function coinFaceTex(col = '#f2c230', sym = '₿') { const k = col + sym; if (COINFACE[k]) return COINFACE[k]; const T = canvasTex(256, 256), c = T.x; c.fillStyle = col; c.fillRect(0, 0, 256, 256);
+  const g = c.createRadialGradient(100, 90, 10, 128, 128, 140); g.addColorStop(0, 'rgba(255,255,230,0.55)'); g.addColorStop(1, 'rgba(120,60,0,0.25)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256);
+  c.strokeStyle = 'rgba(110,60,0,0.85)'; c.lineWidth = 12; c.beginPath(); c.arc(128, 128, 104, 0, 7); c.stroke(); c.lineWidth = 4; c.beginPath(); c.arc(128, 128, 88, 0, 7); c.stroke();
+  c.font = '700 150px Space Grotesk, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(110,55,0,0.9)'; c.fillText(sym, 134, 140); c.fillStyle = '#fff2b0'; c.fillText(sym, 128, 134); T.t.needsUpdate = true; return COINFACE[k] = T; }
+function mkCoins(parent, n, r = 0.05, o = {}) { const gq = new THREE.CylinderGeometry(r, r, r * 0.22, 28, 1), face = toon(0xffffff, { map: coinFaceTex(o.face ?? '#f2c230', o.sym ?? '₿').t }), side = toon(o.col ?? 0xd99a1e);
+  const m = new THREE.InstancedMesh(gq, [side, face, face], n), ink = new THREE.InstancedMesh(gq, INK, n); ink.userData.noShadow = true; m.frustumCulled = ink.frustumCulled = false; const g = new THREE.Group(); g.add(m, ink); parent.add(g);
+  const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), Eu = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3(); m.count = ink.count = 0;
+  g.put = (i, x, y, z, rx = 0, ry = 0, rz = 0, s = 1) => { Q.setFromEuler(Eu.set(rx, ry, rz)); M4.compose(P3.set(x, y, z), Q, S3.set(s, s, s)); m.setMatrixAt(i, M4); M4.compose(P3, Q, S3.set(s * 1.12, s * 1.5, s * 1.12)); ink.setMatrixAt(i, M4); };
+  g.done = k => { m.count = ink.count = Math.min(n, Math.max(0, k)); m.instanceMatrix.needsUpdate = ink.instanceMatrix.needsUpdate = true; }; g.mesh = m; g.r = r; g.n = n; return g; }
+function coinHeap(i, R, H, seed = 1) { const u = rnd(i * 1.7 + seed), a = rnd(i * 3.1 + seed * 5) * 6.2832, rr2 = R * Math.sqrt(u), y = H * Math.max(0, 1 - rr2 / R) ** 1.25 * (0.6 + 0.4 * rnd(i + seed * 9)) + 0.01;
+  return [Math.cos(a) * rr2, y, Math.sin(a) * rr2, (rnd(i + 11) - 0.5) * 1.1, rnd(i + 13) * 6.28, (rnd(i + 17) - 0.5) * 1.1]; }
+const coinFly = (u, A, B, h = 0.6) => { const top = Math.max(A[1], B[1]) + h, k = clamp(u); const y = k < 0.5 ? lerp(A[1], top, Math.sin(k * Math.PI)) : lerp(B[1], top, Math.sin(k * Math.PI)); return [lerp(A[0], B[0], k), y, lerp(A[2], B[2], k)]; };
+// tradingCardTex(i): an invented fantasy trading card (frame colour, cost gems, painted creature, name bar, rules box) — no real card art or logos
+function tradingCardTex(i) { const T = canvasTex(256, 356), c = T.x, H6 = ['#c8452a', '#2a6ad8', '#2aa05a', '#e8c048', '#6a3a9a', '#3a3a44'], fr = H6[i % 6], NM = ['EMBER WYRM', 'TIDE ORACLE', 'MOSS GIANT', 'SUN KNIGHT', 'VOID MOTH', 'IRON GOLEM', 'STORM FOX', 'GLASS OWL'];
+  c.fillStyle = '#15151a'; rr(c, 0, 0, 256, 356, 18); c.fill(); c.fillStyle = fr; rr(c, 10, 10, 236, 336, 12); c.fill(); c.fillStyle = 'rgba(255,255,255,0.85)'; rr(c, 20, 20, 216, 34, 6); c.fill();
+  c.font = '700 19px Space Grotesk, sans-serif'; c.fillStyle = '#15151a'; c.textBaseline = 'middle'; c.fillText(NM[i % NM.length], 28, 38); for (let k = 0; k < 1 + i % 3; k++) { c.fillStyle = H6[(i + k + 2) % 6]; c.beginPath(); c.arc(222 - k * 20, 37, 8, 0, 7); c.fill(); c.strokeStyle = '#15151a'; c.lineWidth = 2; c.stroke(); }
+  const sk = c.createLinearGradient(0, 60, 0, 200); sk.addColorStop(0, H6[(i + 1) % 6]); sk.addColorStop(1, '#f4e8c8'); c.fillStyle = sk; c.fillRect(20, 62, 216, 140); c.fillStyle = 'rgba(20,10,30,0.75)'; c.beginPath(); c.ellipse(128, 150 + 8 * rnd(i), 46 + 20 * rnd(i + 1), 34, 0, 0, 7); c.fill();
+  c.beginPath(); c.ellipse(128 + 30 * (rnd(i + 2) - 0.5), 110, 22, 20, 0, 0, 7); c.fill(); c.fillStyle = '#ffd84a'; c.beginPath(); c.arc(122 + 30 * (rnd(i + 2) - 0.5), 106, 4, 0, 7); c.fill(); c.strokeStyle = '#15151a'; c.lineWidth = 3; c.strokeRect(20, 62, 216, 140);
+  c.fillStyle = 'rgba(255,255,255,0.88)'; rr(c, 20, 212, 216, 118, 6); c.fill(); c.fillStyle = 'rgba(20,20,30,0.45)'; for (let k = 0; k < 5; k++) c.fillRect(30, 230 + k * 18, 150 + 40 * rnd(i * 5 + k), 7); T.t.needsUpdate = true; return T; }
+// flashes(parent, n): camera flash bursts (additive star sprites + a white point light). g.upd(t, rate, seed) fires them at pseudo-random moments as a pure function of t; returns 0..1 = how much is flashing (drive a screen-white pulse)
+function mkFlashes(parent, pts) { const g = new THREE.Group(); parent.add(g); const T = canvasTex(128, 128), c = T.x, gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.15, 'rgba(230,240,255,0.9)'); gr.addColorStop(1, 'rgba(200,220,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); c.fillStyle = 'rgba(255,255,255,0.8)'; c.fillRect(0, 62, 128, 4); c.fillRect(62, 0, 4, 128); T.t.needsUpdate = true;
+  const L = new THREE.PointLight(0xe8f0ff, 0, 14, 1.4); g.add(L); const S2 = pts.map(p => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); s.position.set(...p); g.add(s); return s; });
+  g.upd = (t, rate = 3, seed = 1) => { let tot = 0, best = -1, bv = 0; S2.forEach((s, i) => { const per = 1 / rate * (0.7 + rnd(i + seed) * 0.9), ph = ((t + rnd(i * 7 + seed) * 5) % per) / per, v = ph < 0.09 ? Math.exp(-ph / 0.09 * 3) * (rnd(Math.floor((t + rnd(i * 7 + seed) * 5) / per) + i) > 0.35 ? 1 : 0) : 0; s.material.opacity = v; s.scale.setScalar(0.25 + 0.9 * v); s.visible = v > 0.01; tot += v; if (v > bv) { bv = v; best = i; } });
+    if (best >= 0) { L.position.copy(S2[best].position); } L.intensity = 40 * bv; return Math.min(1, tot); }; return g; }
