@@ -1,0 +1,35 @@
+{
+ "slug": "futurefeed-reel24",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "<lime>$1,000</lime> saved<br>by June.",
+   "sub": "AI made the plan in seconds.",
+   "say": "A thousand dollars saved by June. AI made the plan in seconds.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "CHATGPT OR GEMINI (FREE)",
+   "text": "I take home $1,200 a month. Here's what I spend. Plan how I save $1,000 by June.",
+   "say": "Tell ChatGPT or Gemini, free, what you earn and spend, and ask this.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT YOU GET",
+   "msgs": [
+    ["ai", "Save <lime>$167 a month</lime>"],
+    ["ai", "Takeout −$60 · Rides −$40 · Shopping −$67"]
+   ],
+   "footer": "Auto-move it on <lime>payday.</lime>",
+   "say": "It shows exactly where to cut. Then set an automatic transfer for payday.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Saving for what?<br><lime>One word.</lime>",
+   "say": "What are you saving for in 2027? One word."
+  }
+ ]
+}
