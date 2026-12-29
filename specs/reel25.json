@@ -1,0 +1,45 @@
+{
+ "slug": "futurefeed-reel25",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "“Made coffee.”<br><lime>“Served 150+<br>a day.”</lime>",
+   "sub": "Same job. Way better CV.",
+   "say": "Made coffee? No. Served a hundred fifty customers a day. Same job, way better CV.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "CHATGPT OR GEMINI (FREE)",
+   "text": "This was my part-time job. Turn it into 3 CV lines with numbers. Ask me for the real numbers first.",
+   "say": "Paste your part-time job into ChatGPT or Gemini, free, and ask this.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT YOU GET",
+   "msgs": [
+    [
+     "ai",
+     "How many customers a day?"
+    ],
+    [
+     "me",
+     "About 150"
+    ],
+    [
+     "ai",
+     "<lime>“Served 150+ customers a day in a busy café”</lime>"
+    ]
+   ],
+   "footer": "Real numbers only. <lime>Never invent.</lime>",
+   "say": "It asks for your real numbers. Never invent any. Every first job counts.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Your first job?<br><lime>One word.</lime>",
+   "say": "What was your first job? One word."
+  }
+ ]
+}
