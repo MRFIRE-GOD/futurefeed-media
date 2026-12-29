@@ -379,3 +379,23 @@ Story structures
 3. "Wait for it" payoff in the last 10 s: the leftover coins grow from $470M-era value to about $9 billion by the 2024 payback, then the personal question ("Would you leave your money on an exchange?") and a loop back to the snowy cover frame.
 
 Used in film20 (Mt. Gox, 2007–2024).
+
+## 2026-12-29 (research for film21)
+Sources: mean.ceo "YouTube Shorts trends December 2026" (quiz/comparison formats top the worldwide Shorts chart around 23 Dec; hook in the first second as a problem, tension or surprising claim; answer held to the last second; 50–60 s suits stories; >61 % of organic views come from the Shorts feed (Metricool 2026)), vidIQ "Viral hooks for YouTube Shorts 2026" (curiosity "have you heard about…", controversy, comparison "X vs Y", revelation hooks; show the payoff, not the setup, in the opening frame; top Shorts keep ~70–90 % of viewers), Social Media Examiner "Shorts hooks and curiosity loops" (open a loop and close it late; front-load the most unexpected element; text hook on screen that adds subtext to the voice; pair two unexpected elements; skip the tacked-on subscribe CTA, end on the twist), earlier notes (statement titles beat question titles; number-led titles 1.19×).
+
+Hook patterns
+1. Ticking-clock + tiny villain: "Ten seconds to the year 2000. And the whole world is afraid of two little zeros." — a live countdown on screen from frame 0 (the timer itself is the retention device) and a absurdly small cause for a huge fear.
+2. Versus framing on the cover text ("$300 BILLION VS. 00") — the comparison format that tops the December chart, as a text hook that adds subtext the voice doesn't say yet.
+3. Seasonal timing: posted two days before New Year's Eve, the story happens on New Year's Eve — the feed is full of countdowns, so the hook rides the moment.
+
+Title patterns
+1. Number-led versus/contrast: "The world spent $300 billion to fight two zeros" (number first, huge vs tiny, ~45 characters + #Shorts).
+2. No jargon in the title ("Y2K", "millennium bug" stay in the description/tags) — the curiosity is "which two zeros?".
+3. Statement, never a question; the debate question lives in the voice + last card.
+
+Story structures
+1. Countdown cold open → rewind to the cause (1960s) → stakes → the ignored warning (underdog) → panic + money → the climax at midnight (near-silence, then fireworks) → the funny real glitches as a release → the hoax debate → a forward twist ("the next one is already coming: 2038") → a two-way one-word question (Hoax or saved it?).
+2. A comparison/quiz ending instead of yes/no: two answer cards (HOAX vs SAVED IT) so the comment is one word and people argue.
+3. Loop: the last shot returns to the countdown tower of the first frame (10… again).
+
+Used in film21 (Y2K, 1960s → 1 Jan 2000 → 2038).

@@ -193,13 +193,23 @@ def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
                 if first: [note(89, R + p, t0, L4, 44, 40) for p in tri]
                 mel = [12, 15, 19, 17, 15, 12, 10, 7][(q // 2) % 8] if qual == 'm' else [12, 16, 19, 17, 16, 12, 11, 7][(q // 2) % 8]
                 if q % 2 == 0: note(10, R + 12 + mel, t0, beat * 0.9, 64, 92); note(10, R + mel, t0 + beat * 0.5, beat * 0.4, 40, 30)
+            if m == 'bigbeat':                                   # film21: late-90s big beat (a syncopated breakbeat with ghost snares, an acid-style synth bass that jumps octaves, off-beat brass/saw stabs, a scratchy vinyl hiss feel from shaker 16ths)
+                bq = q % 4; brk = [(0, 36, 104), (0.75, 36, 70), (1.0, 38, 98), (1.75, 38, 34), (2.5, 36, 92), (3.0, 38, 100), (3.5, 38, 40), (3.75, 36, 60)]
+                for off, dr, v in brk:
+                    if int(off) == bq and (off - bq) * beat < left: drum(dr, t0 + (off - bq) * beat, v)
+                for h in range(4):
+                    if h * beat / 4 < left: drum(42 if h % 2 == 0 else 69, t0 + h * beat / 4, 34 + 14 * (h == 2)); 
+                    if h * beat / 4 < left: note(87, R - 24 + [0, 12, 0, 7, 0, 12, 10, 12][(q * 4 + h) % 8] + (3 if qual == 'm' and (q * 4 + h) % 16 == 13 else 0), t0 + h * beat / 4, beat * 0.2, 70 + 20 * (h == 0), 64)
+                if left > beat / 2 and bq in (1, 3): note(62, R + 12 + tri[1], t0 + beat / 2, beat * 0.22, 76, 80); note(62, R + 12 + 7, t0 + beat / 2, beat * 0.22, 70, 80)
+                if first: [note(81, R + p, t0, beat * 0.3, 56, 40) for p in tri]; note(50, R + 12, t0, L4, 34, 70)
+                if bq == 3 and (q // 4) % 2 == 1: drum(49, t0 + beat * 0.5, 50)
             if m == 'question':
                 if first: [note(0, R - 12 + p, t0, L4, 46, 58) for p in (0, 7)]; note(48, R + 7, t0, L4, 30, 50)
                 note(0, R + 12 + [7, 3, 2, 0][q % 4], t0, beat * 1.6, 52, 66)
-        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid', 'descent', 'trap'):      # the film's own theme, on a different lead in each mood
-            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50), 'descent': (56, 0, 50), 'trap': (81, 12, 42)}[m]
+        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat'):      # the film's own theme, on a different lead in each mood
+            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50), 'descent': (56, 0, 50), 'trap': (81, 12, 42), 'bigbeat': (80, 12, 44)}[m]
             for off, p, d in THEME:
-                if m in ('calm', 'hook', 'festive', 'heist', 'grid', 'descent', 'trap') and off < 4: continue
+                if m in ('calm', 'hook', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat') and off < 4: continue
                 if off * beat < b - a - 0.1: note(lead, root + p + oc, a + off * beat, d * beat * 0.95, v, 70)
         if m2 in ('big', 'hook', 'warm') and b - a > 1.6: [drum(41 + 2 * (i % 3), b - (4 - i) * beat / 4, 40 + i * 14) for i in range(4)]
     td = tempfile.mkdtemp(); y = np.zeros((N, 2), np.float32)                      # MIDI has 15 melodic channels, so instruments are rendered in groups (drums go with the first)
@@ -285,3 +295,26 @@ def flash(t0, vol=0.08):                 # film20: a press camera flash (capacit
     x = _x(0.35); add(t0 - 0.35, np.sin(2 * np.pi * np.cumsum(3000 + 6000 * x / 0.35) / SR) * (x / 0.35) ** 2 * 0.15, vol * 0.4); shutter(t0, vol); pop(t0 + 0.01, vol * 0.5, 1800)
 def cabin(a, b, vol=0.04):               # film20: inside a jet at night (low engine roar + air hiss)
     rumble(a, b, vol, 160); L = int((b - a) * SR); add(a, bp(_ns(L, True), 400, 2400) * np.minimum(1, np.minimum(np.arange(L), L - np.arange(L)) / (0.3 * SR))[:, None] * 0.5, vol * 0.5)
+
+# ---- film21: fireworks (same plan as fwPlan in common.js), split-flap clatter, dial-up modem, VHS tape, dot-matrix printer ----
+def _rnd(i): x = np.sin(i * 127.1 + 3.7) * 43758.5453; return x - np.floor(x)
+def fwplan(a, b, rate, seed=1):
+    out = []; i = 0
+    while a + i / rate < b:
+        t = a + (i + 0.6 * _rnd(i * 3.1 + seed)) / rate; R = lambda k: _rnd(i * 7.7 + seed * 3.3 + k); out.append((t, t + 0.7 + 0.2 * R(1), R(2) * 2 - 1)); i += 1
+    return out
+def firework(t0, tb, vol=0.08, pan=0.0, far=1.0):   # launch whistle (rising, thin) + burst crack + crackling glitter tail; far > 1 = more distant (darker, later reverb)
+    d = max(0.2, tb - t0); x = _x(d); f = 900 + 1700 * (x / d) ** 1.4; add(t0, (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.25 + hp(_ns(len(x)), 3000) * 0.3) * np.minimum(1, x / 0.05) * 0.5, vol * 0.35 / far, pan, wet=0.3)
+    L = int(0.5 * SR); add(tb, lp(_ns(L), 2400 / far) * np.exp(-np.arange(L) / (SR * 0.06)) * 2.2, vol / far, pan, wet=0.55); boom(tb, vol * 0.5 / far, 55, 1.2)
+    for k in range(18): add(tb + 0.25 + _rnd(k + t0) * 1.6, hp(_ns(500), 2500) * np.exp(-np.arange(500) / 80), vol * 0.25 / far * (1 - k / 22), pan + (_rnd(k * 3 + t0) - 0.5) * 0.6, wet=0.4)
+def flapclack(t0, n=8, vol=0.06, d=0.35):   # a split-flap board changing: a burst of small plastic flaps
+    for k in range(n): click(t0 + d * _rnd(k + t0 * 3) * (k / n) ** 0.7, vol * (0.6 + 0.4 * _rnd(k * 5 + t0)), (_rnd(k * 2 + t0) - 0.5) * 0.8)
+def modem(t0, d=2.0, vol=0.04):   # 1990s dial-up handshake: dial tones, answer tone, then the hissing warble
+    x = _x(d); y = np.zeros(len(x), np.float32); q = len(x)
+    a1 = int(0.18 * q); y[:a1] = np.sin(2 * np.pi * 1209 * x[:a1]) + np.sin(2 * np.pi * 697 * x[:a1]); a2 = int(0.4 * q); y[a1:a2] = np.sin(2 * np.pi * 2100 * x[a1:a2]) * (np.sin(2 * np.pi * 7 * x[a1:a2]) > -0.5)
+    y[a2:] = bp(_ns(q - a2), 900, 3200) * 2 * (1 + np.sin(2 * np.pi * 37 * x[a2:])) + np.sin(2 * np.pi * (1650 + 400 * np.sign(np.sin(2 * np.pi * 9 * x[a2:]))) * x[a2:]) * 0.4
+    add(t0, y * 0.35, vol, wet=0.12)
+def vhs(t0, vol=0.08):   # a VHS tape pushed into a slot: plastic clunk, a motor whirr spinning up
+    thud(t0, vol * 1.4, 3000, 1200); click(t0 + 0.05, vol); x = _x(0.9); f = 70 + 90 * np.minimum(1, x / 0.4); add(t0 + 0.12, lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 900) * np.minimum(1, x / 0.1) * np.exp(-x * 1.5) * 0.4, vol * 0.6)
+def printer(a, b, vol=0.05):   # dot-matrix receipt printer: buzzing lines with short pauses
+    L = int((b - a) * SR); x = np.arange(L) / SR; g = (np.sin(2 * np.pi * 3.2 * x) > -0.35).astype(np.float32); add(a, bp(_ns(L), 1200, 5000) * (0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 220 * x))) * g, vol)

@@ -454,3 +454,49 @@ function mkFlashes(parent, pts) { const g = new THREE.Group(); parent.add(g); co
   const L = new THREE.PointLight(0xe8f0ff, 0, 14, 1.4); g.add(L); const S2 = pts.map(p => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); s.position.set(...p); g.add(s); return s; });
   g.upd = (t, rate = 3, seed = 1) => { let tot = 0, best = -1, bv = 0; S2.forEach((s, i) => { const per = 1 / rate * (0.7 + rnd(i + seed) * 0.9), ph = ((t + rnd(i * 7 + seed) * 5) % per) / per, v = ph < 0.09 ? Math.exp(-ph / 0.09 * 3) * (rnd(Math.floor((t + rnd(i * 7 + seed) * 5) / per) + i) > 0.35 ? 1 : 0) : 0; s.material.opacity = v; s.scale.setScalar(0.25 + 0.9 * v); s.visible = v > 0.01; tot += v; if (v > bv) { bv = v; best = i; } });
     if (best >= 0) { L.position.copy(S2[best].position); } L.intensity = 40 * bv; return Math.min(1, tot); }; return g; }
+
+// ---------- fireworks, split-flap boards (added in film21) ----------
+// fwPlan(a, b, rate, seed, box): a deterministic list of shells between times a and b (rate per second). Each shell: { t (launch), tb (burst), x, y, z, col, n, r }.
+// The same plan exists in engine/sound.py (fwplan) so launch whistles and bursts land on the picture.
+const FWCOLS = [0xffd24a, 0xff4a7a, 0x4ae8ff, 0xC6FF3D, 0xffffff, 0xb07aff, 0xff8a3a];
+function fwPlan(a, b, rate, seed = 1, bx = [-12, 12, 14, 24, -30, -18]) { const out = []; for (let i = 0; a + i / rate < b; i++) { const t = a + (i + 0.6 * rnd(i * 3.1 + seed)) / rate, R = k => rnd(i * 7.7 + seed * 3.3 + k);
+    out.push({ t, tb: t + 0.7 + 0.2 * R(1), x: lerp(bx[0], bx[1], R(2)), y: lerp(bx[2], bx[3], R(3)), z: lerp(bx[4], bx[5], R(4)), col: FWCOLS[Math.floor(R(5) * FWCOLS.length)], n: 70 + Math.floor(R(6) * 50), r: 4 + 3 * R(7), ring: R(8) < 0.3 }); } return out; }
+// mkFireworks(parent, cap): one additive point cloud. .upd(t, plan, scale) draws rockets (rising sparks) and bursts (stars with gravity, drag, glitter and 3-step trails).
+// Pure function of t (frames render in any order). Returns { flash: 0..1 brightness of the newest burst, pos, col } for a light / white pulse.
+function mkFireworks(parent, cap = 9000) { const pos = new Float32Array(cap * 3), col = new Float32Array(cap * 3), gq = new THREE.BufferGeometry(); gq.setAttribute('position', new THREE.BufferAttribute(pos, 3)); gq.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const T = canvasTex(64, 64), c = T.x, gr = c.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); T.t.needsUpdate = true;
+  const m = new THREE.Points(gq, new THREE.PointsMaterial({ size: 0.5, map: T.t, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, sizeAttenuation: true })); m.frustumCulled = false; m.userData.noShadow = true; parent.add(m);
+  const L = new THREE.PointLight(0xffffff, 0, 80, 1.2); parent.add(L); const cc = new THREE.Color(); m.light = L;
+  m.upd = (t, plan, sc = 1) => { let k = 0, best = { flash: 0, pos: null, col: 0xffffff }; const put = (x, y, z, r, g, b) => { if (k >= cap) return; pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z; col[k * 3] = r; col[k * 3 + 1] = g; col[k * 3 + 2] = b; k++; };
+    for (const s of plan) { const a = t - s.t; if (a < 0 || a > (s.tb - s.t) + 3.2) continue; cc.set(s.col);
+      if (t < s.tb) { const u = a / (s.tb - s.t), y = s.y * (1 - (1 - u) ** 2); for (let j = 0; j < 6; j++) { const yj = Math.max(0, y - j * 0.35), f = (1 - j / 6) * 1.6; put(s.x + 0.05 * Math.sin(a * 40 + j), yj, s.z, 1.6 * f, 1.3 * f, 0.8 * f); } continue; }
+      const b = t - s.tb, fade = Math.max(0, 1 - b / 2.6) ** 1.6, fl = Math.exp(-b * 5); if (fl * 1.2 > best.flash) best = { flash: Math.min(1, fl * 1.2), pos: [s.x, s.y, s.z], col: s.col };
+      for (let i = 0; i < s.n; i++) { const R = q => rnd(i * 13.1 + s.t * 7.3 + q), th = R(1) * 6.283, ph = s.ring ? Math.PI / 2 + (R(2) - 0.5) * 0.15 : Math.acos(2 * R(2) - 1), v = s.r * (0.75 + 0.25 * R(3)) * sc, dx = Math.sin(ph) * Math.cos(th), dy = Math.cos(ph), dz = Math.sin(ph) * Math.sin(th);
+        const tw = R(4) < 0.35 ? (Math.sin(t * 40 + i) > 0 ? 1.4 : 0.3) : 1;
+        for (let j = 0; j < 3; j++) { const bj = Math.max(0, b - j * 0.06), d = (1 - Math.exp(-bj * 1.6)) / 1.6 * v, gy = -0.5 * 3.2 * bj * bj * sc, w = fade * (1 - j * 0.33) * tw * (j ? 0.7 : 1.5) * (1 + 2.5 * fl);
+          put(s.x + dx * d, s.y + dy * d + gy, s.z + dz * d, cc.r * w + 0.4 * fl, cc.g * w + 0.4 * fl, cc.b * w + 0.4 * fl); } } }
+    for (let i = k; i < cap; i++) { pos[i * 3 + 1] = -999; } gq.attributes.position.needsUpdate = gq.attributes.color.needsUpdate = true; gq.setDrawRange(0, Math.max(1, k)); m.material.size = 0.85 * sc;
+    if (best.pos) { L.position.set(...best.pos); L.color.set(best.col); L.intensity = 220 * best.flash * sc; } else L.intensity = 0; return best; };
+  return m; }
+// split-flap (airport/train) board. flapDraw paints one board onto a 2D canvas: cur/prev strings, k = flip progress 0..1 (top half of the old card falls over the new one).
+// mkFlap(parent, w, h, n, o) -> board mesh; .show(cur, prev, k, col) redraws only when the quantized state changes. Use per-cell delays for a cascade: pass k as a function (i) => 0..1.
+function flapDraw(c, W, H, n, cur, prev, kf, o = {}) { const pad = W * 0.03, gap = W * 0.012, cw = (W - 2 * pad - gap * (n - 1)) / n, ch = H - 2 * pad, fg = o.fg ?? '#f5f5f7';
+  c.fillStyle = o.bg ?? '#101014'; c.fillRect(0, 0, W, H);
+  for (let i = 0; i < n; i++) { const x = pad + i * (cw + gap), y = pad, a = (cur[i] ?? ' '), b = (prev[i] ?? ' '), k = typeof kf === 'function' ? clamp(kf(i)) : clamp(kf), col = (o.cols && o.cols[i]) || fg;
+    const card = (ch_, part, sy = 1) => { c.save(); const top = part === 'top'; c.beginPath(); if (top) c.rect(x, y + ch / 2 - ch / 2 * sy, cw, ch / 2 * sy); else c.rect(x, y + ch / 2, cw, ch / 2 * sy); c.clip();
+      c.fillStyle = top ? '#24242c' : '#1c1c22'; rr(c, x, y, cw, ch, cw * 0.08); c.fill(); c.translate(x + cw / 2, y + ch / 2); c.scale(1, sy); c.font = `700 ${ch * 0.82}px Space Grotesk, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(ch_, 0, ch * 0.04 / sy * (top ? 1 : 1)); c.restore(); };
+    if (k >= 1 || a === b) { card(a, 'top'); card(a, 'bottom'); }
+    else if (k < 0.5) { card(a, 'top'); card(b, 'bottom'); card(b, 'top', 1 - k * 2); c.fillStyle = `rgba(0,0,0,${0.5 * k * 2})`; c.fillRect(x, y + ch / 2, cw, ch / 2); }
+    else { card(a, 'top'); card(b, 'bottom'); card(a, 'bottom', (k - 0.5) * 2); }
+    c.fillStyle = '#050507'; c.fillRect(x, y + ch / 2 - ch * 0.012, cw, ch * 0.024); c.fillStyle = '#3a3a44'; c.fillRect(x - gap * 0.3, y + ch / 2 - ch * 0.03, gap * 0.6, ch * 0.06); c.fillRect(x + cw - gap * 0.3, y + ch / 2 - ch * 0.03, gap * 0.6, ch * 0.06); } }
+function mkFlap(parent, w, h, n, o = {}) { const W = o.W ?? 1024, H = Math.round(W * h / w), T = canvasTex(W, H); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: T.t, toneMapped: false })); m.material.color.setScalar(o.bright ?? 1.15); parent.add(m); m.k = '';
+  m.show = (cur, prev, kf, o2 = {}) => { const ks = typeof kf === 'function' ? [...Array(n).keys()].map(i => Math.round(clamp(kf(i)) * 16)).join() : Math.round(clamp(kf) * 16); const key = cur + '|' + prev + '|' + ks + JSON.stringify(o2.cols ?? ''); if (key === m.k) return m; m.k = key;
+    flapDraw(T.x, W, H, n, cur, prev, typeof kf === 'function' ? i => Math.round(clamp(kf(i)) * 16) / 16 : Math.round(clamp(kf) * 16) / 16, { ...o, ...o2 }); T.t.needsUpdate = true; return m; };
+  return m; }
+// mkConfetti(parent, n, box[x0,y0,z0,x1,y1,z1], cols, size): instanced paper pieces that flutter down. .upd(t, t0, amount 0..1): pieces start falling at t0 (pure function of t).
+// Use for party confetti, falling bank notes (green cols, bigger size), paper storms.
+function mkConfetti(parent, n = 300, b3 = [-4, 0, -4, 4, 6, 4], cols = [0xffd24a, 0xff4a7a, 0x4ae8ff, 0xC6FF3D, 0xffffff], size = [0.06, 0.035]) { const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(size[0], size[1]), toon(0xffffff, { side: THREE.DoubleSide }), n); m.userData.noShadow = true; m.frustumCulled = false; parent.add(m);
+  const cc = new THREE.Color(); for (let i = 0; i < n; i++) m.setColorAt(i, cc.set(cols[i % cols.length])); const o = new THREE.Object3D();
+  m.upd = (t, t0 = 0, amt = 1) => { const H = b3[4] - b3[1]; let k = 0; for (let i = 0; i < n; i++) { if (rnd(i + 0.4) > amt) continue; const a = t - t0 - rnd(i + 2) * 1.2; if (a < 0) continue; const sp = 0.55 + rnd(i + 3) * 0.5, y = b3[4] - a * sp; if (y < b3[1]) { o.position.set(lerp(b3[0], b3[3], rnd(i + 5)), b3[1] + 0.005, lerp(b3[2], b3[5], rnd(i + 6))); o.rotation.set(-Math.PI / 2, 0, rnd(i) * 6); } else {
+      const fl = a * (2 + rnd(i + 7) * 3); o.position.set(lerp(b3[0], b3[3], rnd(i + 5)) + 0.25 * Math.sin(fl + i), y, lerp(b3[2], b3[5], rnd(i + 6)) + 0.2 * Math.cos(fl * 0.8 + i)); o.rotation.set(fl * 1.3 + i, fl * 0.7, fl * 0.4 + i * 2); }
+    o.scale.setScalar(1); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k, cc.set(cols[i % cols.length])); k++; } m.count = k; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }; m.count = 0; return m; }

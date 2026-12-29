@@ -1,0 +1,266 @@
+[
+ [
+  [
+   [
+    "hookClock",
+    0.45
+   ],
+   [
+    "hookCrowd",
+    0.55
+   ]
+  ],
+  "Ten seconds to the year 2000. And the whole world is afraid of two little zeros.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "sixties",
+    0.5
+   ],
+   [
+    "tape",
+    0.5
+   ]
+  ],
+  "In the 1960s, computer memory costs a fortune.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "cards",
+    0.5
+   ],
+   [
+    "cardClose",
+    0.5
+   ]
+  ],
+  "So programmers save space. Years get two digits. Not 1969. Just 69.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "smart",
+    0.28
+   ],
+   [
+    "flip",
+    0.4
+   ],
+   [
+    "reader",
+    0.32
+   ]
+  ],
+  "Smart. Until 99 becomes zero zero, and the computer reads it as 1900.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "banks",
+    0.5
+   ],
+   [
+    "grid",
+    0.5
+   ]
+  ],
+  "Banks, power grids, planes. They all run on dates.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "warn",
+    0.55
+   ],
+   [
+    "ignored",
+    0.45
+   ]
+  ],
+  "In 1971, one programmer warns about it. Almost nobody listens.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "panic",
+    0.48
+   ],
+   [
+    "coders",
+    0.52
+   ]
+  ],
+  "Then, in the late nineties: panic. Armies of programmers check old code, line by line.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "money",
+    1.0
+   ]
+  ],
+  "The world spends over three hundred billion dollars.",
+  {
+   "rate": "+12%"
+  }
+ ],
+ [
+  [
+   [
+    "mid1",
+    0.36
+   ],
+   [
+    "mid2",
+    0.3
+   ],
+   [
+    "mid3",
+    0.34
+   ]
+  ],
+  "Midnight hits a tiny Pacific island first. Then New Zealand. Asia. Europe. America.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "lightsOn",
+    1.0
+   ]
+  ],
+  "And the lights stay on.",
+  {
+   "rate": "+4%"
+  }
+ ],
+ [
+  [
+   [
+    "spy",
+    0.5
+   ],
+   [
+    "spyFix",
+    0.5
+   ]
+  ],
+  "Well, almost. A spy satellite station goes blind, crashed by its own Y2K fix.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "video",
+    0.45
+   ],
+   [
+    "receipt",
+    0.55
+   ]
+  ],
+  "A video store bills a man ninety-one thousand dollars. His tape is a hundred years late.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "hoax",
+    0.5
+   ],
+   [
+    "fixed",
+    0.5
+   ]
+  ],
+  "People call it a hoax. But nothing big broke, because programmers fixed it in time.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "twist",
+    0.45
+   ],
+   [
+    "date2038",
+    0.55
+   ]
+  ],
+  "And the next one is already coming: January 19th, 2038.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "count",
+    0.36
+   ],
+   [
+    "tick",
+    0.28
+   ],
+   [
+    "wrap",
+    0.36
+   ]
+  ],
+  "Older computers count seconds since 1970. At 3:14 a.m., the counter runs out, and they jump back to 1901.",
+  {
+   "rate": "+16%"
+  }
+ ],
+ [
+  [
+   [
+    "youQ",
+    0.5
+   ],
+   [
+    "youQ2",
+    0.47
+   ],
+   [
+    "endLoop",
+    0.03
+   ]
+  ],
+  "Y2K: a hoax, or did they save the world? One word.",
+  {
+   "rate": "+10%"
+  }
+ ]
+]
