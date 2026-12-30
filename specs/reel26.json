@@ -1,0 +1,36 @@
+{
+ "slug": "futurefeed-reel26",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "“Tell me<br>about<br>yourself.”",
+   "sub": "<lime>Nailed it in 30 seconds.</lime>",
+   "say": "Tell me about yourself. Here's how to nail it in thirty seconds.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "CHATGPT OR GEMINI (FREE)",
+   "text": "Here's my CV and the job ad. Write my 30-second answer to “Tell me about yourself”: now, before, why this job.",
+   "say": "Paste your CV and the job ad into ChatGPT or Gemini, free, and ask this.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT YOU GET",
+   "msgs": [
+    ["ai", "<lime>Now:</lime> marketing student, I run my club's Instagram."],
+    ["ai", "<lime>Before:</lime> 2 years in a busy café."],
+    ["ai", "<lime>Why you:</lime> I want to grow real brands."]
+   ],
+   "footer": "Say it out loud <lime>3 times.</lime>",
+   "say": "Now, before, why this job. Only real stuff. Then say it out loud three times.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Which job?<br><lime>One word.</lime>",
+   "say": "Got an interview? Which job? One word."
+  }
+ ]
+}
