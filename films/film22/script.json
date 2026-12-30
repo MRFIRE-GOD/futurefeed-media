@@ -1,0 +1,302 @@
+[
+ [
+  [
+   [
+    "hookKey",
+    0.55
+   ],
+   [
+    "hookTimer",
+    0.45
+   ]
+  ],
+  "Half a second. That's all that stopped a hacker from getting a secret key to millions of computers.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "march",
+    0.5
+   ],
+   [
+    "bench",
+    0.5
+   ]
+  ],
+  "March 2024. Andres, a Microsoft engineer, is running speed tests.",
+  {
+   "rate": "+11%"
+  }
+ ],
+ [
+  [
+   [
+    "login",
+    0.5
+   ],
+   [
+    "lean",
+    0.5
+   ]
+  ],
+  "Logging in suddenly takes half a second too long.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "shrug",
+    0.45
+   ],
+   [
+    "dig",
+    0.55
+   ]
+  ],
+  "Anyone else would ignore it. He starts digging.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "tower",
+    0.38
+   ],
+   [
+    "brick",
+    0.3
+   ],
+   [
+    "servers",
+    0.32
+   ]
+  ],
+  "The trail leads to X Z, a tiny free tool inside Linux, on servers everywhere.",
+  {
+   "rate": "+11%"
+  }
+ ],
+ [
+  [
+   [
+    "backdoor",
+    0.5
+   ],
+   [
+    "doorOpen",
+    0.5
+   ]
+  ],
+  "And someone has hidden a backdoor inside it.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "rewind",
+    0.42
+   ],
+   [
+    "alone",
+    0.58
+   ]
+  ],
+  "Rewind to 2021. X Z is run by one volunteer, as an unpaid hobby.",
+  {
+   "rate": "+11%"
+  }
+ ],
+ [
+  [
+   [
+    "knock",
+    0.36
+   ],
+   [
+    "stranger",
+    0.3
+   ],
+   [
+    "fixes",
+    0.34
+   ]
+  ],
+  "Then a helpful stranger shows up. Jia Tan. Small fixes. Hundreds of them.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "accounts",
+    0.34
+   ],
+   [
+    "push",
+    0.3
+   ],
+   [
+    "quote",
+    0.36
+   ]
+  ],
+  "Meanwhile, other accounts keep pushing: Progress will not happen until there is a new maintainer.",
+  {
+   "rate": "+11%"
+  }
+ ],
+ [
+  [
+   [
+    "handover",
+    0.55
+   ],
+   [
+    "grin",
+    0.45
+   ]
+  ],
+  "It works. Jia Tan gets the keys to the project.",
+  {
+   "rate": "+9%"
+  }
+ ],
+ [
+  [
+   [
+    "hide",
+    0.5
+   ],
+   [
+    "shelf",
+    0.5
+   ]
+  ],
+  "In 2024, Jia hides the backdoor inside test files, where nobody looks.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "lock",
+    0.5
+   ],
+   [
+    "onlyKey",
+    0.5
+   ]
+  ],
+  "A secret door. And only the attacker holds the key.",
+  {
+   "rate": "+9%"
+  }
+ ],
+ [
+  [
+   [
+    "spread",
+    0.5
+   ],
+   [
+    "nextStop",
+    0.5
+   ]
+  ],
+  "It's already in test versions of Linux. Next stop: millions of servers.",
+  {
+   "rate": "+11%"
+  }
+ ],
+ [
+  [
+   [
+    "halfsec",
+    0.42
+   ],
+   [
+    "warn",
+    0.58
+   ]
+  ],
+  "Then, that half second. On March 29, Andres warns the world.",
+  {
+   "rate": "+9%"
+  }
+ ],
+ [
+  [
+   [
+    "ripout",
+    0.55
+   ],
+   [
+    "safe",
+    0.45
+   ]
+  ],
+  "Everyone rips it out. Just in time.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "lucky",
+    1.0
+   ]
+  ],
+  "His words: We got unreasonably lucky.",
+  {
+   "rate": "+6%"
+  }
+ ],
+ [
+  [
+   [
+    "vanish",
+    0.5
+   ],
+   [
+    "empty",
+    0.5
+   ]
+  ],
+  "And Jia Tan? Vanished. Nobody knows who was really behind it.",
+  {
+   "rate": "+9%"
+  }
+ ],
+ [
+  [
+   [
+    "youQ",
+    0.5
+   ],
+   [
+    "youQ2",
+    0.47
+   ],
+   [
+    "endLoop",
+    0.03
+   ]
+  ],
+  "Would you have ignored half a second? Yes or no?",
+  {
+   "rate": "+8%"
+  }
+ ]
+]

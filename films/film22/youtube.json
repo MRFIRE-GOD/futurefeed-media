@@ -1,0 +1,22 @@
+{
+ "title": "Half a second saved millions of computers from a hacker #Shorts",
+ "description": "In 2024 a Microsoft engineer noticed his logins were half a second too slow. He dug in and found a secret backdoor in XZ, a tiny tool inside Linux on servers everywhere.\nBehind it: \"Jia Tan\", a helpful stranger who spent two years earning the keys to the project. Nobody knows who was really behind it.\n\nWould you have ignored half a second?\n\nSubscribe to @futur-efeed for true AI stories every day\n\nMade with AI tools (3D animation, AI voice). Sources: Andres Freund's oss-security post (29 Mar 2024), Russ Cox's xz timeline, Kaspersky Securelist, Bloomberg.\n\n#Shorts #cybersecurity #truestory #linux #hacker",
+ "privacy_status": "public",
+ "made_for_kids": false,
+ "category_id": "27",
+ "tags": [
+  "xz backdoor",
+  "xz utils",
+  "linux",
+  "cybersecurity",
+  "hacker",
+  "Jia Tan",
+  "backdoor",
+  "true story",
+  "tech story",
+  "open source",
+  "shorts"
+ ],
+ "video_url": "https://raw.githubusercontent.com/MRFIRE-GOD/futurefeed-media/main/film22/futurefeed-film22.mp4",
+ "account": "171564"
+}

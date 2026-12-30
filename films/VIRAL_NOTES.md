@@ -399,3 +399,23 @@ Story structures
 3. Loop: the last shot returns to the countdown tower of the first frame (10… again).
 
 Used in film21 (Y2K, 1960s → 1 Jan 2000 → 2038).
+
+## 2026-12-30 (research for film22)
+Sources: Social Media Examiner "YouTube Shorts hooks and curiosity loops" (open with the most unexpected element of the story; but/therefore chaining — every "but" opens a new loop; pair two unexpected things; end entertainment Shorts on the twist, no tacked-on CTA; the first ~1,000 test viewers decide), revid.ai "Anatomy of a viral short 2026" (348k scripts: question hooks 12 %, bold statements 7 %, stats 2 %; faceless videos 114K median vs 67K on-camera; fewer spoken words + visuals that carry the story do better; avg script ~118 words; if it works shorter, don't pad), vidIQ "Viral hooks for Shorts 2026" (show the payoff, not the setup, in the opening frame), earlier notes (number-led statement titles).
+
+Hook patterns
+1. Tiny cause vs. huge stakes in the first 3 words: "Half a second." then the stakes ("a secret key to millions of computers") — the absurd smallness is the curiosity gap.
+2. Villain-in-frame cold open: the payoff image first (a faceless figure reaching for a giant golden key over a sea of servers, a 0.5 s timer freezing it) before any setup.
+3. But/therefore chain: noticed → BUT anyone would ignore it → THEREFORE he digs → BUT someone hid a backdoor → rewind (a second loop opens: "who?").
+
+Title patterns
+1. "[Tiny number] saved [huge number] from [villain]": "Half a second saved millions of computers from a hacker #Shorts".
+2. No jargon in the title (XZ, Linux, SSH stay in the description/tags).
+3. Statement, not a question; the question lives in the last line.
+
+Story structures
+1. Cold open on the climax → the discovery (hero) → rewind (the long con, villain POV: two years of patience) → the trap almost springs → back to the hero's half second → rescue → the eerie open ending (nobody knows who) → personal yes/no question.
+2. Dramatic irony: the viewer sees the faceless figure and the fake accounts while the lonely volunteer is grateful for the "help".
+3. Loop: the last frame returns to the timer/key of the first frame.
+
+Used in film22 (XZ Utils backdoor, 2021–2024).

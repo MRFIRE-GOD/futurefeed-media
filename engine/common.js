@@ -260,7 +260,7 @@ function mkBoard(parent, w, h) { const g = new THREE.Group(); parent.add(g); box
 const AIRG = dust(scene, 46, [-2.2, -2.4, -2.2, 2.2, 2.6, 2.2]);
 const AIR = (t, L, on = 1) => { AIRG.visible = on > 0; AIRG.position.set(...L); AIRG.userData.upd(t, camera); };
 // the last line of every film's render(t): SHOOT(t, S, L, { look }). S = the film's shot table (needs .set), L = look target. Adds air, focus, whip-pan blur across set changes and renders.
-let shReady = 0; // first frame: every painted mesh casts and receives real shadows. Opt out with mesh.userData.noShadow = true
+let shReady = 0; const STAGEW = new Set(); // first frame: every painted mesh casts and receives real shadows. Opt out with mesh.userData.noShadow = true
 const SHOOTINIT = () => { shReady = 1; key.shadow.radius = 4; key.shadow.normalBias = 0.03; scene.traverse(o => { if (o.isMesh && o.material?.isMeshToonMaterial && !o.userData.noShadow) { o.receiveShadow = true; o.castShadow = !o.material.transparent; } }); };
 const SHOOT = (t, S, L, look = {}) => {
   if (!shReady) SHOOTINIT();
@@ -269,6 +269,8 @@ const SHOOT = (t, S, L, look = {}) => {
   if (o.insert) { o.aperture = Math.min(o.aperture, 0.45); o.air = 0; } SHAFTS.forEach(m => { m.visible = !o.insert; });
   // film16: a person whose chest is closer than look.near (default 1.15 m) to the lens becomes a giant blurred blob — hide them for this frame only (LESSONS film9/12/15)
   const hid = [], cp = camera.position, wp = new THREE.Vector3(); for (const b of BEANS) { if (!b.g.visible) continue; let v = true; for (let p_ = b.g.parent; p_; p_ = p_.parent) if (!p_.visible) { v = false; break; } if (!v) continue; b.torso.getWorldPosition(wp); wp.y += 1.0 * b.g.scale.y; if (wp.distanceTo(cp) < (o.near ?? 1.15)) { b.g.visible = false; hid.push(b); } }
+  // film22: LESSONS film19-21 — people in an offset sub-stage were placed at world x three films in a row. Warn (once per shot + person) when a visible person is farther than look.warn (default 25 m) from the lens.
+  for (const b of BEANS) { if (!b.g.visible) continue; let v = true; for (let p_ = b.g.parent; p_; p_ = p_.parent) if (!p_.visible) { v = false; break; } if (!v) continue; b.torso.getWorldPosition(wp); const dd = wp.distanceTo(cp), kk = s.shot + '/' + b.id; if (dd > (o.warn ?? 25) && !STAGEW.has(kk)) { STAGEW.add(kk); console.warn(`STAGE: person ${b.id} is ${dd.toFixed(1)} m from the camera in '${s.shot}' (local vs world coordinates?) at`, wp.x.toFixed(1), wp.y.toFixed(1), wp.z.toFixed(1)); } }
   AIR(t, L, o.air ?? 1); PIPE.render(scene, camera, { t, cut: s.shot, focus: camera.position.distanceTo(new THREE.Vector3(...L)), whip: w * 0.16 * (i % 2 ? 1 : -1), ...o });
   hid.forEach(b => { b.g.visible = true; });
 };
@@ -500,3 +502,33 @@ function mkConfetti(parent, n = 300, b3 = [-4, 0, -4, 4, 6, 4], cols = [0xffd24a
   m.upd = (t, t0 = 0, amt = 1) => { const H = b3[4] - b3[1]; let k = 0; for (let i = 0; i < n; i++) { if (rnd(i + 0.4) > amt) continue; const a = t - t0 - rnd(i + 2) * 1.2; if (a < 0) continue; const sp = 0.55 + rnd(i + 3) * 0.5, y = b3[4] - a * sp; if (y < b3[1]) { o.position.set(lerp(b3[0], b3[3], rnd(i + 5)), b3[1] + 0.005, lerp(b3[2], b3[5], rnd(i + 6))); o.rotation.set(-Math.PI / 2, 0, rnd(i) * 6); } else {
       const fl = a * (2 + rnd(i + 7) * 3); o.position.set(lerp(b3[0], b3[3], rnd(i + 5)) + 0.25 * Math.sin(fl + i), y, lerp(b3[2], b3[5], rnd(i + 6)) + 0.2 * Math.cos(fl * 0.8 + i)); o.rotation.set(fl * 1.3 + i, fl * 0.7, fl * 0.4 + i * 2); }
     o.scale.setScalar(1); o.updateMatrix(); m.setMatrixAt(k, o.matrix); m.setColorAt(k, cc.set(cols[i % cols.length])); k++; } m.count = k; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }; m.count = 0; return m; }
+
+// ---------- faceless figures, server racks, keys, code rain (added in film22) ----------
+// faceless(b): an online identity nobody has seen — hides eyes, brows, nose, mouth and cheeks and paints the face as a dark void (use with bean(..., { hoodUp: true, skin: 0x15151c })).
+// Optional eyes: faceless(b, 0xff3040) adds two small glowing slits that can be dimmed with b.voidEyes.material.color.
+function faceless(b, eyeCol) { b.eyes.forEach(e => { e.e.parent.visible = false; e.brow.visible = false; e.ch.visible = false; }); b.nose.visible = false; b.mouth.visible = false;
+  const sk = b.skull.children[0]; if (sk?.children?.[0]) sk.children[0].material = toon(0x0d0d13);
+  if (eyeCol != null) { const g = new THREE.Group(); b.skull.add(g); const mat = new THREE.MeshBasicMaterial({ color: eyeCol, toneMapped: false }); mat.color.multiplyScalar(2.2); for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.03, 16), mat); m.scale.set(1.5, 0.45, 1); const p = b.headP(sx * 0.36, 0.0, 0.016), q = b.headP(sx * 0.36, 0.0, 0.3); m.position.set(...p); m.lookAt(...q); g.add(m); } b.voidEyes = { group: g, material: mat }; }
+  b.faceless = true; return b; }
+// mkRack(parent, h, seed): a 19-inch server rack (inked case, mesh door, rows of blinking LEDs). All racks share 4 animated LED textures — call racksUpd(t) once per frame.
+// rack.led.color tints its LEDs (green/blue = fine, red = infected), rack.glow is a soft front light strip.
+const RACKT = []; let RACKK = -1;
+function rackTex(i) { if (!RACKT[i]) { const T = canvasTex(64, 256); T.t.magFilter = THREE.NearestFilter; RACKT[i] = T; } return RACKT[i]; }
+function racksUpd(t, rate = 7) { const k = Math.floor(t * rate); if (k === RACKK) return; RACKK = k; RACKT.forEach((T, i) => { if (!T) return; const c = T.x; c.fillStyle = '#05070c'; c.fillRect(0, 0, 64, 256);
+  for (let r = 0; r < 24; r++) { c.fillStyle = '#141824'; c.fillRect(3, 4 + r * 10.5, 58, 8); for (let q = 0; q < 6; q++) { const on = rnd(i * 97 + r * 13 + q * 3.1 + Math.floor((k + r * (q + 1)) / (1 + (q % 3)))) < (q < 2 ? 0.75 : 0.35); c.fillStyle = on ? (q === 5 ? '#ffd24a' : '#ffffff') : '#1e2433'; c.fillRect(8 + q * 8, 6 + r * 10.5, 4, 4); } } T.t.needsUpdate = true; }); }
+function mkRack(parent, h = 2.0, seed = 0, col = 0x1c2030) { const g = new THREE.Group(); parent.add(g); const w = 0.6, d = 0.9; box(w, h, d, col, 1.02, g).position.y = h / 2;
+  const T = rackTex(seed % 4), led = new THREE.MeshBasicMaterial({ map: T.t, toneMapped: false, color: new THREE.Color(0.5, 1.6, 1.2) }); const m = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.82, h * 0.88), led); m.position.set(0, h / 2, d / 2 + 0.012); g.add(m);
+  const top = box(w * 1.02, 0.05, d * 1.02, darker(col, 0.7), 1.02, g); top.position.y = h + 0.02; g.led = led.color; g.ledMesh = m; return g; }
+// mkKey(parent, s, col): a chunky cartoon key (ring bow, shaft, two teeth), inked. Glows if col is passed as a glow material via o.glow.
+function mkKey(parent, s = 1, col = 0xffc83a, o = {}) { const g = new THREE.Group(); parent.add(g); const M = o.glow ? (() => { const m = new THREE.MeshBasicMaterial({ color: col, toneMapped: false }); m.color.multiplyScalar(o.glow); return m; })() : toon(col);
+  const bow = inked(new THREE.TorusGeometry(0.16, 0.055, 14, 32), M, 1.08, g); bow.position.y = 0.0; const sh = inked(new THREE.CylinderGeometry(0.04, 0.04, 0.62, 14), M, 1.1, g); sh.position.y = -0.47;
+  const t1 = inked(new THREE.BoxGeometry(0.15, 0.06, 0.06), M, 1.1, g); t1.position.set(0.08, -0.68, 0); const t2 = inked(new THREE.BoxGeometry(0.1, 0.05, 0.06), M, 1.1, g); t2.position.set(0.06, -0.56, 0); const cl = inked(new THREE.CylinderGeometry(0.07, 0.07, 0.05, 16), M, 1.1, g); cl.position.y = -0.18;
+  g.scale.setScalar(s); g.mat = M; return g; }
+// mkCodeRain(parent, n, box, col): falling columns of glowing code glyphs (instanced planes, one shared glyph atlas). .upd(t, speed) is a pure function of t.
+function mkCodeRain(parent, n = 220, b3 = [-3, 0, -3, 3, 5, 3], col = 0x5aff7a, size = 0.09) { const T = canvasTex(512, 512), c = T.x, G9 = '01{}<>=;()xzif#&*/$%ABCDEF'; c.font = '500 52px "JetBrains Mono", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; for (let i = 0; i < 64; i++) c.fillText(G9[i % G9.length], (i % 8) * 64 + 32, Math.floor(i / 8) * 64 + 34); T.t.needsUpdate = true;
+  const geo = new THREE.PlaneGeometry(size, size); const uv = geo.attributes.uv; const m = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ map: T.t, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, side: THREE.DoubleSide }), n);
+  m.material.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_MAP\n vMapUv = (uv + vec2(mod(float(gl_InstanceID) * 7.0 + floor(instanceMatrix[3][1] * 6.0), 8.0), floor(mod(float(gl_InstanceID) * 3.0 + floor(instanceMatrix[3][1] * 4.0), 8.0)))) / 8.0;\n#endif'); };
+  m.userData.noShadow = true; m.frustumCulled = false; parent.add(m); const o = new THREE.Object3D(), cc = new THREE.Color();
+  m.upd = (t, sp = 1, face) => { const H = b3[4] - b3[1]; for (let i = 0; i < n; i++) { const col_ = Math.floor(rnd(i + 0.5) * 24), sp_ = (0.8 + rnd(col_ + 2) * 1.4) * sp, y = b3[4] - ((((rnd(i + 3) * H + t * sp_) % H) + H) % H);
+      o.position.set(lerp(b3[0], b3[3], rnd(col_ + 7)), y, lerp(b3[2], b3[5], rnd(col_ + 9))); if (face) o.quaternion.copy(face); else o.rotation.set(0, 0, 0); o.scale.setScalar(0.7 + rnd(i) * 0.6); o.updateMatrix(); m.setMatrixAt(i, o.matrix); const fade = 0.25 + 0.75 * rnd(i + Math.floor(t * 8)); m.setColorAt(i, cc.setScalar(fade)); }
+    m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }; return m; }

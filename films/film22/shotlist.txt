@@ -1,0 +1,39 @@
+  0.20  2.64s  hookKey    | Half a second. That's all that stopped a hacker from getting a secret key to millions of computers.
+  2.84  2.16s  hookTimer  | 
+  5.01  2.40s  march      | March 2024. Andres, a Microsoft engineer, is running speed tests.
+  7.41  2.40s  bench      | 
+  9.81  1.27s  login      | Logging in suddenly takes half a second too long.
+ 11.08  1.27s  lean       | 
+ 12.36  1.21s  shrug      | Anyone else would ignore it. He starts digging.
+ 13.57  1.48s  dig        | 
+ 15.06  1.71s  tower      | The trail leads to X Z, a tiny free tool inside Linux, on servers everywhere.
+ 16.76  1.35s  brick      | 
+ 18.11  1.44s  servers    | 
+ 19.55  1.26s  backdoor   | And someone has hidden a backdoor inside it.
+ 20.81  1.26s  doorOpen   | 
+ 22.06  2.01s  rewind     | Rewind to 2021. X Z is run by one volunteer, as an unpaid hobby.
+ 24.07  2.77s  alone      | 
+ 26.84  1.79s  knock      | Then a helpful stranger shows up. Jia Tan. Small fixes. Hundreds of them.
+ 28.63  1.49s  stranger   | 
+ 30.12  1.69s  fixes      | 
+ 31.81  1.70s  accounts   | Meanwhile, other accounts keep pushing: Progress will not happen until there is a new maintainer.
+ 33.51  1.50s  push       | 
+ 35.01  1.80s  quote      | 
+ 36.80  1.75s  handover   | It works. Jia Tan gets the keys to the project.
+ 38.55  1.43s  grin       | 
+ 39.99  2.29s  hide       | In 2024, Jia hides the backdoor inside test files, where nobody looks.
+ 42.28  2.29s  shelf      | 
+ 44.57  1.53s  lock       | A secret door. And only the attacker holds the key.
+ 46.11  1.53s  onlyKey    | 
+ 47.64  2.12s  spread     | It's already in test versions of Linux. Next stop: millions of servers.
+ 49.76  2.12s  nextStop   | 
+ 51.88  1.83s  halfsec    | Then, that half second. On March 29, Andres warns the world.
+ 53.71  2.53s  warn       | 
+ 56.23  1.30s  ripout     | Everyone rips it out. Just in time.
+ 57.53  1.06s  safe       | 
+ 58.59  3.00s  lucky      | His words: We got unreasonably lucky.
+ 61.58  2.13s  vanish     | And Jia Tan? Vanished. Nobody knows who was really behind it.
+ 63.72  2.13s  empty      | 
+ 65.85  1.37s  youQ       | Would you have ignored half a second? Yes or no?
+ 67.22  1.29s  youQ2      | 
+ 68.51  0.08s  endLoop    | 
