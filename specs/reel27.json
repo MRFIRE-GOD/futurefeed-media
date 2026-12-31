@@ -1,0 +1,45 @@
+{
+ "slug": "futurefeed-reel27",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "“Fast-paced<br>team.”",
+   "sub": "= <lime>maybe understaffed.</lime>",
+   "say": "Fast-paced team? That can mean understaffed. Let AI decode the job ad.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "CHATGPT OR GEMINI (FREE)",
+   "text": "Read this job ad. What might the vague phrases really mean? List red flags + questions to ask.",
+   "say": "Paste the ad into ChatGPT or Gemini, free, and ask this.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT YOU GET",
+   "msgs": [
+    [
+     "ai",
+     "<lime>“Like a family”</lime> → long hours?"
+    ],
+    [
+     "ai",
+     "<lime>“Wear many hats”</lime> → 3 jobs, 1 pay?"
+    ],
+    [
+     "ai",
+     "<lime>Ask:</lime> “Why is this role open?”"
+    ]
+   ],
+   "footer": "Ask them. <lime>Don't guess.</lime>",
+   "say": "Like a family? Wear many hats? You get the questions. Ask them in the interview.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Worst job-ad phrase?<br><lime>One word.</lime>",
+   "say": "What's the worst job-ad phrase you've seen? One word."
+  }
+ ]
+}
