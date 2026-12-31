@@ -1,0 +1,21 @@
+[
+ [[["hookCell", 0.5], ["hookPhone", 0.5]], "Eight months alone in a cell. A judge was told he could start a nuclear war by whistling into a phone.", {"rate": "+9%"}],
+ [[["nameCard", 0.5], ["busArrive", 0.5]], "His name: Kevin Mitnick. And it all started with a bus ticket.", {"rate": "+10%"}],
+ [[["askDriver", 0.55], ["punchBuy", 0.45]], "At twelve, he talks a bus driver into telling him where to buy a ticket punch.", {"rate": "+11%"}],
+ [[["dumpster", 0.4], ["punchClick", 0.25], ["rideFree", 0.35]], "He digs old transfer slips out of a dumpster, punches them, and rides for free.", {"rate": "+11%"}],
+ [[["superpower", 0.45], ["callOffice", 0.55]], "Then he finds his real superpower. He calls companies and pretends to be a coworker.", {"rate": "+11%"}],
+ [[["handOver", 0.55], ["pwInsert", 0.45]], "And people just hand him their passwords.", {"rate": "+9%"}],
+ [[["warrant", 0.55], ["vanish", 0.45]], "By 1992, the FBI is after him. He vanishes.", {"rate": "+10%"}],
+ [[["onRun", 0.35], ["fakeIds", 0.3], ["clones", 0.35]], "Two and a half years on the run. Fake names. Cloned cell phones.", {"rate": "+10%"}],
+ [[["netDive", 0.45], ["corpCode", 0.55]], "From hiding, he copies secret code from Motorola, Nokia and Sun.", {"rate": "+11%"}],
+ [[["xmasHouse", 0.5], ["wrongPC", 0.5]], "Then, on Christmas Day 1994, he breaks into the wrong computer.", {"rate": "+10%"}],
+ [[["expertTurn", 0.5], ["hunt", 0.5]], "It belongs to a security expert. And now the expert hunts him.", {"rate": "+10%"}],
+ [[["traceMap", 0.5], ["raleigh", 0.5]], "He traces the hacker to a cell phone signal near Raleigh, North Carolina.", {"rate": "+11%"}],
+ [[["scannerVan", 0.5], ["closeIn", 0.5]], "With radio scanners, they close in on one apartment.", {"rate": "+10%"}],
+ [[["nightKnock", 0.5], ["doorOpen", 0.5]], "In the middle of the night, the FBI knocks.", {"rate": "+8%"}],
+ [[["court", 0.42], ["respect", 0.58]], "In court, he tells the expert: Hello, Tsutomu. I respect your skills.", {"rate": "+9%"}],
+ [[["years", 0.5], ["solitary", 0.5]], "Nearly five years locked up, most of it without a trial.", {"rate": "+10%"}],
+ [[["twist", 0.45], ["stage", 0.55]], "Then the twist: companies pay him to hack them.", {"rate": "+10%"}],
+ [[["title", 1.0]], "His job title? Chief Hacking Officer.", {"rate": "+8%"}],
+ [[["youQ", 0.5], ["youQ2", 0.47], ["endLoop", 0.03]], "Should a hacker get a second chance? Yes or no?", {"rate": "+8%"}]
+]

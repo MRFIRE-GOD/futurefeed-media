@@ -419,3 +419,23 @@ Story structures
 3. Loop: the last frame returns to the timer/key of the first frame.
 
 Used in film22 (XZ Utils backdoor, 2021–2024).
+
+## 2026-12-31 (research for film23)
+Sources: virvid.ai "Viral Shorts structures for faceless channels 2026" (Story Hook + Reveal 40–60 s: tease the mystery, pay off at the end; result-first "before/after" hooks; a visual change in the first 2 s; immediate hook in the first 2 s keeps ~19 % more viewers; reveal/teaser openers +41 % watch time vs. product-first; >80 % of engagement happens in the first 10 s; a cut every 2–3 s resets attention), Metricool "YouTube Trends 2026" (799,718 videos: Shorts get 17 % more interactions than long videos; >61 % of organic views come from the Shorts feed; hashtags on Shorts ≈ 10 % fewer views → keep hashtags few), vidIQ "Viral hooks for Shorts 2026" (show the payoff, not the setup, in the opening frame), Social Media Examiner "Shorts hooks and curiosity loops" (but/therefore chaining, end on the twist).
+
+Hook patterns
+1. Absurd-consequence cold open: open on the punishment, not the crime ("Eight months alone in a cell. A judge was told he could start a nuclear war by whistling into a phone.") — the viewer has to know how anyone got THAT dangerous.
+2. Tiny origin re-hook at ~5 s: "And it all started with a bus ticket." (huge ↔ tiny contrast, a second open loop right after the first).
+3. Hunter-vs-hunted turn at the midpoint ("he breaks into the wrong computer… and now the expert hunts him") — flips the story from heist to chase before the 30 s swipe cliff.
+
+Title patterns
+1. "[Who] was so [X] that [absurd consequence]": "This hacker was so feared they said he could start a nuclear war by whistling".
+2. Statement, no jargon or names in the title (Mitnick, FBI, social engineering go in description/tags).
+3. Under ~70 characters including #Shorts; the question stays in the voice and the last card.
+
+Story structures
+1. Story Hook + Reveal: punishment → origin (bus punch at 12) → superpower (phone calls) → the run (2.5 years, fake names) → the mistake (Christmas Day, wrong computer) → the chase (signal, scanners, apartment) → the knock → the polite line in court → prison → redemption twist (paid to hack, "Chief Hacking Officer") → yes/no question.
+2. Hero/villain ambiguity left open on purpose so the comment section argues ("Should a hacker get a second chance?").
+3. Loop: last frame returns to the solitary cell / pay phone of the first frame.
+
+Used in film23 (Kevin Mitnick, 1975–2000s).

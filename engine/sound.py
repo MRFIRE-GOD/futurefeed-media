@@ -215,13 +215,33 @@ def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
                 if first: [note(95, R + p - 12, t0, L4, 40, 64) for p in tri]; note(89, R + 7, t0, L4, 30, 54)
                 mot = [0, 1, 0, 7, 3, 1, 0, -2][(q + (q // 8)) % 8]
                 if q % 2 == 0 or (q // 4) % 2: note(98, R + 12 + mot, t0 + (beat * 0.5 if q % 2 else 0), beat * 0.4, 58 + 10 * (q % 4 == 0), 78)
+            if m == 'noir':                                      # film23: a late-night detective/noir groove for a hacker on the run (walking upright bass in quarters with chromatic approach notes, swung brushed ride + rim on 2 and 4, vibraphone comping on the swung off-beat, a muted-trumpet answer every 2nd bar)
+                sw = beat * 0.64; bq = q % 4; nxt = prog[(bar + 1 + k0) % 4][0]; Rn = root + nxt - (12 if nxt > 5 else 0)
+                walk = [0, tri[1], 7, (Rn - R) + (-1 if (Rn - R) % 12 else 1)][bq]
+                note(32, R - 24 + walk, t0, beat * 0.85, 88 + 8 * (bq == 0), 60)
+                drum(51, t0, 40 + 10 * (bq % 2)); 
+                if left > sw: drum(51, t0 + sw, 26)
+                if bq % 2: drum(37, t0, 46); drum(38, t0 + sw, 14)
+                if bq == 0: drum(36, t0, 48)
+                if left > sw and bq in (1, 3): [note(11, R + p + (12 if p < 5 else 0), t0 + sw, beat * 0.5, 44, 40) for p in (tri[1], 7, 10)]
+                if first: note(0, R - 12, t0, L4, 40, 70); note(0, R - 12 + 7, t0, L4, 36, 70)
+                if bq == 2 and (q // 4) % 2 and left > beat: [note(59, R + 12 + d_, t0 + j * beat / 2 + (sw - beat / 2) * (j % 2), beat * 0.42, 62 - 4 * j, 88) for j, d_ in enumerate([7, 10, 7, 3])]
+            if m == 'chase':                                     # film23: the manhunt closing in (16th staccato strings on root/fifth, tom pattern, four-on-the-floor kick, brass hits on bar starts, a high string tremolo that climbs through the section)
+                pr = (t0 - a) / max(1e-3, b - a)
+                for h in range(4):
+                    if h * beat / 4 < left: note(48, R - 12 + [0, 0, 7, 0, 12, 0, 7, 3 if qual == 'm' else 4][(q * 4 + h) % 8], t0 + h * beat / 4, beat * 0.16, 70 + 16 * (h == 0), 34 + 60 * (h % 2))
+                note(33, R - 24, t0, beat * 0.4, 96); drum(36, t0, 92); drum(42, t0 + beat / 2, 36)
+                if bq_ := q % 2: drum(38, t0, 70)
+                if q % 4 == 3: [drum(47 - 2 * j, t0 + j * beat / 4, 60 + 8 * j) for j in range(4) if j * beat / 4 < left]
+                if first or q % 4 == 0: note(61, R + 12, t0, beat * 0.3, 74, 80); note(61, R + 12 + tri[1], t0, beat * 0.3, 70, 80)
+                if q % 2 == 0: note(44, R + 24 + int(round(pr * 5)) * (2 if pr < 0.6 else 1), t0, beat * 2, 34 + int(30 * pr), 96)
             if m == 'question':
                 if first: [note(0, R - 12 + p, t0, L4, 46, 58) for p in (0, 7)]; note(48, R + 7, t0, L4, 30, 50)
                 note(0, R + 12 + [7, 3, 2, 0][q % 4], t0, beat * 1.6, 52, 66)
-        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat', 'stealth'):      # the film's own theme, on a different lead in each mood
-            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50), 'descent': (56, 0, 50), 'trap': (81, 12, 42), 'bigbeat': (80, 12, 44), 'stealth': (81, 0, 36)}[m]
+        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat', 'stealth', 'noir', 'chase'):      # the film's own theme, on a different lead in each mood
+            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50), 'descent': (56, 0, 50), 'trap': (81, 12, 42), 'bigbeat': (80, 12, 44), 'stealth': (81, 0, 36), 'noir': (59, 0, 50), 'chase': (61, 0, 48)}[m]
             for off, p, d in THEME:
-                if m in ('calm', 'hook', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat', 'stealth') and off < 4: continue
+                if m in ('calm', 'hook', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat', 'stealth', 'noir', 'chase') and off < 4: continue
                 if off * beat < b - a - 0.1: note(lead, root + p + oc, a + off * beat, d * beat * 0.95, v, 70)
         if m2 in ('big', 'hook', 'warm') and b - a > 1.6: [drum(41 + 2 * (i % 3), b - (4 - i) * beat / 4, 40 + i * 14) for i in range(4)]
     td = tempfile.mkdtemp(); y = np.zeros((N, 2), np.float32)                      # MIDI has 15 melodic channels, so instruments are rendered in groups (drums go with the first)
@@ -340,3 +360,28 @@ def serverfans(a, b, vol=0.03):          # film22: a data-centre hall: fan wash 
     L = int((b - a) * SR); x = np.arange(L) / SR; env = np.minimum(1, np.minimum(x / 0.3, (b - a - x) / 0.3)); add(a, (bp(_ns(L, True), 300, 2500) * 0.8 + (0.25 * np.sin(2 * np.pi * 120 * x) + 0.12 * np.sin(2 * np.pi * 240 * x))[:, None]) * env[:, None], vol)
 def creak(t0, d=0.6, vol=0.08):          # film22: a small door creaking open (gliding resonant squeak + wood knock)
     x = _x(d); f = 420 + 260 * np.sin(x / d * np.pi * 0.8) + 30 * np.sin(x * 40); add(t0, np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 31 * x))) * np.sin(np.pi * x / d) * 0.5, vol, wet=0.3); click(t0, vol * 0.6)
+
+# ---- film23 (Kevin Mitnick) effects ----
+def whistle(t0, d=1.0, vol=0.06, f=2600, glide=0.0):   # film23: a clean whistled tone (the phreakers' 2600 Hz) with breath, a little vibrato and a soft attack; glide = pitch slide up at the start
+    x = _x(d); fq = f * (1 + 0.006 * np.sin(2 * np.pi * 5.5 * x)) * (1 - glide * np.exp(-x * 9)); ph = 2 * np.pi * np.cumsum(fq) / SR; env = np.minimum(1, x / 0.06) * np.minimum(1, (d - x) / 0.12)
+    add(t0, (np.sin(ph) + 0.08 * np.sin(2 * ph)) * env * 0.8 + bp(_ns(len(x)), f * 0.8, f * 1.25) * env * 0.12, vol, wet=0.3)
+DTMF = {'1': (697, 1209), '2': (697, 1336), '3': (697, 1477), '4': (770, 1209), '5': (770, 1336), '6': (770, 1477), '7': (852, 1209), '8': (852, 1336), '9': (852, 1477), '*': (941, 1209), '0': (941, 1336), '#': (941, 1477)}
+def dtmf(t0, digits='5551234', vol=0.05, gap=0.11):   # film23: touch-tone key presses (dual tones, each with a button click)
+    for i, dg in enumerate(digits):
+        a_, b_ = DTMF.get(dg, (941, 1336)); x = _x(0.08); add(t0 + i * gap, (np.sin(2 * np.pi * a_ * x) + np.sin(2 * np.pi * b_ * x)) * np.minimum(1, (0.08 - x) / 0.01) * 0.5, vol); click(t0 + i * gap, vol * 0.6)
+def dialtone(a, b, vol=0.03):   # film23: North American dial tone 350 + 440 Hz, band-limited like a phone line
+    x = _x(b - a); add(a, bp(np.sin(2 * np.pi * 350 * x) + np.sin(2 * np.pi * 440 * x), 300, 3400) * np.minimum(1, np.minimum(x, b - a - x) / 0.03) * 0.5, vol, wet=0.05)
+def clang(t0, vol=0.4):   # film23: a heavy steel cell door slamming shut (impact + low metal ring + lock bolt + room)
+    thud(t0, vol, 9000, 500); add(t0, modes([118, 247, 389, 612, 931, 1410], [1, 0.8, 0.6, 0.45, 0.3, 0.2], [3.5, 4.5, 6, 8, 11, 15], 2.2), vol * 0.55, wet=0.6); click(t0 + 0.09, vol * 0.7); thud(t0 + 0.1, vol * 0.4, 2500, 1500)
+def busengine(a, b, vol=0.05, rev=0.0):   # film23: a 1970s diesel bus idling / pulling away (low pulsing rumble + rattle; rev 0..1 raises the revs over the span)
+    L = int((b - a) * SR); x = np.arange(L) / SR; f = 28 * (1 + rev * x / max(1e-3, b - a)); pul = 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)); y = lp(_ns(L), 320) * pul * 1.6 + 0.3 * bp(_ns(L), 1500, 4000) * (pul > 0.9)
+    add(a, y * np.minimum(1, np.minimum(x, (b - a) - x) / 0.2), vol, wet=0.1)
+def airbrake(t0, vol=0.08):   # film23: a bus air brake / door hiss (short burst + long hiss decay)
+    L = int(0.9 * SR); add(t0, hp(_ns(L), 2500) * np.exp(-np.arange(L) / (0.25 * SR)) * 1.5, vol)
+def scanner(a, b, vol=0.03, seed=0):   # film23: a radio frequency scanner hunting: static that sweeps, squelch clicks and short carrier tones
+    L = int((b - a) * SR); x = np.arange(L) / SR; g = (np.sin(2 * np.pi * (3 + seed) * x) > -0.2).astype(np.float32); add(a, bp(_ns(L), 700, 3600) * (0.4 + 0.6 * g) * np.minimum(1, np.minimum(x, (b - a) - x) / 0.05) * 0.7, vol, wet=0.05)
+    for i in range(int((b - a) * 3)): t_ = a + (i + 0.3 * _rnd(i + seed)) / 3; click(t_, vol * 2); beep(t_ + 0.02, 1100 + 400 * _rnd(i * 3 + seed), 0.06, vol * 0.6)
+def knock(t0, n=3, vol=0.35, gap=0.22):   # film23: knocks on a wooden apartment door
+    for i in range(n): thud(t0 + i * gap, vol * (1 - 0.1 * i), 3500, 700); click(t0 + i * gap, vol * 0.3)
+def punch(t0, vol=0.15):   # film23: a hand-held ticket punch clacking through paper
+    click(t0, vol); thud(t0, vol * 0.5, 1500, 2500); add(t0 + 0.01, hp(_ns(800), 4000) * np.exp(-np.arange(800) / 120), vol * 0.4)
