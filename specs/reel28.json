@@ -1,0 +1,45 @@
+{
+ "slug": "futurefeed-reel28",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "“Loved your<br><lime>app launch!</lime>”",
+   "sub": "The email to send after the interview.",
+   "say": "Interview done? Send this within 24 hours, so they remember you.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "CHATGPT OR GEMINI (FREE)",
+   "text": "Write a 3-line thank-you email for my interview. Mention this detail we talked about: [detail]. No clichés.",
+   "say": "Give ChatGPT or Gemini, free, one thing you talked about, and ask this.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "WHAT YOU GET",
+   "msgs": [
+    [
+     "ai",
+     "Hi Sam, thanks for your time today."
+    ],
+    [
+     "ai",
+     "Loved hearing about <lime>the app launch</lime>. I'd love to help."
+    ],
+    [
+     "ai",
+     "Best, Alex"
+    ]
+   ],
+   "footer": "Short. Specific. <lime>Remembered.</lime>",
+   "say": "Three lines, one real detail. Make sure it sounds like you, then hit send.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Do you send one?<br><lime>Yes or no?</lime>",
+   "say": "Do you send a thank-you email after interviews? Yes or no?"
+  }
+ ]
+}
