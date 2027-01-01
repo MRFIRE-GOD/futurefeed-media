@@ -439,3 +439,23 @@ Story structures
 3. Loop: last frame returns to the solitary cell / pay phone of the first frame.
 
 Used in film23 (Kevin Mitnick, 1975–2000s).
+
+## 2027-01-01 (research for film24)
+Sources: virvid.ai "First 3 seconds: hooks for faceless Shorts 2026" (five hook types — bold claim, curiosity gap, micro-story mid-action, visual shock with a big stat on screen, direct question; spoken words within ~0.5 s; captions from the first word; make the opening frame the most striking one; an immediate hook in the first 2 s keeps ~19 % more viewers (Zebracat); viewed-vs-swiped 70–90 % is the healthy range, under 60 % distribution collapses (Paddy Galloway, 3.3 B Shorts); >60 % watch without sound, so the text must carry the hook too), easyviral.ai "We analyzed 500 viral faceless Shorts" (numbered + curiosity-gap hooks most common; hook in 1–3 s, build 4–25 s, payoff at the end; put the payoff near the loop point so replays push average view duration past 100 %; 120–170 words for 45–60 s — don't pad), vidIQ "Viral hooks for Shorts 2026" (payoff, not setup, in the opening frame).
+
+Hook patterns
+1. Giant-number visual shock on frame 0: "8.5 MILLION" over a departures board already flipped to CANCELLED, voice starts at 0.2 s ("Friday morning. Eight and a half million computers crash at the same time.").
+2. Villain-swap re-hook at ~8 s: "And it wasn't a hacker. It was a safety update." — the viewer's assumption is broken, a new loop opens (how can a safety update do that?).
+3. Absurd-ending twist as the last beat before the question: the apology voucher that got blocked as fraud (comedy release after the disaster).
+
+Title patterns
+1. "[Tiny cause] [crashed/broke] [huge number] [thing] at once": "One tiny update crashed 8.5 million computers at once #Shorts" (number-led, statement, no brand name in the title).
+2. Sound-off text hook = title words on the cover ("ONE TINY UPDATE CRASHED / 8.5 MILLION / COMPUTERS AT ONCE").
+3. Keep brand/jargon (CrowdStrike, Windows, kernel, BSOD) in description + tags only.
+
+Story structures
+1. Micro-story mid-action cold open (the world already broken) → assumption flip (not a hacker) → the mechanism as one simple picture (21 slots vs 20) → the spread (globe, airports, hospitals) → the clock (78 minutes, too late) → the human cost (one worker, one PC at a time, for days) → the number ($5.4 B) → the absurd twist → a personal yes/no question about the viewer's own computer.
+2. Explain the tech with a physical metaphor a 14-year-old can see (a claw reading 20 slots reaching for a 21st that isn't there) instead of words like "out-of-bounds read".
+3. Loop: the last shot returns to the departures board of frame 0 (ON TIME again → flips to CANCELLED on replay).
+
+Used in film24 (CrowdStrike outage, 19 July 2024).

@@ -85,7 +85,7 @@ for i in range(1, len(shots)):
     if setof.get(shots[i]['shot']) != setof.get(shots[i - 1]['shot']) and shots[i]['shot'] not in globals().get('NO_WHOOSH', ()): whoosh(shots[i]['start'], vol=0.16)  # NO_WHOOSH: cuts that already carry a hit
 
 # ---------------- music: score([(shot, mood), ...]) ----------------
-# moods: stealth (film22: cyber-thriller pulse — sidechained 16th synth bass, kick on 1+3, ghost claps, glass-pluck minor-2nd motif, breathing pad) · descent (film19: driving low-string ostinato + timpani + sonar ping, thickening snare — falling toward something) · grid (film18: 16th synth arpeggio, pulsing saw bass, clock-tick hats, four-on-the-floor; tension that keeps climbing) · heist (film17: muted guitar off-beats, walking synth bass, rim + shaker, brass stabs, muted-trumpet theme) · festive (film16: swing celesta + pizzicato bass + jingle bells + brushed snare, a music-box feel) · space (choir pad, glockenspiel fifths, sub; film15) · hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
+# moods: outage (film24: glitchy club-techno — four-on-the-floor, rolling 16th bass, stuttering square lead, a frozen-PC stutter on beat 4) · stealth (film22: cyber-thriller pulse — sidechained 16th synth bass, kick on 1+3, ghost claps, glass-pluck minor-2nd motif, breathing pad) · descent (film19: driving low-string ostinato + timpani + sonar ping, thickening snare — falling toward something) · grid (film18: 16th synth arpeggio, pulsing saw bass, clock-tick hats, four-on-the-floor; tension that keeps climbing) · heist (film17: muted guitar off-beats, walking synth bass, rim + shaker, brass stabs, muted-trumpet theme) · festive (film16: swing celesta + pizzicato bass + jingle bells + brushed snare, a music-box feel) · space (choir pad, glockenspiel fifths, sub; film15) · hook (pulse, tension) · calm (piano + pizzicato) · wonder (celesta, harp, strings) · eerie (tremolo strings, choir, vibraphone) · dread (low strings, taiko, near-silence)
 #        big (full band) · warm (strings + horn theme) · question (solo piano, hanging) . A mood lasts until the next entry. Changes get a cymbal swell / hit by themselves.
 KEYS = {'Dm': 62, 'Am': 57, 'Em': 64, 'Cm': 60, 'Gm': 55, 'Bm': 59, 'F#m': 54, 'C#m': 61, 'Fm': 53, 'G#m': 56, 'Ebm': 63, 'Bbm': 58}
 PROG = {'min': [(0, 'm'), (8, 'M'), (3, 'M'), (10, 'M')], 'eerie': [(0, 'm'), (1, 'M'), (0, 'm'), (7, 'M')], 'hope': [(3, 'M'), (10, 'M'), (0, 'm'), (8, 'M')]}
@@ -235,13 +235,27 @@ def score(sections, bpm=96, key='Dm', seed=3, vol=1.0):
                 if q % 4 == 3: [drum(47 - 2 * j, t0 + j * beat / 4, 60 + 8 * j) for j in range(4) if j * beat / 4 < left]
                 if first or q % 4 == 0: note(61, R + 12, t0, beat * 0.3, 74, 80); note(61, R + 12 + tri[1], t0, beat * 0.3, 70, 80)
                 if q % 2 == 0: note(44, R + 24 + int(round(pr * 5)) * (2 if pr < 0.6 else 1), t0, beat * 2, 34 + int(30 * pr), 96)
+            if m == 'outage':                                    # film24: a glitchy club-techno pulse for a world of crashing screens (four-on-the-floor kick, off-beat open hats, rolling 16th synth bass that jumps octaves, clap on 2 and 4, a square-lead motif that stutters on the 4th beat like a frozen PC, a cold pad; a sub drop every 4th bar)
+                bq = q % 4
+                for h in range(4):
+                    dt = h * beat / 4
+                    if dt < left: note(39, R - 24 + (12 if h in (2,) else 0) + (7 if (q * 4 + h) % 16 == 14 else 0), t0 + dt, beat * 0.18, 60 + 26 * (h == 0) + 12 * (h == 2), 64)
+                drum(36, t0, 104 if bq == 0 else 92)
+                if left > beat / 2: drum(46, t0 + beat / 2, 44)
+                if bq in (1, 3): drum(39, t0, 70)
+                drum(42, t0 + beat * 0.25, 22); drum(42, t0 + beat * 0.75, 26)
+                if first: [note(89, R + p - 12, t0, L4, 38, 64) for p in tri]
+                if first and bar % 4 == 3: note(38, R - 36, t0, L4, 100, 64)
+                mot = [0, 3, 7, 10, 7, 3, 12, 10][(q * 2) % 8]
+                if bq < 3: note(80, R + 12 + mot, t0, beat * 0.3, 50, 80); note(80, R + 12 + [0, 3, 7, 10, 7, 3, 12, 10][(q * 2 + 1) % 8], t0 + beat / 2, beat * 0.3, 44, 48)
+                elif left > beat: [note(80, R + 12 + mot, t0 + j * beat / 8, beat / 10, 46, 64 + 40 * (j % 2 * 2 - 1) // 2) for j in range(6)]
             if m == 'question':
                 if first: [note(0, R - 12 + p, t0, L4, 46, 58) for p in (0, 7)]; note(48, R + 7, t0, L4, 30, 50)
                 note(0, R + 12 + [7, 3, 2, 0][q % 4], t0, beat * 1.6, 52, 66)
-        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat', 'stealth', 'noir', 'chase'):      # the film's own theme, on a different lead in each mood
-            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50), 'descent': (56, 0, 50), 'trap': (81, 12, 42), 'bigbeat': (80, 12, 44), 'stealth': (81, 0, 36), 'noir': (59, 0, 50), 'chase': (61, 0, 48)}[m]
+        if m in ('big', 'warm', 'hook', 'wonder', 'calm', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat', 'stealth', 'noir', 'chase', 'outage'):      # the film's own theme, on a different lead in each mood
+            lead, oc, v = {'big': (60, 0, 78), 'warm': (60, 0, 66), 'hook': (11, 12, 58), 'wonder': (73, 12, 52), 'calm': (71, 0, 44), 'festive': (9, 12, 54), 'heist': (57, 0, 56), 'grid': (82, 12, 50), 'descent': (56, 0, 50), 'trap': (81, 12, 42), 'bigbeat': (80, 12, 44), 'stealth': (81, 0, 36), 'noir': (59, 0, 50), 'chase': (61, 0, 48), 'outage': (81, 0, 40)}[m]
             for off, p, d in THEME:
-                if m in ('calm', 'hook', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat', 'stealth', 'noir', 'chase') and off < 4: continue
+                if m in ('calm', 'hook', 'festive', 'heist', 'grid', 'descent', 'trap', 'bigbeat', 'stealth', 'noir', 'chase', 'outage') and off < 4: continue
                 if off * beat < b - a - 0.1: note(lead, root + p + oc, a + off * beat, d * beat * 0.95, v, 70)
         if m2 in ('big', 'hook', 'warm') and b - a > 1.6: [drum(41 + 2 * (i % 3), b - (4 - i) * beat / 4, 40 + i * 14) for i in range(4)]
     td = tempfile.mkdtemp(); y = np.zeros((N, 2), np.float32)                      # MIDI has 15 melodic channels, so instruments are rendered in groups (drums go with the first)
@@ -385,3 +399,17 @@ def knock(t0, n=3, vol=0.35, gap=0.22):   # film23: knocks on a wooden apartment
     for i in range(n): thud(t0 + i * gap, vol * (1 - 0.1 * i), 3500, 700); click(t0 + i * gap, vol * 0.3)
 def punch(t0, vol=0.15):   # film23: a hand-held ticket punch clacking through paper
     click(t0, vol); thud(t0, vol * 0.5, 1500, 2500); add(t0 + 0.01, hp(_ns(800), 4000) * np.exp(-np.arange(800) / 120), vol * 0.4)
+
+# ---- film24 (the CrowdStrike outage) effects ----
+def crashbuzz(t0, d=0.6, vol=0.06):      # film24: the sound a PC makes when it freezes mid-audio: a 40 ms chunk of tone looped hard (buzzing stutter) that cuts to silence
+    x = _x(0.04); ch = (np.sin(2 * np.pi * 220 * x) + 0.6 * np.sign(np.sin(2 * np.pi * 330 * x)) + 0.3 * _ns(len(x))) * 0.5; n = int(d / 0.04); add(t0, np.tile(ch, n) * np.minimum(1, (d - _x(0.04 * n)) / 0.02), vol, wet=0.05)
+def chime(t0, vol=0.06):                  # film24: an airport announcement chime (three soft bell tones going up)
+    for i, f in enumerate((523.25, 659.25, 783.99)): add(t0 + i * 0.32, modes([f, f * 2, f * 3.01], [1, 0.3, 0.12], [2.2, 4, 6], 1.6), vol, wet=0.6)
+def errbeep(t0, vol=0.06):                # film24: a system error sound (two quick descending tones)
+    beep(t0, 988, 0.09, vol); beep(t0 + 0.11, 740, 0.16, vol)
+def fanspin(t0, d=1.2, vol=0.04):         # film24: a PC rebooting (fan whirring up + disk clicks)
+    x = _x(d); f = 90 + 260 * (1 - np.exp(-x * 3)); add(t0, bp(_ns(len(x)), 200, 2400) * 0.6 * np.minimum(1, x / 0.2)[:] * np.minimum(1, (d - x) / 0.15) + 0.2 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, (d - x) / 0.15), vol, wet=0.1); [click(t0 + 0.2 + 0.13 * i, vol * 1.5) for i in range(4)]
+def pencil(a, b, vol=0.05):               # film24: a pen scratching on paper
+    L = int((b - a) * SR); x = np.arange(L) / SR; g = 0.5 + 0.5 * np.sin(2 * np.pi * 7 * x) ** 2; add(a, bp(_ns(L), 2500, 7000) * g * np.minimum(1, np.minimum(x, (b - a) - x) / 0.04), vol, wet=0.05)
+def buzzphone(t0, n=2, vol=0.06):         # film24: a phone vibrating on a table (two buzzes)
+    for i in range(n): x = _x(0.35); add(t0 + i * 0.5, lp(np.sign(np.sin(2 * np.pi * 150 * x)), 600) * np.minimum(1, (0.35 - x) / 0.03) * 0.6, vol, wet=0.05)

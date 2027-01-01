@@ -1,0 +1,306 @@
+[
+ [
+  [
+   [
+    "hookAirport",
+    0.55
+   ],
+   [
+    "hookWall",
+    0.45
+   ]
+  ],
+  "Friday morning. Eight and a half million computers crash at the same time.",
+  {
+   "rate": "+9%"
+  }
+ ],
+ [
+  [
+   [
+    "airCheck",
+    0.32
+   ],
+   [
+    "hospQuick",
+    0.34
+   ],
+   [
+    "newsOff",
+    0.34
+   ]
+  ],
+  "Airports. Banks. Hospitals. TV news goes off the air.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "hackerNo",
+    0.5
+   ],
+   [
+    "updateBox",
+    0.5
+   ]
+  ],
+  "And it wasn't a hacker. It was a safety update.",
+  {
+   "rate": "+9%"
+  }
+ ],
+ [
+  [
+   [
+    "hqSend",
+    0.5
+   ],
+   [
+    "fileFly",
+    0.5
+   ]
+  ],
+  "The security company CrowdStrike sends a tiny file to protect millions of Windows computers.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "coreDive",
+    0.5
+   ],
+   [
+    "coreDown",
+    0.5
+   ]
+  ],
+  "Its software lives deep inside Windows. If it crashes, the whole computer goes down.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "slots",
+    0.55
+   ],
+   [
+    "expects",
+    0.45
+   ]
+  ],
+  "The new file has twenty-one slots. The code only expects twenty.",
+  {
+   "rate": "+9%"
+  }
+ ],
+ [
+  [
+   [
+    "reach",
+    0.55
+   ],
+   [
+    "crashRed",
+    0.45
+   ]
+  ],
+  "It reaches for slot twenty-one, grabs memory that isn't there, and crashes.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "boot1",
+    0.5
+   ],
+   [
+    "boot2",
+    0.5
+   ]
+  ],
+  "Restart. Blue screen. Restart. Blue screen.",
+  {
+   "rate": "+6%"
+  }
+ ],
+ [
+  [
+   [
+    "globeAus",
+    0.55
+   ],
+   [
+    "globeEu",
+    0.45
+   ]
+  ],
+  "It hits Australia first, on a Friday afternoon. Then Europe wakes up to it.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "departures",
+    0.5
+   ],
+   [
+    "handPass",
+    0.5
+   ]
+  ],
+  "Thousands of flights are cancelled. Some airports write boarding passes by hand.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "hospOR",
+    0.5
+   ],
+   [
+    "dispatch",
+    0.5
+   ]
+  ],
+  "Hospitals call off surgeries. Some 911 lines go dead.",
+  {
+   "rate": "+9%"
+  }
+ ],
+ [
+  [
+   [
+    "undo",
+    0.55
+   ],
+   [
+    "tooLate",
+    0.45
+   ]
+  ],
+  "Seventy-eight minutes later, the file is pulled. But it's too late.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "cantFix",
+    1.0
+   ]
+  ],
+  "Crashed computers can't fix themselves.",
+  {
+   "rate": "+9%"
+  }
+ ],
+ [
+  [
+   [
+    "itWalk",
+    0.36
+   ],
+   [
+    "deleteFile",
+    0.64
+   ]
+  ],
+  "Someone has to walk to each one, start it in safe mode, and delete one file.",
+  {
+   "rate": "+11%"
+  }
+ ],
+ [
+  [
+   [
+    "manyDesks",
+    0.48
+   ],
+   [
+    "days",
+    0.52
+   ]
+  ],
+  "By hand. Machine after machine, for days.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "damage",
+    0.5
+   ],
+   [
+    "damage2",
+    0.5
+   ]
+  ],
+  "America's biggest companies lose about five point four billion dollars.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "twist",
+    0.45
+   ],
+   [
+    "voucher",
+    0.55
+   ]
+  ],
+  "Then the twist. To say sorry, CrowdStrike sends partners a ten dollar Uber Eats voucher.",
+  {
+   "rate": "+10%"
+  }
+ ],
+ [
+  [
+   [
+    "fraud",
+    1.0
+   ]
+  ],
+  "It gets blocked as fraud.",
+  {
+   "rate": "+8%"
+  }
+ ],
+ [
+  [
+   [
+    "youQ",
+    0.5
+   ],
+   [
+    "youQ2",
+    0.47
+   ],
+   [
+    "endLoop",
+    0.03
+   ]
+  ],
+  "Would you let your computer update by itself? Yes or no?",
+  {
+   "rate": "+8%"
+  }
+ ]
+]

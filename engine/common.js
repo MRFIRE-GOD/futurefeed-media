@@ -483,7 +483,7 @@ function mkFireworks(parent, cap = 9000) { const pos = new Float32Array(cap * 3)
   return m; }
 // split-flap (airport/train) board. flapDraw paints one board onto a 2D canvas: cur/prev strings, k = flip progress 0..1 (top half of the old card falls over the new one).
 // mkFlap(parent, w, h, n, o) -> board mesh; .show(cur, prev, k, col) redraws only when the quantized state changes. Use per-cell delays for a cascade: pass k as a function (i) => 0..1.
-function flapDraw(c, W, H, n, cur, prev, kf, o = {}) { const pad = W * 0.03, gap = W * 0.012, cw = (W - 2 * pad - gap * (n - 1)) / n, ch = H - 2 * pad, fg = o.fg ?? '#f5f5f7';
+function flapDraw(c, W, H, n, cur, prev, kf, o = {}) { const pad = Math.min(W * 0.03, H * 0.08), gap = Math.min(W * 0.012, H * 0.06), cw = (W - 2 * pad - gap * (n - 1)) / n, ch = H - 2 * pad, fg = o.fg ?? '#f5f5f7';
   c.fillStyle = o.bg ?? '#101014'; c.fillRect(0, 0, W, H);
   for (let i = 0; i < n; i++) { const x = pad + i * (cw + gap), y = pad, a = (cur[i] ?? ' '), b = (prev[i] ?? ' '), k = typeof kf === 'function' ? clamp(kf(i)) : clamp(kf), col = (o.cols && o.cols[i]) || fg;
     const card = (ch_, part, sy = 1) => { c.save(); const top = part === 'top'; c.beginPath(); if (top) c.rect(x, y + ch / 2 - ch / 2 * sy, cw, ch / 2 * sy); else c.rect(x, y + ch / 2, cw, ch / 2 * sy); c.clip();
@@ -590,3 +590,28 @@ function camClear(shot, look = {}) { if (!window.CAMCHECK || CAMW.has(shot)) ret
   const lp_ = new THREE.Vector3(); for (const o of objs) { const gt = o.geometry.type; if (!/Box|Cylinder|Sphere/.test(gt)) continue; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); lp_.copy(camera.position); o.worldToLocal(lp_); if (o.geometry.boundingBox.containsPoint(lp_)) { inside = o; break; } }
   for (const o of objs) { if (inside || o.geometry.type !== 'PlaneGeometry' || o.material.side !== THREE.FrontSide) continue; const pr = o.geometry.parameters; if (pr.width < 1.5 || pr.height < 1.5) continue; lp_.copy(camera.position); o.worldToLocal(lp_); if (lp_.z < 0 && lp_.z > -0.6 && Math.abs(lp_.x) < pr.width / 2 && Math.abs(lp_.y) < pr.height / 2) inside = { geometry: { type: 'wall (behind it)' } }; }
   if (near < lim || inside) { CAMW.add(shot); console.warn(`CAMERA: '${shot}' lens is ${near.toFixed(2)} m from a surface${inside ? ' and INSIDE a ' + inside.geometry.type : ''} at`, camera.position.toArray().map(v => v.toFixed(2)).join(', ')); } }
+
+// ---------- film24 (the CrowdStrike outage): shared animated screen states + walls of monitors ----------
+// scrState(name, draw(c, W, H, t), rate, W, H) registers ONE canvas texture per screen state ('blue', 'boot', 'desk', ...) that every monitor in the film can wear
+// (mesh.material = scrState(name)); scrUpd(t) redraws each state at its own rate (pure function of t). 8.5 million crashing screens for the price of four textures.
+const SCRS = {};
+function scrState(name, draw, rate = 8, W = 320, H = 200) { if (SCRS[name]) return SCRS[name].mat; const T = canvasTex(W, H); const mat = new THREE.MeshBasicMaterial({ map: T.t, toneMapped: false }); mat.color.setScalar(1.2); SCRS[name] = { T, mat, draw: draw ?? (() => {}), rate, k: null, W, H }; return mat; }
+function scrUpd(t) { for (const n in SCRS) { const s = SCRS[n], k = Math.floor(t * s.rate); if (k === s.k) continue; s.k = k; const c = s.T.x; c.save(); c.clearRect(0, 0, s.W, s.H); s.draw(c, s.W, s.H, k / s.rate); c.restore(); s.T.t.needsUpdate = true; } }
+// bsodDraw: a generic crash screen (blue, a big frown, two lines, a fake QR block, a percent counter that climbs with t). o.pct overrides the counter, o.col the blue.
+function bsodDraw(c, W, H, t, o = {}) { c.fillStyle = o.col ?? '#0a6fd8'; c.fillRect(0, 0, W, H); const s = H / 200; c.fillStyle = '#ffffff'; c.textAlign = 'left'; c.textBaseline = 'top';
+  c.font = `600 ${62 * s}px Inter, sans-serif`; c.fillText(':(', W * 0.09, H * 0.1); c.font = `600 ${13 * s}px Inter, sans-serif`; c.fillText('Your PC ran into a problem and needs', W * 0.09, H * 0.5); c.fillText('to restart. We are collecting info.', W * 0.09, H * 0.5 + 16 * s);
+  const p = o.pct ?? Math.min(100, Math.floor((t * 9 + (o.seed ?? 0) * 17) % 100)); c.font = `600 ${13 * s}px Inter, sans-serif`; c.fillText(p + '% complete', W * 0.09, H * 0.5 + 40 * s);
+  c.fillStyle = '#ffffff'; const q = 34 * s, qx = W * 0.09, qy = H * 0.78; c.fillRect(qx, qy, q, q); c.fillStyle = o.col ?? '#0a6fd8'; for (let i = 0; i < 25; i++) if (rnd(i + 3) < 0.5) c.fillRect(qx + (i % 5) * q / 5, qy + Math.floor(i / 5) * q / 5, q / 5, q / 5);
+  c.fillStyle = 'rgba(255,255,255,0.8)'; c.font = `600 ${8 * s}px Inter, sans-serif`; c.fillText('Stop code: PAGE_FAULT_IN_NONPAGED_AREA', qx + q + 8 * s, qy + 4 * s); }
+// bootDraw: black screen with a ring of spinning dots (a computer restarting)
+function bootDraw(c, W, H, t) { c.fillStyle = '#04060a'; c.fillRect(0, 0, W, H); const r = H * 0.1; for (let i = 0; i < 6; i++) { const a = t * 7 - i * 0.42; c.globalAlpha = 1 - i * 0.14; c.fillStyle = '#ffffff'; c.beginPath(); c.arc(W / 2 + Math.cos(a) * r, H * 0.58 + Math.sin(a) * r, H * 0.018, 0, 7); c.fill(); } c.globalAlpha = 1; c.fillStyle = '#9aa0b0'; c.font = `600 ${H * 0.065}px Inter, sans-serif`; c.textAlign = 'center'; c.fillText('Restarting', W / 2, H * 0.84); }
+// deskDraw: an ordinary working desktop (wallpaper + two app windows + task bar) — the 'before' state
+function deskDraw(c, W, H, t, o = {}) { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, o.a ?? '#2a6a8a'); g.addColorStop(1, o.b ?? '#8a4a8a'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(245,245,250,0.92)'; c.fillRect(W * 0.08, H * 0.1, W * 0.5, H * 0.55); c.fillRect(W * 0.45, H * 0.3, W * 0.45, H * 0.45); c.fillStyle = 'rgba(40,60,90,0.5)'; for (let i = 0; i < 5; i++) c.fillRect(W * 0.11, H * (0.2 + i * 0.08), W * (0.3 + 0.1 * rnd(i)), H * 0.03);
+  c.fillStyle = '#5a9ad8'; c.fillRect(W * 0.48, H * 0.36, W * 0.38 * (0.5 + 0.5 * Math.sin(t)), H * 0.05); c.fillStyle = 'rgba(10,12,20,0.85)'; c.fillRect(0, H * 0.9, W, H * 0.1); }
+['blue', 'boot', 'desk'].forEach((n, i) => scrState(n, [bsodDraw, bootDraw, deskDraw][i], i === 1 ? 24 : 6));
+// mkScreenWall(parent, cols, rows, { w, h, gx, gy, y0, R (curve radius, 0 = flat), col }) -> group; g.screens = [{ g, scr, i, j }]; g.upd(fn(i, j) -> state name | null = off)
+function mkScreenWall(parent, cols, rows, o = {}) { const g = new THREE.Group(); parent.add(g); const w = o.w ?? 1.2, h = o.h ?? 0.72, gx = o.gx ?? 0.1, gy = o.gy ?? 0.1, R = o.R ?? 0; g.screens = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const m = new THREE.Group(); g.add(m); const u = (i - (cols - 1) / 2) * (w + gx); if (R) { const a = u / R; m.position.set(R * Math.sin(a), (o.y0 ?? 0.5) + j * (h + gy), R * (1 - Math.cos(a))); m.rotation.y = -a; } else m.position.set(u, (o.y0 ?? 0.5) + j * (h + gy), 0);
+    box(w + 0.06, h + 0.06, 0.08, o.col ?? 0x15161c, 1.02, m).position.z = -0.04; const s = new THREE.Mesh(new THREE.PlaneGeometry(w, h), SCRS.desk.mat); s.position.z = 0.002; m.add(s); g.screens.push({ g: m, scr: s, i, j }); }
+  g.upd = fn => { for (const s of g.screens) { const st = fn(s.i, s.j); s.scr.visible = !!st; if (st && SCRS[st]) s.scr.material = SCRS[st].mat; } }; return g; }
