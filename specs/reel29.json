@@ -1,0 +1,45 @@
+{
+ "slug": "futurefeed-reel29",
+ "scenes": [
+  {
+   "type": "hook",
+   "title": "“Can you<br>match <lime>$30?</lime>”",
+   "sub": "One call. A lower phone bill.",
+   "say": "Say this on one call, and your phone bill can drop.",
+   "shot": "close"
+  },
+  {
+   "type": "prompt",
+   "chip": "CHATGPT OR GEMINI (FREE)",
+   "text": "I pay $45/month for my phone plan. Find cheaper plans with the same data, then write a short script to ask my provider to match.",
+   "say": "Tell ChatGPT or Gemini, free, what you pay. It finds cheaper deals and writes your script.",
+   "shot": "desk"
+  },
+  {
+   "type": "chat",
+   "chip": "YOUR SCRIPT",
+   "msgs": [
+    [
+     "ai",
+     "Hi, I'm thinking of switching."
+    ],
+    [
+     "ai",
+     "Another provider offers the same data for <lime>$30</lime>."
+    ],
+    [
+     "ai",
+     "Can you match it?"
+    ]
+   ],
+   "footer": "No deal? Ask for <lime>cancellations.</lime>",
+   "say": "Check the deal is real, call, read it. No luck? Ask for the cancellations team.",
+   "shot": "medium"
+  },
+  {
+   "type": "cta",
+   "title": "Ever haggled?<br><lime>Yes or no?</lime>",
+   "say": "Have you ever asked for a lower price? Yes or no?"
+  }
+ ]
+}
